@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>One clock time tracking — VeraTracks proposal mockup v2</title>
+<style>
+  :root {
+    --navy: #395064;
+    --navy-deep: #243442;
+    --navy-ink: #16232d;
+    --terra: #C2684D;
+    --terra-dark: #A4543C;
+    --peach: #F7B58C;
+    --mist: #E7EDF0;
+    --white: #ffffff;
+    --ink: #1c2a36;
+    --muted: #5c6d7a;
+    --line: #d5dee4;
+    --amber: #C48912;
+    --amber-bg: #F6E3B0;
+    --shop: #5B7C99;
+    --onsite: #2F6F5E;
+    --onsite-soft: #D7EBE4;
+    --travel: #C2684D;
+    --screen: #F3F6F8;
+    --shadow: 0 18px 50px rgba(15, 24, 32, .35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--navy-ink); }
+  body {
+    background: var(--navy-ink);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select {
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: rgba(194,104,77,.25);
+    touch-action: manipulation;
+  }
+  button { cursor: pointer; border-radius: 0; }
+  input { font-size: 16px; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+
+  .page { max-width: 1200px; margin: 0 auto; padding: 16px 16px 40px; }
+
+  .banner {
+    background: #f6ebe3;
+    border: 1px solid #e3c7b6;
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .banner strong { color: var(--terra-dark); }
+  .banner .v2 { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+  .chrome {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    background: var(--navy-deep);
+    border: 1px solid #314556;
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--mist);
+  }
+  .clock-readout .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9aafbd; }
+  .clock-readout .time { font-size: 24px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .clock-readout .sub { font-size: 11px; color: #c5d3dc; }
+  .controls { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+  .controls .btn { margin: 3px 0 3px 8px; }
+  .short { display: none; }
+
+  .btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--mist);
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .btn:active:not(:disabled) { -webkit-filter: brightness(.92); filter: brightness(.92); }
+  .btn-terra { background: var(--terra); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; border: 1px solid #4d677a; }
+  .btn-ghost { background: transparent; color: var(--mist); border: 1px solid #5a7384; }
+  .btn-danger { background: #fff; color: var(--terra-dark); border: 2px solid var(--terra); }
+  .btn-ok { background: var(--onsite); color: #fff; }
+  .btn-sm { padding: 6px 9px; min-height: 32px; font-size: 12px; }
+  .btn-block { display: block; width: 100%; }
+
+  .tabs {
+    display: -webkit-flex;
+    display: flex;
+    background: #1c2e3b;
+    border: 1px solid #314556;
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .tabs button {
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    background: transparent;
+    border: 0;
+    color: #c5d3dc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tabs button[aria-selected="true"] { background: var(--white); color: var(--navy); }
+
+  .layout { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-start; align-items: flex-start; }
+  .stage { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin: 0 28px 20px 0; max-width: 100%; }
+  .aside { -webkit-flex: 1 1 300px; flex: 1 1 300px; max-width: 440px; min-width: 0; color: var(--mist); }
+  .aside h2 { font-size: 15px; margin-bottom: 8px; color: #fff; }
+  .aside ol { padding-left: 18px; font-size: 13px; line-height: 1.55; color: #c5d3dc; }
+  .aside li { margin: 0 0 8px; }
+  .aside .note { margin-top: 14px; font-size: 12px; line-height: 1.5; color: #9aafbd; border-top: 1px solid #314556; padding-top: 12px; }
+  .legend { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 12px 0 0; font-size: 12px; color: #c5d3dc; }
+  .legend span { margin: 0 14px 6px 0; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .swatch.travel { background: var(--travel); }
+  .swatch.onsite { background: var(--onsite); }
+  .swatch.autofill { background: repeating-linear-gradient(-45deg, #F7B58C, #F7B58C 3px, #e07a45 3px, #e07a45 6px); }
+  .swatch.review { background: var(--amber); }
+  .swatch.shop { background: var(--shop); }
+  .swatch.reassigned { background: #7a5a8a; }
+
+  /* Phone */
+  .phone {
+    width: 390px;
+    height: 780px;
+    background: #0d151b;
+    border-radius: 42px;
+    padding: 12px;
+    box-shadow: var(--shadow), inset 0 0 0 2px #2a3b47;
+  }
+  .phone-screen {
+    background: var(--screen);
+    border-radius: 32px;
+    height: 100%;
+    overflow: hidden;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    position: relative;
+  }
+  .status-bar {
+    display: -webkit-flex; display: flex;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    padding: 10px 20px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    -webkit-flex: 0 0 auto; flex: 0 0 auto;
+  }
+  .status-bar .icons { letter-spacing: 2px; font-size: 11px; color: var(--muted); }
+  .app-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px 12px;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-flex: 0 0 auto; flex: 0 0 auto;
+  }
+  .mark { width: 28px; height: 28px; border-radius: 6px; -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-right: 10px; }
+  .app-header .brand { font-size: 15px; font-weight: 700; line-height: 1.15; }
+  .app-header .brand span { color: var(--peach); }
+  .app-header .who { font-size: 11px; color: #c9d6de; font-weight: 400; }
+
+  .phone-body {
+    -webkit-flex: 1 1 auto; flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 90px;
+  }
+
+  .phone-footer {
+    -webkit-flex: 0 0 auto; flex: 0 0 auto;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    position: relative;
+    z-index: 4;
+  }
+  .phone-footer .f-label { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
+  .phone-footer .f-time { font-size: 20px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .phone-footer .btn { min-height: 46px; min-width: 130px; font-size: 15px; }
+
+  .clock-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .kicker { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .day-time { font-size: 32px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1; margin: 4px 0; }
+  .day-time.idle { color: var(--muted); font-size: 22px; }
+  .activity { font-size: 13px; color: var(--ink); margin-bottom: 8px; min-height: 18px; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; background: #2ea86a; border-radius: 50%; margin-right: 6px; }
+  .counters { display: -webkit-flex; display: flex; margin: 0 -3px; }
+  .counter { -webkit-flex: 1 1 0; flex: 1 1 0; background: var(--screen); border-radius: 8px; padding: 6px 7px; margin: 0 3px; min-width: 0; }
+  .counter .c-l { font-size: 9px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
+  .counter .c-v { font-size: 14px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .counter.warn .c-v { color: #8a5f0a; }
+  .counter.hot .c-v { color: var(--terra-dark); }
+
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 2px 8px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
+
+  .ticket {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 12px 12px 16px;
+    margin-bottom: 8px;
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    position: relative;
+  }
+  .ticket::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 3px 3px 0; background: var(--line); }
+  .ticket.active { border-color: var(--terra); box-shadow: 0 0 0 1px var(--terra); }
+  .ticket.active::before { background: var(--terra); }
+  .ticket.done::before { background: var(--onsite); }
+  .ticket.paused::before { background: var(--amber); }
+  .ticket .top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: baseline; align-items: baseline; }
+  .ticket .num { font-weight: 700; color: var(--navy); font-size: 13px; }
+  .pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: var(--mist); color: var(--navy); }
+  .pill.live { background: #fde8df; color: var(--terra-dark); }
+  .pill.done { background: var(--onsite-soft); color: var(--onsite); }
+  .pill.paused { background: var(--amber-bg); color: #7a5608; }
+  .ticket .title { font-size: 14px; font-weight: 700; margin: 3px 0 2px; }
+  .ticket .meta { font-size: 12px; color: var(--muted); }
+  .hint { font-size: 11px; color: var(--muted); margin: 2px 2px 8px; }
+
+  .mini-bar { display: -webkit-flex; display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: #dde4e9; margin: 0 0 8px; }
+  .mini-bar i { display: block; height: 100%; }
+  .seg-list { list-style: none; font-size: 12px; color: var(--ink); }
+  .seg-list li { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #eef2f4; }
+  .seg-list .when { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; padding-left: 8px; }
+
+  .view-banner { background: #eef4f7; border: 1px dashed #b9c8d1; color: var(--navy); border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 10px; }
+  .back { background: none; border: 0; color: var(--navy); font-size: 14px; font-weight: 700; padding: 6px 0 10px; }
+  .detail-title { font-size: 18px; font-weight: 700; color: var(--navy); margin: 2px 0; }
+  .detail-site { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .actions-stack .btn { display: block; width: 100%; margin-bottom: 8px; min-height: 44px; }
+  .warn { font-size: 12px; background: #fde8df; color: var(--terra-dark); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .ok-note { font-size: 12px; background: var(--onsite-soft); color: var(--onsite); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+
+  .toast {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 84px;
+    background: var(--navy-ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    opacity: 0;
+    -webkit-transform: translateY(8px);
+    transform: translateY(8px);
+    pointer-events: none;
+    -webkit-transition: opacity .2s, -webkit-transform .2s;
+    transition: opacity .2s, transform .2s;
+    z-index: 6;
+  }
+  .toast.show { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+
+  /* Light panels (office, timesheets, charts, fixes) */
+  .panel { background: #fff; border-radius: 16px; padding: 20px 22px 24px; box-shadow: var(--shadow); color: var(--ink); }
+  .panel h1 { font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+  .panel h2 { font-size: 16px; color: var(--navy); margin: 18px 0 8px; }
+  .panel .sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .panel-head { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-bottom: 6px; }
+  .empty { padding: 24px 4px; color: var(--muted); font-size: 14px; }
+
+  .timeline-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 16px 0 8px; }
+  .timeline { display: -webkit-flex; display: flex; height: 40px; border-radius: 8px; overflow: hidden; background: var(--mist); border: 1px solid var(--line); }
+  .timeline button { border: 0; padding: 0; height: 100%; min-width: 8px; position: relative; color: transparent; font-size: 1px; overflow: hidden; }
+  .timeline button.clickable { cursor: pointer; outline: 0; }
+  .timeline button.clickable:hover, .timeline button.clickable:active { -webkit-filter: brightness(1.08); filter: brightness(1.08); box-shadow: inset 0 0 0 3px rgba(0,0,0,.25); }
+  .time-axis { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th, .tbl td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl tfoot td { font-weight: 700; border-bottom: 0; padding-top: 10px; }
+  .tbl tr.sel td { background: #f4f8fa; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: var(--mist); color: var(--navy); white-space: nowrap; }
+  .tag.travel { background: #f8dfd6; color: #8f3f27; }
+  .tag.onsite { background: var(--onsite-soft); color: var(--onsite); }
+  .tag.autofill { background: #fde4d2; color: #9a4a22; }
+  .tag.review { background: var(--amber-bg); color: #7a5608; }
+  .tag.shop { background: #d9e4ee; color: #334e63; }
+  .tag.reassigned { background: #e8dcef; color: #5b3d6b; }
+  .tag.ok { background: var(--onsite-soft); color: var(--onsite); }
+
+  .note-box { margin-top: 14px; background: #f7f1ec; border-left: 3px solid var(--terra); padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--navy); }
+  .note-box.green { background: #eaf4f0; border-left-color: var(--onsite); }
+  .note-box.amber { background: #fbf3dc; border-left-color: var(--amber); }
+
+  .week-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; color: var(--ink); font-size: 13px; min-height: 44px; }
+  .week-row.sel { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: #f4f8fa; }
+  .week-row .w-day { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-weight: 700; color: var(--navy); }
+  .week-row .w-day small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+  .week-row .w-hrs { -webkit-flex: 0 0 auto; flex: 0 0 auto; font-variant-numeric: tabular-nums; margin: 0 10px; }
+  .week-row .w-st { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+  .approve-bar { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin-top: 14px; padding: 12px; background: #f3f6f8; border-radius: 10px; }
+  .approve-bar .why { -webkit-flex: 1 1 220px; flex: 1 1 220px; font-size: 13px; color: var(--muted); margin-right: 12px; }
+
+  /* Flowcharts */
+  .flow-cols { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -8px; }
+  .flow-col { -webkit-flex: 1 1 360px; flex: 1 1 360px; min-width: 0; margin: 0 8px 16px; }
+  .flow-col h2 { margin-top: 6px; }
+  .flow-col .col-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+  .flow { display: block; }
+  .node { border-radius: 10px; padding: 9px 12px; border: 1px solid var(--line); background: #fff; font-size: 13px; line-height: 1.4; }
+  .node b { display: block; color: var(--navy); font-size: 13px; }
+  .node span.d { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+  .node.start { background: var(--navy); border-color: var(--navy); }
+  .node.start b, .node.start span.d { color: #fff; }
+  .node.step { background: #f3f6f8; }
+  .node.decide { background: #fbf3dc; border-color: #e5cf8e; border-style: dashed; }
+  .node.bad { background: #fde8df; border-color: #e7b5a4; }
+  .node.bad b { color: var(--terra-dark); }
+  .node.good { background: #eaf4f0; border-color: #a9d1c3; }
+  .node.good b { color: var(--onsite); }
+  .node.end { background: var(--navy); border-color: var(--navy); }
+  .node.end b, .node.end span.d { color: #fff; }
+  .branches { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-top: 6px; }
+  .branch { font-size: 11px; background: #fff; border: 1px solid #e5cf8e; border-radius: 999px; padding: 2px 8px; margin: 0 6px 4px 0; color: #6a4e0a; }
+  .arrow { text-align: center; color: #8ea1ae; font-size: 14px; line-height: 16px; height: 18px; }
+  .flow-key { font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+  .flow-key span { display: inline-block; margin-right: 12px; }
+  .flow-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1px solid #ccc; }
+
+  /* Fix cards */
+  .sumrow { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 10px -4px 4px; }
+  .sumbox { -webkit-flex: 1 1 150px; flex: 1 1 150px; border-radius: 10px; padding: 10px 12px; margin: 4px; font-size: 12px; line-height: 1.35; }
+  .sumbox b { display: block; font-size: 22px; }
+  .sumbox.g { background: #eaf4f0; color: var(--onsite); }
+  .sumbox.a { background: #fbf3dc; color: #7a5608; }
+  .sumbox.r { background: #fde8df; color: var(--terra-dark); }
+  .fix-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  .fix-card .fx-head { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-bottom: 8px; }
+  .fix-card h3 { font-size: 15px; color: var(--navy); margin-right: 10px; -webkit-flex: 1 1 240px; flex: 1 1 240px; }
+  .fix-grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -6px; }
+  .fix-grid > div { -webkit-flex: 1 1 260px; flex: 1 1 260px; min-width: 0; margin: 0 6px 8px; font-size: 13px; line-height: 1.45; }
+  .fix-grid .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.g { background: var(--onsite-soft); color: var(--onsite); }
+  .chip.a { background: var(--amber-bg); color: #7a5608; }
+  .chip.r { background: #f8dfd6; color: #8f3f27; }
+  .src { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Modal */
+  .modal-back { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(16,24,32,.5); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; z-index: 50; padding: 16px; overflow-y: auto; }
+  .modal { background: #fff; border-radius: 14px; padding: 18px 18px 16px; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; box-shadow: var(--shadow); }
+  .modal h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .choice { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; font-size: 13px; color: var(--ink); min-height: 44px; }
+  .choice[aria-pressed="true"] { border-color: var(--navy); background: #eef3f6; box-shadow: inset 0 0 0 1px var(--navy); }
+  .split-row { font-size: 13px; margin: 0 0 10px 4px; color: var(--ink); }
+  .split-row input { width: 70px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; margin: 0 6px; }
+  .modal-actions { display: -webkit-flex; display: flex; -webkit-justify-content: flex-end; justify-content: flex-end; margin-top: 8px; }
+  .modal-actions .btn { margin-left: 8px; }
+
+  .hidden { display: none !important; }
+  .foot { margin-top: 18px; font-size: 12px; color: #9aafbd; }
+  .foot .btn { margin-right: 10px; }
+  #autotest-log { display: none; white-space: pre-wrap; color: #c5d3dc; font-size: 12px; margin-top: 12px; font-family: Menlo, Consolas, monospace; }
+
+  @media (max-width: 860px) {
+    .stage { margin-right: 0; }
+    .aside { max-width: none; }
+    .panel { padding: 16px 14px 20px; }
+  }
+  @media (max-width: 560px) {
+    .page { padding: 8px 8px 28px; }
+    .long { display: none; }
+    .short { display: inline; }
+    .clock-readout .time { font-size: 20px; }
+    .clock-readout .sub { display: none; }
+    .controls .btn { margin-left: 5px; padding: 8px 9px; min-height: 38px; }
+    .chrome { padding: 8px 10px; margin-bottom: 8px; }
+    .stage { width: 100%; margin: 0 0 16px 0; }
+    .phone {
+      width: 100%;
+      height: auto;
+      padding: 0;
+      border-radius: 18px;
+      background: transparent;
+      box-shadow: none;
+    }
+    .phone-screen { height: auto; min-height: 60vh; min-height: 60dvh; border-radius: 18px; overflow: visible; display: block; box-shadow: 0 0 0 1px #2a3b47; }
+    .app-header { border-radius: 18px 18px 0 0; }
+    .phone-body { overflow: visible; padding-bottom: 110px; }
+    /* Clock in / Clock out stays pinned to the bottom of the real screen on a phone */
+    .phone-footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(0,0,0,.25);
+    }
+    .toast { position: fixed; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+    .status-bar { display: none; }
+    .banner { font-size: 13px; padding: 10px 12px; }
+    .banner .v2 { display: none; }
+    .page { padding-bottom: 120px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="banner">
+      <strong>Proposal mockup</strong> — one clock, one active ticket, gaps fill as travel. Opening a ticket starts nothing. This is not live software.
+      <span class="v2">v2 · Only one ticket can ever be active (starting a second ends the first) · Clock out is always on screen · Works in Safari (iPhone + Mac)</span>
+    </div>
+
+    <div class="chrome">
+      <div class="clock-readout">
+        <div class="label">Simulated time</div>
+        <div class="time" id="sim-time">7:00 AM</div>
+        <div class="sub">Demo day · Sat Nov 28, 2026</div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-navy" data-act="ff" data-min="15" type="button" id="btn-ff15"><span class="long">Fast-forward 15 min</span><span class="short">+15 min</span></button>
+        <button class="btn btn-navy" data-act="ff" data-min="60" type="button" id="btn-ff60"><span class="long">+1 hr</span><span class="short">+1 hr</span></button>
+        <button class="btn btn-ghost" data-act="ff" data-min="960" type="button" id="btn-ff960" title="Simulate a forgotten clock-out (stale-day rule)"><span class="long">+16 hr (forgot clock-out)</span><span class="short">+16 hr</span></button>
+        <button class="btn btn-ghost" data-act="reset" type="button" id="btn-reset"><span class="long">Reset demo</span><span class="short">Reset</span></button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-tech" aria-selected="true" data-act="tab" data-tab="tech">Tech app</button>
+      <button type="button" role="tab" id="tab-office" aria-selected="false" data-act="tab" data-tab="office">Office timeline</button>
+      <button type="button" role="tab" id="tab-timesheets" aria-selected="false" data-act="tab" data-tab="timesheets">Timesheets</button>
+      <button type="button" role="tab" id="tab-charts" aria-selected="false" data-act="tab" data-tab="charts">Workflow charts</button>
+      <button type="button" role="tab" id="tab-fixes" aria-selected="false" data-act="tab" data-tab="fixes">How it fixes sync &amp; time</button>
+    </div>
+
+    <div id="panel-tech" class="layout">
+      <div class="stage">
+        <div class="phone" aria-label="Technician phone mockup">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span id="phone-time">7:00 AM</span>
+              <span class="icons">LTE  ●●●●</span>
+            </div>
+            <div class="app-header">
+              <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="6" fill="#2c4050"/>
+                <path d="M8.5 8.5h5.2L16 22.2 18.3 8.5h5.2L16 26.2 8.5 8.5z" fill="#F7B58C"/>
+              </svg>
+              <div>
+                <div class="brand">Vera<span>Tracks</span></div>
+                <div class="who">Jordan Hale · Field technician</div>
+              </div>
+            </div>
+            <div class="phone-body" id="phone-body"></div>
+            <div class="toast" id="toast" role="status"></div>
+            <div class="phone-footer" id="phone-footer"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <h2>Suggested click-through</h2>
+        <ol>
+          <li>Tap <strong>Clock in</strong> (bottom of the phone). One day clock starts; no ticket is running.</li>
+          <li>Tap <strong>+15 min</strong> twice. That 30 min before the first ticket will be <em>Needs office review</em>.</li>
+          <li>Open <strong>#1042</strong> — nothing starts. Tap <strong>Start travel</strong>, +15 min, <strong>Arrived</strong>, +1 hr, <strong>Complete</strong>.</li>
+          <li>+15 min twice (a gap after #1042).</li>
+          <li>Open <strong>#1043</strong> → <strong>Start travel</strong>. The gap is auto-filled as travel on #1043 (toast).</li>
+          <li><strong>Try to break it:</strong> start travel on #1044 while #1043 is active. #1043 ends automatically ("Ended time on #1043") and only #1044 shows Active.</li>
+          <li>Tap <strong>Clock out</strong> any time — it is always visible and ends whatever is running.</li>
+          <li>Open the <strong>Timesheets</strong> tab to review the day, reassign auto-filled travel, and approve it. See <strong>Workflow charts</strong> and <strong>How it fixes sync &amp; time</strong> for the comparison with today's build.</li>
+        </ol>
+        <div class="legend">
+          <span><i class="swatch travel"></i>Travel</span>
+          <span><i class="swatch onsite"></i>On site</span>
+          <span><i class="swatch autofill"></i>Auto-filled travel</span>
+          <span><i class="swatch review"></i>Needs office review</span>
+          <span><i class="swatch shop"></i>Shop time</span>
+          <span><i class="swatch reassigned"></i>Reassigned</span>
+        </div>
+        <p class="note">Tradeoff: a tech who forgets to tap Start on the next ticket gets that time billed as auto-filled travel. That is why the office can reassign it (Office timeline or Timesheets). Time before the first ticket and after the last ticket is never guessed: it waits as Needs office review.</p>
+      </aside>
+    </div>
+
+    <div id="panel-office" class="hidden">
+      <div class="panel" id="office-body"></div>
+    </div>
+
+    <div id="panel-timesheets" class="hidden">
+      <div class="panel" id="timesheets-body"></div>
+    </div>
+
+    <div id="panel-charts" class="hidden">
+      <div class="panel" id="charts-body"></div>
+    </div>
+
+    <div id="panel-fixes" class="hidden">
+      <div class="panel" id="fixes-body"></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn btn-ghost" type="button" data-act="selftest" id="btn-selftest">Run self-test</button>
+      <span>Checks: one active ticket, clock out always works, gap fill, stale day, reassign, approve.</span>
+      <pre id="autotest-log"></pre>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DAY_START = 7 * 60;
+  var CAP = 120;
+  var STALE_MIN = 16 * 60;
+  var SEED_BASE = 100000;
+
+  var ticketsSeed = [
+    { id: 1042, title: "Annual fire alarm inspection", site: "Riverside Medical Plaza", address: "410 Harbor Blvd" },
+    { id: 1043, title: "Fire alarm panel trouble call", site: "Harborview Apartments", address: "88 Pier Street" },
+    { id: 1044, title: "Emergency lighting & exit sign test", site: "Westfield Elementary", address: "1200 Oak Avenue" }
+  ];
+
+  var state, toastTimer;
+
+  /* ---------- small helpers (ES5, no Date, no lookbehind) ---------- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function cloneJson(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtTime(mins) {
+    var day = Math.floor(mins / 1440);
+    var mm = mins % 1440;
+    var h = Math.floor(mm / 60);
+    var m = mm % 60;
+    var ap = h < 12 ? "AM" : "PM";
+    var h12 = h % 12;
+    if (h12 === 0) { h12 = 12; }
+    return h12 + ":" + pad2(m) + " " + ap + (day > 0 ? " (+" + day + "d)" : "");
+  }
+  function fmtDur(mins) {
+    mins = Math.round(mins);
+    if (mins < 0) { mins = 0; }
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    if (h === 0) { return m + "m"; }
+    if (m === 0) { return h + "h"; }
+    return h + "h " + m + "m";
+  }
+  function S(n, kind, tid, h1, m1, h2, m2) {
+    return { id: SEED_BASE + n, kind: kind, ticketId: tid, start: h1 * 60 + m1, end: h2 * 60 + m2 };
+  }
+
+  function seedDays() {
+    return [
+      { key: "d1", label: "Mon 11/23", clockIn: 7 * 60, clockOut: 15 * 60 + 30, approved: true,
+        tickets: [{ id: 1031, title: "Sprinkler flow switch test" }, { id: 1032, title: "Emergency lighting monthly test" }, { id: 1033, title: "Fire extinguisher annual inspection" }],
+        segments: [S(1, "shop", null, 7, 0, 7, 20), S(2, "travel", 1031, 7, 20, 7, 45), S(3, "onsite", 1031, 7, 45, 10, 15), S(4, "autofill", 1032, 10, 15, 10, 40), S(5, "onsite", 1032, 10, 40, 12, 30), S(6, "autofill", 1033, 12, 30, 12, 50), S(7, "onsite", 1033, 12, 50, 15, 30)] },
+      { key: "d2", label: "Tue 11/24", clockIn: 7 * 60 + 5, clockOut: 15 * 60 + 50, approved: true,
+        tickets: [{ id: 1034, title: "Fire alarm panel battery replacement" }, { id: 1035, title: "Smoke detector sensitivity test" }],
+        segments: [S(11, "travel", 1034, 7, 5, 7, 30), S(12, "onsite", 1034, 7, 30, 10, 0), S(13, "autofill", 1035, 10, 0, 10, 35), S(14, "onsite", 1035, 10, 35, 14, 10), S(15, "shop", null, 14, 10, 15, 50)] },
+      { key: "d3", label: "Wed 11/25", clockIn: 6 * 60 + 55, clockOut: 16 * 60 + 40, approved: false,
+        tickets: [{ id: 1036, title: "Kitchen hood suppression inspection" }, { id: 1037, title: "Fire alarm communicator trouble" }],
+        segments: [S(21, "unassigned", null, 6, 55, 7, 25), S(22, "travel", 1036, 7, 25, 7, 50), S(23, "onsite", 1036, 7, 50, 11, 0), S(24, "autofill", 1037, 11, 0, 11, 45), S(25, "onsite", 1037, 11, 45, 15, 20), S(26, "unassigned", null, 15, 20, 16, 40)] },
+      { key: "d4", label: "Thu 11/26", off: true, note: "Thanksgiving — off", clockIn: null, clockOut: null, approved: true, tickets: [], segments: [] },
+      { key: "d5", label: "Fri 11/27", clockIn: 7 * 60, clockOut: 15 * 60, approved: false,
+        tickets: [{ id: 1038, title: "Exit sign & emergency lighting test" }, { id: 1039, title: "Fire pump weekly churn test" }],
+        segments: [S(31, "travel", 1038, 7, 0, 7, 20), S(32, "onsite", 1038, 7, 20, 10, 45), S(33, "autofill", 1039, 10, 45, 11, 5), S(34, "onsite", 1039, 11, 5, 15, 0)] }
+    ];
+  }
+
+  function freshState() {
+    return {
+      now: DAY_START,
+      clockedIn: false,
+      clockInAt: null,
+      clockOutAt: null,
+      segments: [],
+      seq: 1,
+      tickets: ticketsSeed.map(function (t) {
+        return { id: t.id, title: t.title, site: t.site, address: t.address, complete: false };
+      }),
+      view: "list",
+      viewingId: null,
+      tab: "tech",
+      stale: null,
+      approved: false,
+      tsSel: "today",
+      seedDays: seedDays(),
+      modal: null,
+      lastToast: "",
+      scrollTop: false
+    };
+  }
+
+  /* ---------- day / segment model: a single source of truth ---------- */
+  function nextId() { return state.seq++; }
+  function segEnd(s) { return s.end == null ? state.now : s.end; }
+  function segDur(s) { return Math.max(0, segEnd(s) - s.start); }
+
+  function openSeg() {
+    for (var i = 0; i < state.segments.length; i++) {
+      if (state.segments[i].end == null) { return state.segments[i]; }
+    }
+    return null;
+  }
+  function openCount() {
+    var n = 0;
+    for (var i = 0; i < state.segments.length; i++) {
+      if (state.segments[i].end == null) { n++; }
+    }
+    return n;
+  }
+  /* The only active ticket is whatever the one open segment says. Nothing else stores "active". */
+  function activeTicketId() {
+    var s = openSeg();
+    if (s && s.ticketId && (s.kind === "travel" || s.kind === "onsite")) { return s.ticketId; }
+    return null;
+  }
+  function closeOpen() {
+    var s = openSeg();
+    if (!s) { return null; }
+    if (state.now <= s.start) {
+      state.segments = state.segments.filter(function (x) { return x.id !== s.id; });
+      return null;
+    }
+    s.end = state.now;
+    return s;
+  }
+  function pushSeg(kind, ticketId) {
+    var seg = { id: nextId(), kind: kind, ticketId: ticketId || null, start: state.now, end: null };
+    state.segments.push(seg);
+    return seg;
+  }
+  function ticketById(id) {
+    for (var i = 0; i < state.tickets.length; i++) {
+      if (state.tickets[i].id === id) { return state.tickets[i]; }
+    }
+    return null;
+  }
+  function isTicketKind(k) { return k === "travel" || k === "onsite" || k === "autofill" || k === "reassigned"; }
+  function prevTicketIdBefore(seg, list) {
+    var found = null;
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.id === seg.id) { break; }
+      if (s.ticketId && isTicketKind(s.kind)) { found = s.ticketId; }
+    }
+    return found;
+  }
+  function timeOnTicket(id) {
+    var n = 0;
+    state.segments.forEach(function (s) { if (s.ticketId === id && isTicketKind(s.kind)) { n += segDur(s); } });
+    return n;
+  }
+  function ticketInfo(t) {
+    if (t.complete) { return { cls: "done", pill: "Complete", pcls: "done" }; }
+    var a = activeTicketId();
+    if (a === t.id) {
+      var s = openSeg();
+      return { cls: "active", pill: "Active · " + (s.kind === "travel" ? "Travel" : "On site"), pcls: "live" };
+    }
+    if (timeOnTicket(t.id) > 0) { return { cls: "paused", pill: "Paused", pcls: "paused" }; }
+    return { cls: "", pill: "Scheduled", pcls: "" };
+  }
+  function dayElapsed() {
+    if (state.clockInAt == null) { return 0; }
+    var end = state.clockOutAt != null ? state.clockOutAt : state.now;
+    return Math.max(0, end - state.clockInAt);
+  }
+
+  /* ---------- toast ---------- */
+  function showToast(msg) {
+    state.lastToast = msg;
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast show";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = "toast"; }, 3800);
+  }
+
+  /* ---------- actions ---------- */
+  function clockIn() {
+    if (state.clockedIn || state.clockOutAt != null) { return false; }
+    state.clockedIn = true;
+    state.clockInAt = state.now;
+    state.stale = null;
+    pushSeg("unassigned", null);
+    showToast("Day clock started. No ticket is running.");
+    return true;
+  }
+
+  /* Clock out is never refused while clocked in; it closes whatever is running. */
+  function clockOut() {
+    if (!state.clockedIn) { return false; }
+    var prev = activeTicketId();
+    closeOpen();
+    state.clockedIn = false;
+    state.clockOutAt = state.now;
+    showToast("Clocked out" + (prev ? ". Ended time on #" + prev : "") + " · day total " + fmtDur(state.clockOutAt - state.clockInAt));
+    return true;
+  }
+
+  function fillGap(closed, ticketId) {
+    var prior = prevTicketIdBefore(closed, state.segments);
+    if (!prior) { return null; }
+    var d = closed.end - closed.start;
+    if (d <= 0) { return null; }
+    if (d > CAP) {
+      var cut = closed.end - CAP;
+      var rest = { id: nextId(), kind: "autofill", ticketId: ticketId, start: cut, end: closed.end };
+      closed.end = cut;
+      state.segments.splice(state.segments.indexOf(closed) + 1, 0, rest);
+      return { mins: CAP, excess: d - CAP };
+    }
+    closed.kind = "autofill";
+    closed.ticketId = ticketId;
+    return { mins: d, excess: 0 };
+  }
+
+  function startTicketTime(id, kind) {
+    if (!state.clockedIn) {
+      showToast(state.clockOutAt != null ? "You're clocked out. Ticket time can't start." : "Clock in first. Opening a ticket does not start time.");
+      return false;
+    }
+    var t = ticketById(id);
+    if (!t) { return false; }
+    if (t.complete) { showToast("#" + id + " is complete."); return false; }
+    var cur = openSeg();
+    if (cur && cur.ticketId === id && cur.kind === kind) {
+      showToast("Already " + (kind === "travel" ? "traveling to" : "on site at") + " #" + id + ".");
+      return false;
+    }
+    var prev = activeTicketId();
+    var closed = closeOpen();
+    var parts = [];
+    if (prev && prev !== id) { parts.push("Ended time on #" + prev); }
+    if (prev === id) { parts.push(kind === "onsite" ? "Travel ended · on-site time started on #" + id : "On-site ended · travel started on #" + id); }
+    if (closed && closed.kind === "unassigned") {
+      var filled = fillGap(closed, id);
+      if (filled) {
+        parts.push(fmtDur(filled.mins) + " auto-filled as travel on #" + id + (filled.excess ? " (capped at " + CAP + " min; " + fmtDur(filled.excess) + " left for office review)" : ""));
+      }
+    }
+    pushSeg(kind, id);
+    if (!parts.length) { parts.push((kind === "travel" ? "Travel" : "On-site time") + " started on #" + id); }
+    showToast(parts.join(". "));
+    return true;
+  }
+
+  function completeTicket(id) {
+    if (!state.clockedIn) { return false; }
+    var t = ticketById(id);
+    if (!t || t.complete) { return false; }
+    var wasActive = activeTicketId() === id;
+    if (wasActive) {
+      closeOpen();
+      pushSeg("unassigned", null);
+    }
+    t.complete = true;
+    showToast("Completed #" + id + (wasActive ? ". Time until the next Start will auto-fill as travel on that ticket." : "."));
+    return true;
+  }
+
+  /* Day open >= 16 h: the open segment is reconciled at 0 min and the day is flagged for the office. */
+  function checkStale() {
+    if (!state.clockedIn || state.clockInAt == null) { return; }
+    if (state.now - state.clockInAt < STALE_MIN) { return; }
+    var s = openSeg();
+    var tid = s ? s.ticketId : null;
+    if (s) {
+      s.end = s.start;
+      state.segments = state.segments.filter(function (x) { return x.id !== s.id; });
+    }
+    var last = state.segments.length ? state.segments[state.segments.length - 1].end : state.clockInAt;
+    state.clockedIn = false;
+    state.clockOutAt = last;
+    state.stale = { ticketId: tid, at: s ? s.start : last, mins: s ? state.now - s.start : 0 };
+    showToast("Day was open 16 h+. The running segment was reconciled at 0 min and flagged for the office.");
+  }
+
+  function ff(min) {
+    state.now += min;
+    checkStale();
+  }
+
+  function reset() {
+    clearTimeout(toastTimer);
+    var el = document.getElementById("toast");
+    if (el) { el.className = "toast"; }
+    state = freshState();
+  }
+
+  /* ---------- day views (today + seeded past days) ---------- */
+  function todayDay() {
+    return { key: "today", label: "Sat 11/28", sub: "Today (demo)", clockIn: state.clockInAt, clockOut: state.clockOutAt, segments: state.segments, tickets: state.tickets, approved: state.approved };
+  }
+  function allDays() { return state.seedDays.concat([todayDay()]); }
+  function dayByKey(k) {
+    var all = allDays();
+    for (var i = 0; i < all.length; i++) { if (all[i].key === k) { return all[i]; } }
+    return todayDay();
+  }
+  function isApproved(day) { return day.key === "today" ? state.approved : !!day.approved; }
+  function dayElapsedOf(day) {
+    if (day.off || day.clockIn == null) { return 0; }
+    var end = day.clockOut != null ? day.clockOut : state.now;
+    return Math.max(0, end - day.clockIn);
+  }
+  function minsOfKind(day, kind) {
+    var n = 0;
+    day.segments.forEach(function (s) { if (s.kind === kind) { n += segDur(s); } });
+    return n;
+  }
+  function dayStatus(day) {
+    if (day.off) { return { t: "Off", c: "" }; }
+    if (day.key === "today") {
+      if (day.clockIn == null) { return { t: "Not started", c: "" }; }
+      if (state.clockedIn) { return { t: "In progress", c: "travel" }; }
+    }
+    if (isApproved(day)) { return { t: "Approved", c: "ok" }; }
+    if (minsOfKind(day, "unassigned") > 0 || (day.key === "today" && state.stale)) { return { t: day.key === "today" && state.stale ? "Needs review · stale day" : "Needs review", c: "review" }; }
+    return { t: "Ready to approve", c: "onsite" };
+  }
+  function approveBlock(day) {
+    if (day.off) { return "No time on this day."; }
+    if (isApproved(day)) { return "Approved."; }
+    if (day.clockIn == null) { return "The tech has not clocked in."; }
+    if (day.key === "today" && state.clockedIn) { return "The tech is still clocked in."; }
+    var r = minsOfKind(day, "unassigned");
+    if (r > 0) { return "Resolve " + fmtDur(r) + " of Needs office review first (reassign it to a ticket or shop time)."; }
+    return "";
+  }
+
+  function findSegLoc(id) {
+    var all = allDays();
+    for (var i = 0; i < all.length; i++) {
+      var d = all[i];
+      for (var j = 0; j < d.segments.length; j++) {
+        if (d.segments[j].id === id) { return { seg: d.segments[j], list: d.segments, day: d }; }
+      }
+    }
+    return null;
+  }
+
+  function totalsFor(day) {
+    var map = {};
+    day.tickets.forEach(function (t) { map[t.id] = { id: t.id, title: t.title, travel: 0, onsite: 0, autofill: 0, reassigned: 0, total: 0 }; });
+    var review = 0, shop = 0;
+    day.segments.forEach(function (s) {
+      var d = segDur(s);
+      if (s.kind === "unassigned") { review += d; }
+      else if (s.kind === "shop") { shop += d; }
+      else if (s.ticketId && map[s.ticketId]) {
+        map[s.ticketId][s.kind] += d;
+        map[s.ticketId].total += d;
+      }
+    });
+    return { rows: day.tickets.map(function (t) { return map[t.id]; }), review: review, shop: shop };
+  }
+
+  function colorFor(kind) {
+    if (kind === "travel") { return "var(--travel)"; }
+    if (kind === "onsite") { return "var(--onsite)"; }
+    if (kind === "autofill") { return "repeating-linear-gradient(-45deg, #F7B58C, #F7B58C 4px, #e07a45 4px, #e07a45 8px)"; }
+    if (kind === "unassigned") { return "var(--amber)"; }
+    if (kind === "shop") { return "var(--shop)"; }
+    if (kind === "reassigned") { return "#7a5a8a"; }
+    return "#99a";
+  }
+  function kindLabel(s) {
+    if (s.kind === "travel") { return "Travel"; }
+    if (s.kind === "onsite") { return "On site"; }
+    if (s.kind === "autofill") { return "Auto-filled travel"; }
+    if (s.kind === "unassigned") { return "Needs office review"; }
+    if (s.kind === "shop") { return "Shop time"; }
+    if (s.kind === "reassigned") { return "Reassigned" + (s.was === "unassigned" ? " (was needs review)" : " (was auto-filled)"); }
+    return s.kind;
+  }
+  function segLabel(s) {
+    var t = s.ticketId ? " #" + s.ticketId : "";
+    if (s.kind === "travel") { return "Travel" + t; }
+    if (s.kind === "onsite") { return "On site" + t; }
+    if (s.kind === "autofill") { return "Auto-filled travel" + t; }
+    if (s.kind === "unassigned") { return "Needs office review"; }
+    if (s.kind === "shop") { return "Shop time"; }
+    if (s.kind === "reassigned") { return "Reassigned" + t; }
+    return s.kind;
+  }
+  function tagFor(s) {
+    var cls = s.kind === "unassigned" ? "review" : s.kind;
+    return '<span class="tag ' + cls + '">' + esc(kindLabel(s)) + "</span>";
+  }
+  function statusLabel(t) { return ticketInfo(t).pill; }
+
+  function activityText() {
+    var open = openSeg();
+    if (!state.clockedIn && state.clockOutAt == null) { return "Not on the clock"; }
+    if (!state.clockedIn) { return "Clocked out at " + fmtTime(state.clockOutAt) + (state.stale ? " (stale day, flagged)" : ""); }
+    if (!open) { return "No active segment"; }
+    if (open.kind === "travel") { return "Traveling to #" + open.ticketId + " · " + fmtDur(segDur(open)); }
+    if (open.kind === "onsite") { return "On site at #" + open.ticketId + " · " + fmtDur(segDur(open)); }
+    return "No active ticket · " + fmtDur(segDur(open)) + " waiting for review";
+  }
+
+  /* ---------- reassign (office action) ---------- */
+  function openReassign(sid) {
+    var loc = findSegLoc(sid);
+    if (!loc || isApproved(loc.day)) { return; }
+    var s = loc.seg;
+    if (s.end == null || (s.kind !== "autofill" && s.kind !== "unassigned")) { return; }
+    var prev = prevTicketIdBefore(s, loc.list);
+    state.modal = { sid: sid, choice: prev ? "t:" + prev : "shop", splitMins: 15 };
+  }
+
+  function applyReassign() {
+    var m = state.modal;
+    if (!m) { return; }
+    var loc = findSegLoc(m.sid);
+    state.modal = null;
+    if (!loc || isApproved(loc.day)) { return; }
+    var s = loc.seg;
+    var d = segDur(s);
+    var ch = m.choice;
+    if (ch === "keep") { return; }
+    if (ch === "shop") { s.was = s.kind; s.kind = "shop"; s.ticketId = null; return; }
+    if (ch.indexOf("t:") === 0) {
+      s.was = s.kind; s.kind = "reassigned"; s.ticketId = parseInt(ch.slice(2), 10);
+      return;
+    }
+    if (ch === "split") {
+      var prev = prevTicketIdBefore(s, loc.list);
+      var input = document.getElementById("split-mins");
+      var mins = input ? parseInt(input.value, 10) : m.splitMins;
+      if (isNaN(mins)) { mins = 0; }
+      mins = Math.max(0, Math.min(d, mins));
+      if (!prev || mins === 0) { return; }
+      if (mins === d) { s.was = s.kind; s.kind = "reassigned"; s.ticketId = prev; return; }
+      var rest = { id: nextId(), kind: s.kind, ticketId: s.ticketId, start: s.start + mins, end: s.end };
+      s.was = s.kind; s.kind = "reassigned"; s.ticketId = prev; s.end = s.start + mins;
+      loc.list.splice(loc.list.indexOf(s) + 1, 0, rest);
+    }
+  }
+
+  function approveDay(key) {
+    var day = dayByKey(key);
+    if (approveBlock(day)) { return; }
+    if (key === "today") { state.approved = true; }
+    else { day.approved = true; }
+  }
+
+  /* ---------- renderers ---------- */
+  function miniBarHtml() {
+    var total = dayElapsed() || 1;
+    var html = '<div class="mini-bar" aria-hidden="true">';
+    state.segments.forEach(function (s) {
+      var d = segDur(s);
+      if (d === 0) { return; }
+      html += '<i style="width:' + Math.max(1.5, (d / total) * 100) + "%;background:" + colorFor(s.kind) + '"></i>';
+    });
+    return html + "</div>";
+  }
+
+  function counterHtml(label, value, cls) {
+    return '<div class="counter ' + (cls || "") + '"><div class="c-l">' + label + '</div><div class="c-v">' + value + "</div></div>";
+  }
+
+  function liveCounters() {
+    var tt = 0;
+    state.segments.forEach(function (s) { if (s.ticketId && isTicketKind(s.kind)) { tt += segDur(s); } });
+    var rv = minsOfKind(todayDay(), "unassigned");
+    var a = activeTicketId();
+    return '<div class="counters">' +
+      counterHtml("Active ticket", a ? "#" + a : "None", a ? "hot" : "") +
+      counterHtml("On tickets", fmtDur(tt), "") +
+      counterHtml("Needs review", fmtDur(rv), rv > 0 ? "warn" : "") + "</div>";
+  }
+
+  function clockCard() {
+    var html = '<div class="clock-card"><div class="kicker">Day clock · one per tech</div>';
+    if (!state.clockedIn && state.clockOutAt == null) {
+      html += '<div class="day-time idle">Not clocked in</div>';
+      html += '<div class="activity">Tap <strong>Clock in</strong> below to start the one day clock. Opening a ticket will not start anything.</div>';
+    } else {
+      html += '<div class="day-time" id="day-clock">' + fmtDur(dayElapsed()) + "</div>";
+      html += '<div class="activity">' + (state.clockedIn ? '<span class="live-dot"></span>' : "") + esc(activityText()) + "</div>";
+      html += liveCounters();
+    }
+    return html + "</div>";
+  }
+
+  function renderPhoneList() {
+    var html = clockCard();
+    if (state.segments.length) {
+      html += '<div class="section-label"><span>Today so far</span><span>' + fmtTime(state.clockInAt) + " – " + fmtTime(state.clockOutAt != null ? state.clockOutAt : state.now) + "</span></div>";
+      html += miniBarHtml() + '<ul class="seg-list">';
+      state.segments.forEach(function (s) {
+        if (segDur(s) === 0) { return; }
+        html += "<li><span>" + esc(segLabel(s)) + '</span><span class="when">' + fmtTime(s.start) + "–" + (s.end == null ? "now" : fmtTime(s.end)) + " · " + fmtDur(segDur(s)) + "</span></li>";
+      });
+      html += "</ul>";
+    }
+    html += '<div class="section-label"><span>Assigned tickets</span><span>1 active at a time</span></div>';
+    html += '<p class="hint">Tap a ticket to open it. Opening a ticket starts nothing.</p>';
+    state.tickets.forEach(function (t) {
+      var inf = ticketInfo(t);
+      html += '<button type="button" class="ticket ' + inf.cls + '" data-act="open-ticket" data-id="' + t.id + '">';
+      html += '<div class="top"><span class="num">#' + t.id + '</span><span class="pill ' + inf.pcls + '">' + esc(inf.pill) + "</span></div>";
+      html += '<div class="title">' + esc(t.title) + "</div>";
+      html += '<div class="meta">' + esc(t.site) + " · " + esc(t.address) + "</div>";
+      if (inf.cls === "paused") { html += '<div class="meta">Time recorded: ' + fmtDur(timeOnTicket(t.id)) + "</div>"; }
+      html += "</button>";
+    });
+    return html;
+  }
+
+  function renderPhoneDetail() {
+    var t = ticketById(state.viewingId);
+    if (!t) { return renderPhoneList(); }
+    var inf = ticketInfo(t);
+    var active = activeTicketId();
+    var cur = openSeg();
+    var html = '<button class="back" type="button" data-act="back">← Tickets</button>';
+    html += '<div class="view-banner">Viewing only. Opening this ticket did not start a timer.</div>';
+    html += '<div class="kicker">#' + t.id + " · " + esc(inf.pill) + "</div>";
+    html += '<div class="detail-title">' + esc(t.title) + "</div>";
+    html += '<div class="detail-site">' + esc(t.site) + "<br>" + esc(t.address) + "</div>";
+
+    if (!state.clockedIn && state.clockOutAt == null) { html += '<div class="warn">Clock in first (bottom of the screen). Ticket time cannot run without the day clock.</div>'; }
+    if (!state.clockedIn && state.clockOutAt != null) { html += '<div class="warn">You are clocked out. Ticket time is stopped for today.</div>'; }
+    if (state.clockedIn && active && active !== t.id && !t.complete) { html += '<div class="warn">#' + active + " is the active ticket. Starting time here will end it.</div>"; }
+    if (active === t.id) { html += '<div class="ok-note">This is the one active ticket right now.</div>'; }
+
+    html += '<div class="actions-stack">';
+    if (!t.complete && state.clockedIn) {
+      var tr = cur && cur.ticketId === t.id && cur.kind === "travel";
+      var os = cur && cur.ticketId === t.id && cur.kind === "onsite";
+      html += '<button class="btn btn-terra" data-act="start-travel" data-id="' + t.id + '" type="button"' + (tr ? " disabled" : "") + ">" + (tr ? "Traveling now" : "Start travel") + "</button>";
+      html += '<button class="btn btn-navy" data-act="arrived" data-id="' + t.id + '" type="button"' + (os ? " disabled" : "") + ">" + (os ? "On site now" : "Arrived") + "</button>";
+      html += '<button class="btn btn-navy" data-act="inprogress" data-id="' + t.id + '" type="button"' + (os ? " disabled" : "") + ">Set status: In progress / On site</button>";
+      if (timeOnTicket(t.id) > 0) { html += '<button class="btn btn-danger" data-act="complete" data-id="' + t.id + '" type="button">Complete ticket</button>'; }
+    } else if (t.complete) {
+      html += '<p class="hint">This ticket is complete. Its time stays on the day timeline.</p>';
+    }
+    html += "</div>";
+    html += '<div class="section-label"><span>Live counters</span></div>' + clockCard();
+    return html;
+  }
+
+  function renderFooter() {
+    if (!state.clockedIn && state.clockOutAt == null) {
+      return '<div><div class="f-label">Day clock</div><div class="f-time">Off</div></div><button class="btn btn-terra" type="button" data-act="clock-in" id="btn-clock-in">Clock in</button>';
+    }
+    if (state.clockedIn) {
+      return '<div><div class="f-label">Day clock</div><div class="f-time" id="foot-time">' + fmtDur(dayElapsed()) + '</div></div><button class="btn btn-danger" type="button" data-act="clock-out" id="btn-clock-out">Clock out</button>';
+    }
+    return '<div><div class="f-label">Clocked out ' + fmtTime(state.clockOutAt) + '</div><div class="f-time">' + fmtDur(dayElapsed()) + '</div></div><button class="btn btn-navy" type="button" data-act="tab" data-tab="timesheets" id="btn-view-ts">View timesheet</button>';
+  }
+
+  function staleBanner() {
+    if (!state.stale) { return ""; }
+    return '<div class="note-box amber"><strong>Flagged for the office: stale day.</strong> The day was still open after 16 hours. The running segment' + (state.stale.ticketId ? " on #" + state.stale.ticketId : "") + " was reconciled at 0 min (it would otherwise have been " + fmtDur(state.stale.mins) + "). The office decides what, if anything, to credit.</div>";
+  }
+
+  function renderOffice() {
+    var html = '<div class="panel-head"><div><h1>Office · Day timeline</h1><div class="sub">Jordan Hale · Sat Nov 28, 2026 (demo day) · simulated ' + fmtTime(state.now) + "</div></div></div>";
+    if (state.clockInAt == null) {
+      return html + '<div class="empty">Clock in on the Tech app to start the day. The timeline stays empty until the day clock is running.</div>';
+    }
+    var total = dayElapsed() || 1;
+    var end = state.clockOutAt != null ? state.clockOutAt : state.now;
+    html += staleBanner();
+    html += '<div class="timeline-label">Day timeline · ' + fmtTime(state.clockInAt) + " – " + fmtTime(end) + (state.clockedIn ? " · live" : "") + "</div>";
+    html += '<div class="timeline">';
+    state.segments.forEach(function (s) {
+      var d = segDur(s);
+      if (d === 0) { return; }
+      var clickable = !state.approved && s.end != null && (s.kind === "autofill" || s.kind === "unassigned");
+      var title = segLabel(s) + " · " + fmtTime(s.start) + "–" + (s.end == null ? "now" : fmtTime(s.end)) + " · " + fmtDur(d) + (clickable ? " — click to reassign" : "");
+      html += '<button type="button" class="' + (clickable ? "clickable" : "") + '" style="width:' + Math.max(1.2, (d / total) * 100) + "%;background:" + colorFor(s.kind) + '" title="' + esc(title) + '" aria-label="' + esc(title) + '" data-act="' + (clickable ? "reassign" : "noop") + '" data-sid="' + s.id + '">' + esc(segLabel(s)) + "</button>";
+    });
+    html += '</div><div class="time-axis"><span>' + fmtTime(state.clockInAt) + "</span><span>" + fmtTime(end) + "</span></div>";
+    html += '<div class="legend" style="color:var(--muted);margin:12px 0 4px">' +
+      '<span><i class="swatch travel"></i>Travel</span><span><i class="swatch onsite"></i>On site</span><span><i class="swatch autofill"></i>Auto-filled travel (click to reassign)</span><span><i class="swatch review"></i>Needs office review (click to resolve)</span><span><i class="swatch shop"></i>Shop</span><span><i class="swatch reassigned"></i>Reassigned</span></div>';
+    var totals = totalsFor(todayDay());
+    html += '<div class="timeline-label">Per-ticket totals</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ticket</th><th>Breakdown</th><th class="num">Total</th></tr></thead><tbody>';
+    totals.rows.forEach(function (m) {
+      var bits = [];
+      if (m.travel) { bits.push("Travel " + fmtDur(m.travel)); }
+      if (m.autofill) { bits.push('<span class="tag autofill">Auto-filled travel ' + fmtDur(m.autofill) + "</span>"); }
+      if (m.onsite) { bits.push("On site " + fmtDur(m.onsite)); }
+      if (m.reassigned) { bits.push('<span class="tag reassigned">Reassigned in ' + fmtDur(m.reassigned) + "</span>"); }
+      html += "<tr><td><strong>#" + m.id + '</strong><br><span class="sub">' + esc(m.title) + "</span></td><td>" + (bits.join("<br>") || "—") + '</td><td class="num">' + (m.total ? fmtDur(m.total) : "—") + "</td></tr>";
+    });
+    if (totals.shop) { html += '<tr><td><strong>Shop time</strong></td><td><span class="tag shop">Shop</span></td><td class="num">' + fmtDur(totals.shop) + "</td></tr>"; }
+    if (totals.review) { html += '<tr><td><strong>Unassigned</strong></td><td><span class="tag review">Needs office review</span><br><span class="sub">Before the first ticket and after the last, until clock out.</span></td><td class="num">' + fmtDur(totals.review) + "</td></tr>"; }
+    html += '</tbody><tfoot><tr><td>Day total</td><td></td><td class="num">' + fmtDur(dayElapsed()) + "</td></tr></tfoot></table></div>";
+    html += '<div class="note-box">If a tech forgets to tap Start on the next ticket, the gap is billed as auto-filled travel on the ticket they eventually start. Click a striped segment to move it to the previous ticket, to shop time, or to split it. The full day sheet with approval is in the <strong>Timesheets</strong> tab.</div>';
+    return html;
+  }
+
+  function segTableHtml(day) {
+    var locked = isApproved(day);
+    var html = '<div class="tbl-wrap"><table class="tbl" id="ts-seg-table"><thead><tr><th>Ticket</th><th>Type</th><th>Start</th><th>End</th><th class="num">Min</th><th></th></tr></thead><tbody>';
+    var rows = 0;
+    day.segments.forEach(function (s) {
+      var d = segDur(s);
+      if (d === 0) { return; }
+      rows++;
+      var can = !locked && s.end != null && (s.kind === "autofill" || s.kind === "unassigned");
+      html += "<tr><td>" + (s.ticketId ? "<strong>#" + s.ticketId + "</strong>" : "—") + "</td><td>" + tagFor(s) + "</td><td>" + fmtTime(s.start) + "</td><td>" + (s.end == null ? '<span class="tag travel">running</span>' : fmtTime(s.end)) + '</td><td class="num">' + Math.round(d) + "</td><td>" +
+        (can ? '<button class="btn btn-sm btn-navy" type="button" data-act="reassign" data-sid="' + s.id + '">Reassign</button>' : "") + "</td></tr>";
+    });
+    if (!rows) { html += '<tr><td colspan="6" class="sub">No time recorded yet.</td></tr>'; }
+    return html + "</tbody></table></div>";
+  }
+
+  function renderTimesheets() {
+    var days = allDays();
+    var sel = dayByKey(state.tsSel);
+    var weekTotal = 0;
+    days.forEach(function (d) { weekTotal += dayElapsedOf(d); });
+    var html = '<div class="panel-head"><div><h1>Timesheets · Jordan Hale</h1><div class="sub">Week of Mon Nov 23, 2026 · reflects the live demo day</div></div><div class="sub"><strong id="week-total">Week total ' + fmtDur(weekTotal) + "</strong></div></div>";
+    html += '<h2>Week</h2><div id="ts-week">';
+    days.forEach(function (d) {
+      var st = dayStatus(d);
+      html += '<button type="button" class="week-row' + (d.key === sel.key ? " sel" : "") + '" data-act="ts-day" data-key="' + d.key + '"><span class="w-day">' + esc(d.label) + "<small>" + esc(d.off ? d.note : d.key === "today" ? "Today (demo)" : (d.clockIn != null ? fmtTime(d.clockIn) + " – " + fmtTime(d.clockOut) : "")) + '</small></span><span class="w-hrs">' + (d.off ? "—" : fmtDur(dayElapsedOf(d))) + '</span><span class="w-st"><span class="tag ' + st.c + '">' + esc(st.t) + "</span></span></button>";
+    });
+    html += "</div>";
+
+    var st2 = dayStatus(sel);
+    html += "<h2>" + esc(sel.label) + (sel.key === "today" ? " · today (demo)" : "") + ' <span class="tag ' + st2.c + '" style="vertical-align:2px">' + esc(st2.t) + "</span></h2>";
+    if (sel.off) { return html + '<div class="empty">' + esc(sel.note) + ". No time to review.</div>"; }
+    if (sel.clockIn == null) { return html + '<div class="empty">The tech has not clocked in yet. Use the Tech app tab to start the day.</div>'; }
+    html += '<div class="sub" style="margin-bottom:8px">Clock in <strong>' + fmtTime(sel.clockIn) + "</strong> · Clock out <strong>" + (sel.clockOut != null ? fmtTime(sel.clockOut) : "still on the clock") + "</strong> · Day total <strong>" + fmtDur(dayElapsedOf(sel)) + "</strong></div>";
+    if (sel.key === "today") { html += staleBanner(); }
+    html += segTableHtml(sel);
+
+    var totals = totalsFor(sel);
+    html += '<h2>Per-ticket totals</h2><div class="tbl-wrap"><table class="tbl" id="ts-ticket-table"><thead><tr><th>Ticket</th><th class="num">Travel</th><th class="num">Auto-filled</th><th class="num">On site</th><th class="num">Reassigned</th><th class="num">Total</th></tr></thead><tbody>';
+    totals.rows.forEach(function (m) {
+      html += "<tr><td><strong>#" + m.id + '</strong><br><span class="sub">' + esc(m.title) + '</span></td><td class="num">' + (m.travel ? fmtDur(m.travel) : "—") + '</td><td class="num">' + (m.autofill ? fmtDur(m.autofill) : "—") + '</td><td class="num">' + (m.onsite ? fmtDur(m.onsite) : "—") + '</td><td class="num">' + (m.reassigned ? fmtDur(m.reassigned) : "—") + '</td><td class="num"><strong>' + (m.total ? fmtDur(m.total) : "—") + "</strong></td></tr>";
+    });
+    html += '<tr><td><strong>Shop time</strong></td><td colspan="4"></td><td class="num">' + (totals.shop ? fmtDur(totals.shop) : "—") + '</td></tr><tr><td><strong>Needs office review</strong></td><td colspan="4"></td><td class="num">' + (totals.review ? '<span class="tag review">' + fmtDur(totals.review) + "</span>" : "—") + "</td></tr>";
+    html += '</tbody><tfoot><tr><td>Day total</td><td colspan="4"></td><td class="num">' + fmtDur(dayElapsedOf(sel)) + "</td></tr></tfoot></table></div>";
+
+    var block = approveBlock(sel);
+    var approved = isApproved(sel);
+    html += '<div class="approve-bar"><div class="why">' + (approved ? "Approved by the office. Segments are locked." : block ? esc(block) : "Everything is assigned. Ready to approve.") + "</div>" +
+      '<button class="btn btn-ok" type="button" data-act="approve" data-key="' + sel.key + '" id="btn-approve"' + (approved || block ? " disabled" : "") + ">" + (approved ? "Approved ✓" : "Approve day") + "</button></div>";
+    html += '<div class="note-box green">Office actions: <strong>Reassign</strong> an auto-filled travel block (to the previous ticket, shop time, another ticket, or split it) when a tech forgot to tap Start. Resolve <em>Needs office review</em> time, then approve the day.</div>';
+    return html;
+  }
+
+  function renderModal() {
+    var root = document.getElementById("modal-root");
+    var m = state.modal;
+    if (!m) { root.innerHTML = ""; return; }
+    var loc = findSegLoc(m.sid);
+    if (!loc) { root.innerHTML = ""; state.modal = null; return; }
+    var s = loc.seg, day = loc.day, d = segDur(s);
+    var prev = prevTicketIdBefore(s, loc.list);
+    var isAuto = s.kind === "autofill";
+    var title = isAuto ? "Reassign auto-filled travel" : "Resolve unassigned time";
+    var html = '<div class="modal-back" data-act="modal-backdrop"><div class="modal" role="dialog" aria-labelledby="reassign-title"><h3 id="reassign-title">' + title + "</h3>";
+    html += "<p>" + fmtDur(d) + " · " + fmtTime(s.start) + "–" + fmtTime(s.end) + (isAuto ? " · currently travel on #" + s.ticketId : " · before the first ticket or after the last") + ". Pick where this time belongs.</p>";
+    html += '<button type="button" class="choice" data-act="choice" data-choice="keep" aria-pressed="' + (m.choice === "keep") + '">Keep as is</button>';
+    day.tickets.forEach(function (t) {
+      if (isAuto && t.id === s.ticketId) { return; }
+      html += '<button type="button" class="choice" data-act="choice" data-choice="t:' + t.id + '" aria-pressed="' + (m.choice === "t:" + t.id) + '">Move to #' + t.id + " — " + esc(t.title) + (t.id === prev ? " (previous ticket)" : "") + "</button>";
+    });
+    html += '<button type="button" class="choice" data-act="choice" data-choice="shop" aria-pressed="' + (m.choice === "shop") + '">Reassign to shop time</button>';
+    if (isAuto && prev) {
+      html += '<button type="button" class="choice" data-act="choice" data-choice="split" aria-pressed="' + (m.choice === "split") + '">Split: part to previous ticket, rest stays</button>';
+      if (m.choice === "split") {
+        html += '<div class="split-row">Move<input id="split-mins" type="number" inputmode="numeric" min="1" max="' + d + '" value="' + (m.splitMins != null ? m.splitMins : Math.min(15, d)) + '">min to #' + prev + ", rest stays as travel on #" + s.ticketId + ".</div>";
+      }
+    }
+    html += '<div class="modal-actions"><button type="button" class="btn" data-act="modal-cancel" id="btn-modal-cancel">Cancel</button><button type="button" class="btn btn-terra" data-act="modal-apply" id="btn-modal-apply">Apply</button></div></div></div>';
+    root.innerHTML = html;
+  }
+
+  function render() {
+    var simEl = document.getElementById("sim-time");
+    simEl.textContent = fmtTime(state.now);
+    document.getElementById("phone-time").textContent = fmtTime(state.now);
+    var tabs = ["tech", "office", "timesheets", "charts", "fixes"];
+    tabs.forEach(function (t) {
+      document.getElementById("tab-" + t).setAttribute("aria-selected", state.tab === t ? "true" : "false");
+      var p = document.getElementById("panel-" + t);
+      if (state.tab === t) { p.classList.remove("hidden"); } else { p.classList.add("hidden"); }
+    });
+    var pb = document.getElementById("phone-body");
+    var top = pb.scrollTop;
+    pb.innerHTML = state.view === "detail" ? renderPhoneDetail() : renderPhoneList();
+    pb.scrollTop = state.scrollTop ? 0 : top;
+    if (state.scrollTop && window.matchMedia && window.matchMedia("(max-width: 560px)").matches) {
+      var r = document.querySelector(".phone-screen").getBoundingClientRect();
+      if (r.top < 70) { window.scrollTo(0, (window.pageYOffset || 0) + r.top - 70); }
+    }
+    state.scrollTop = false;
+    document.getElementById("phone-footer").innerHTML = renderFooter();
+    document.getElementById("office-body").innerHTML = renderOffice();
+    document.getElementById("timesheets-body").innerHTML = renderTimesheets();
+    renderModal();
+  }
+
+  /* ---------- static content: workflow charts + fixes ---------- */
+  var FLOW_CURRENT = [
+    { t: "start", h: "Tech taps Clock in", d: "A separate day-clock op (clock.day_start), queued on the phone with its own idempotency key." },
+    { t: "step", h: "Phone queues everything offline; sync replays it later", d: "Clock ops, timer switches and signatures are separate queued items that sync independently." },
+    { t: "decide", h: "Does the office already have an open day?", br: ["No → the day opens", "Yes → refused: day_already_started"] },
+    { t: "bad", h: "Refused clock-in becomes a 'Sent to office' conflict card", d: "The phone keeps showing the tech as on the clock." },
+    { t: "bad", h: "Clock guard resends the refused clock-in with the SAME key", d: "It ends the old day, then puts the refused clock-in back in the queue unchanged. The office ledger replays the stored refusal (30 days). The later clock-out then gets day_not_started." },
+    { t: "step", h: "Tech opens a ticket, its Task tab, or Change status", d: "Nothing starts. Every minute so far is 'Not on a ticket'." },
+    { t: "step", h: "Tech taps Arrived (or Travel on the Now card / Agenda / Add-time sheet)", d: "Only now does a per-ticket timer start (a switch op with the ticket id). One timer per ticket, switched by queued ops." },
+    { t: "bad", h: "Queued timer switches are replayed later, into whichever day is open", d: "The office Timer has no date check, so a switch can land in an OLD open day (a 22.7 h travel entry). A same-ticket Travel just keeps the old travel running." },
+    { t: "bad", h: "Pre-ticket time stays 'Not on a ticket' on the phone", d: "The office rolls it onto the ticket (120-min cap, rest becomes needs_review), but time entries are not downloaded, so the phone never sees the roll." },
+    { t: "step", h: "Signature captured at completion", d: "Signature upload and signatures.attach sync separately from the timer." },
+    { t: "bad", h: "A second, different signature on an already-signed ticket", d: "Office answers signature_exists. The new upload is never attached and the card stays stuck 'Sent to office'." },
+    { t: "end", h: "Tech taps Clock out (clock.day_end)", d: "Can be refused as day_not_started when the office has no open day, while the phone still shows 'on the clock'." }
+  ];
+  var FLOW_PROPOSED = [
+    { t: "start", h: "Tech taps Clock in — ONE day clock", d: "A single running day clock per tech per day. No ticket is running yet." },
+    { t: "step", h: "Opening or viewing a ticket starts NOTHING", d: "Viewing is never a time event, so there are no hidden timers." },
+    { t: "step", h: "Start travel, Arrived, On site, or status In progress on ticket B", d: "Any of these four starts ticket time. They are the only things that do." },
+    { t: "decide", h: "Is another ticket already active?", br: ["Yes → it ends automatically; toast 'Ended time on #A'", "No → continue"], d: "There is exactly one open segment at any moment, so two tickets can never run at once." },
+    { t: "decide", h: "Is there idle time sitting before this start?", br: ["After a completed ticket → auto-fills as travel on ticket B", "Before the first ticket → Needs office review"], d: "Auto-filled travel is capped at 120 min. Anything beyond the cap stays Needs office review." },
+    { t: "step", h: "Complete ticket", d: "The ticket's segment ends. The day clock keeps running. The next Start goes back to step 3." },
+    { t: "good", h: "Time after the last ticket, before clock out → Needs office review", d: "Never guessed and never silently billed." },
+    { t: "decide", h: "Safety rails", br: ["Day open 16 h or more → running segment reconciles at 0 min, flagged for the office", "An op can never land in an older day"], d: "Replaces the 22–27 h entries seen today." },
+    { t: "end", h: "Tech taps Clock out — always reachable", d: "Ends everything: the active segment closes and the day total is fixed. The day then waits for office review." },
+    { t: "good", h: "Office timesheet", d: "Reassign auto-filled travel (previous ticket, shop time, another ticket, or split), resolve Needs office review, approve the day." }
+  ];
+
+  var FIXES = [
+    { title: "Clock guard resends a refused clock-in with the same idempotency key", st: "a", stl: "Design + a code change",
+      today: "An old day is left open. The new clock-in is refused (day_already_started). The guard ends the old day, then re-queues the refused clock-in with the SAME key. The office ledger replays the stored refusal for 30 days, and the later clock-out gets day_not_started. Reproduced with real office answers.",
+      fix: "Design: one day clock per day, and a clock-in on a new date closes any older open day at its last activity first, then opens the new day. Days left open 16 h+ reconcile at 0 min and are flagged. The refused-row resend has no place in this flow.",
+      left: "Still a code change: remove the same-key resend (settleRefusedDayStarts resume path) and give the new day-start a NEW key. Existing stored conflicts (ops 110–129) won't clear on their own; they need the clear-row feature or a DevOps resolve.",
+      src: "Halo: tech-sync-rca-repro-halo.md (R1, gap 2)", tab: "tech", tryLabel: "Open the demo: Clock out is always on screen" },
+    { title: "Stuck signature card: a second, different signature on an already-signed ticket", st: "r", stl: "Separate fix needed",
+      today: "The ticket's one signature slot is already filled. The tech's phone captures another signature (new upload, new key). The office answers signature_exists, the second upload is never attached, and the card stays stuck 'Sent to office'. A retry of an attach that already landed does NOT do this.",
+      fix: "None. This is a signature sync bug, not a time-tracking bug. One clock and one active ticket do not touch it.",
+      left: "Needs its own fix: the phone should read the pulled signed_at and skip or explain the second capture, define what 'same signature' means, and mark the second upload superseded instead of leaving it 'completed' forever.",
+      src: "Halo: tech-sync-rca-repro-halo.md (signatures.attach, gaps 4–5)" },
+    { title: "Queued timer switches land in an old open day", st: "g", stl: "Fixed by design",
+      today: "A day from an earlier date is still open. The next queued switch is acked into that old day, because the office Timer has no date check. Result: a 22.7 h travel entry on the wrong day. A same-ticket Travel just keeps the old travel running.",
+      fix: "A ticket segment only exists inside the current day clock, and an op can never land in an older day. Anything open 16 h+ reconciles at 0 min and is flagged, so a 22–27 h entry cannot form.",
+      left: "The rule must be enforced in both places: the phone (stamp ops with the day) and the office Timer (refuse or cap a switch into a day older than the op's date).",
+      src: "Halo: tech-sync-rca-repro-halo.md (R3, gap 1)", tab: "tech", tryLabel: "Open the demo, then tap +16 hr" },
+    { title: "'Not on a ticket' time", st: "a", stl: "Design + a code change",
+      today: "Ticket time only starts on Arrived (or the Now card / Agenda / Add-time sheet). Opening a ticket, its Task tab or Change status starts nothing, so those minutes are 'Not on a ticket'. The office rolls pre-ticket time onto the ticket (120-min cap) but the phone never downloads time entries, so it never shows the roll.",
+      fix: "Design: Start travel, Arrived, On site and In progress all start ticket time. The gap after a completed ticket auto-fills as travel on the next ticket on the phone itself, so the phone and office agree without depending on a roll. Pre-first and post-last time is labeled Needs office review instead of silently 'Not on a ticket'. Opening a ticket still starts nothing (the ruling).",
+      left: "Still a code change: office reassignments (for_ticket_id) must be pulled to the phone, and a ticket missing from the phone's local list should fall back to its ticket number.",
+      src: "Halo: tech-time-not-on-ticket-repro-halo.md (P1–P4, gaps 2–5)", tab: "timesheets", tryLabel: "See it in Timesheets" },
+    { title: "Multiple timers running at once", st: "g", stl: "Fixed by design",
+      today: "Each ticket has its own timer, switched by queued ops that can replay late or out of order. Old travel can keep running when a same-ticket switch is replayed, and the office can end up with more than one open entry. Note: version 1 of THIS mockup also let you start travel on two tickets. That was a display bug (the old ticket kept its 'Traveling' label) and is fixed here.",
+      fix: "There is one open segment, and 'active ticket' is read from it. Nothing else stores 'active'. Starting travel, Arrived, On site or In progress on ticket B closes A's segment in the same step and shows 'Ended time on #A'. The automated test starts travel on #1042, #1043 and #1044 and also clicks 300 random buttons, checking after each that at most one segment is open.",
+      left: "The office should enforce the same rule on replay: close any open entry before opening a new one.",
+      src: "Teejay's test of v1; Halo: tech-sync-rca-repro-halo.md (R3, same() note)", tab: "tech", tryLabel: "Try it: start travel on two tickets" },
+    { title: "Clock out refused or stuck (day_not_started, 'on the clock' on the phone)", st: "a", stl: "Design + a code change",
+      today: "After the guard ends the old day, the phone still shows the tech on the clock but the office has no open day. The clock-out is refused as day_not_started, leaving two 'Sent to office' cards.",
+      fix: "Design: Clock out is always on screen and always works on the phone. It closes the active segment and fixes the day total locally. Clocking out of a day the office already closed is treated as a no-op and flagged, not as an error card.",
+      left: "Still a code change: the office must ack a clock-out for an already-closed day (and flag it) instead of refusing it.",
+      src: "Halo: tech-sync-rca-repro-halo.md (op 122, gap 8)", tab: "tech", tryLabel: "Open the demo and tap Clock out" },
+    { title: "Very long open entries (22–27 h of 'Between jobs' or travel)", st: "g", stl: "Fixed by design",
+      today: "A day left open collects time for 22–27 hours. The office roll then credits only 120 min to the ticket and the rest becomes a needs_review tail, so most of the time shows as 'Not on a ticket'.",
+      fix: "The 16 h stale rule reconciles the open segment at 0 min and flags the day for the office. Auto-filled travel is capped at 120 min, with the excess left as Needs office review. Long gaps become a short, visible review item instead of a 25-hour entry.",
+      left: "The 16 h and 120-min numbers are proposals. They can be changed once the office decides what a normal day looks like.",
+      src: "Halo: tech-time-not-on-ticket-repro-halo.md (O2, O3)", tab: "tech", tryLabel: "Open the demo, then tap +16 hr" }
+  ];
+
+  function flowHtml(nodes) {
+    var html = '<div class="flow">';
+    nodes.forEach(function (n, i) {
+      if (i > 0) { html += '<div class="arrow" aria-hidden="true">▼</div>'; }
+      html += '<div class="node ' + n.t + '">' + "<b>" + (n.t === "bad" ? "⚠ " : "") + esc(n.h) + "</b>" + (n.d ? '<span class="d">' + esc(n.d) + "</span>" : "");
+      if (n.br) {
+        html += '<div class="branches">';
+        n.br.forEach(function (b) { html += '<span class="branch">' + esc(b) + "</span>"; });
+        html += "</div>";
+      }
+      html += "</div>";
+    });
+    return html + "</div>";
+  }
+
+  function renderCharts() {
+    var html = '<div class="panel-head"><div><h1>Workflow charts: time tracking today vs proposed</h1><div class="sub">Left: how the app behaves today, from Halo\'s reproductions. Right: the one-clock proposal shown in this mockup.</div></div></div>';
+    html += '<div class="flow-key"><span><i style="background:#fde8df"></i>⚠ where today\'s sync/time bugs happen</span><span><i style="background:#fbf3dc"></i>decision</span><span><i style="background:#eaf4f0"></i>good outcome</span></div>';
+    html += '<div class="flow-cols">';
+    html += '<div class="flow-col" id="flow-current"><h2>Current version (as built today)</h2><div class="col-sub">Separate clock-in plus per-ticket timers. Ticket time only starts on Arrived. Timer switches queue offline and replay later. Signatures sync separately. Rolled time stays on the server.</div>' + flowHtml(FLOW_CURRENT) + "</div>";
+    html += '<div class="flow-col" id="flow-proposed"><h2>Proposed version (this mockup)</h2><div class="col-sub">One day clock. One active ticket. Four actions start ticket time; opening starts nothing. Switching auto-ends the previous ticket. Gaps auto-fill as travel.</div>' + flowHtml(FLOW_PROPOSED) + "</div>";
+    html += "</div>";
+    html += '<div class="note-box amber">The 16 h stale-day rule, the 120-min cap, and "an op can never land in an older day" are proposals for the build. They are shown working in this demo, but nothing here is built in the real app yet.</div>';
+    return html;
+  }
+
+  function renderFixes() {
+    var g = 0, a = 0, r = 0;
+    FIXES.forEach(function (f) { if (f.st === "g") { g++; } else if (f.st === "a") { a++; } else { r++; } });
+    var html = '<div class="panel-head"><div><h1>How this fixes the sync &amp; time issues</h1><div class="sub">Each known bug from Halo\'s sync investigation: what causes it today, and what the one-clock model does about it. Honest scoring: some are fixed by the design itself, some also need a code change, and one is a separate bug.</div></div></div>';
+    html += '<div class="sumrow"><div class="sumbox g"><b>' + g + '</b>fixed by the design itself</div><div class="sumbox a"><b>' + a + '</b>design helps, but a code change is still needed</div><div class="sumbox r"><b>' + r + '</b>separate fix needed (time model does not touch it)</div></div>';
+    FIXES.forEach(function (f, i) {
+      html += '<div class="fix-card" id="fix-' + (i + 1) + '"><div class="fx-head"><h3>' + (i + 1) + ". " + esc(f.title) + '</h3><span class="chip ' + f.st + '">' + esc(f.stl) + "</span></div>";
+      html += '<div class="fix-grid"><div><div class="lbl">Cause today</div>' + esc(f.today) + '</div><div><div class="lbl">What the proposed model does</div>' + esc(f.fix) + "</div></div>";
+      html += '<div class="fix-grid"><div><div class="lbl">Still needed</div>' + esc(f.left) + "</div></div>";
+      html += '<div class="src">Source: ' + esc(f.src) + "</div>";
+      if (f.tab) { html += '<div style="margin-top:8px"><button type="button" class="btn btn-sm btn-navy" data-act="tab" data-tab="' + f.tab + '">' + esc(f.tryLabel) + "</button></div>"; }
+      html += "</div>";
+    });
+    html += '<div class="note-box"><strong>Also still true:</strong> the tradeoff of this model is that a tech who forgets to tap Start gets that gap billed as auto-filled travel. The office reassign tool (Timesheets tab) is the fix for that. This mockup is a proposal; none of the rules are built in the real app yet.</div>';
+    return html;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    var btn = t.closest("[data-act]");
+    if (!btn) { return; }
+    var act = btn.getAttribute("data-act");
+    if (act === "modal-backdrop" && t !== btn) { return; }
+    if (btn.disabled) { return; }
+    var idAttr = btn.getAttribute("data-id");
+    var id = idAttr ? parseInt(idAttr, 10) : null;
+
+    if (act === "ff") { ff(parseInt(btn.getAttribute("data-min"), 10)); }
+    else if (act === "reset") { reset(); }
+    else if (act === "tab") { state.tab = btn.getAttribute("data-tab"); }
+    else if (act === "clock-in") { clockIn(); }
+    else if (act === "clock-out") { clockOut(); }
+    else if (act === "open-ticket") { state.view = "detail"; state.viewingId = id; state.scrollTop = true; }
+    else if (act === "back") { state.view = "list"; state.viewingId = null; state.scrollTop = true; }
+    else if (act === "start-travel") { startTicketTime(id, "travel"); }
+    else if (act === "arrived" || act === "inprogress") { startTicketTime(id, "onsite"); }
+    else if (act === "complete") { completeTicket(id); }
+    else if (act === "reassign") { openReassign(parseInt(btn.getAttribute("data-sid"), 10)); }
+    else if (act === "choice") {
+      var inp = document.getElementById("split-mins");
+      if (inp && state.modal) { var v = parseInt(inp.value, 10); if (!isNaN(v)) { state.modal.splitMins = v; } }
+      if (state.modal) { state.modal.choice = btn.getAttribute("data-choice"); }
+    }
+    else if (act === "modal-cancel" || act === "modal-backdrop") { state.modal = null; }
+    else if (act === "modal-apply") { applyReassign(); }
+    else if (act === "ts-day") { state.tsSel = btn.getAttribute("data-key"); }
+    else if (act === "approve") { approveDay(btn.getAttribute("data-key")); }
+    else if (act === "selftest") { state.tab = "tech"; runSelfTest(true); return; }
+    else if (act === "noop") { return; }
+    render();
+  });
+
+  /* ---------- self-test: drives the real DOM buttons ---------- */
+  function runSelfTest(keepLogVisible) {
+    var log = [];
+    var failed = 0;
+    function ok(cond, msg) { log.push((cond ? "PASS" : "FAIL") + " — " + msg); if (!cond) { failed++; } return cond; }
+    function q(sel) { return document.querySelector(sel); }
+    function qa(sel) { return document.querySelectorAll(sel); }
+    function click(sel) {
+      var el = q(sel);
+      if (!el) { ok(false, "missing element " + sel); return false; }
+      el.click();
+      return true;
+    }
+    function toList() { if (q('#phone-body [data-act="back"]')) { click('#phone-body [data-act="back"]'); } }
+    function openT(id) { toList(); click('#phone-body [data-act="open-ticket"][data-id="' + id + '"]'); }
+    function act(id, a) { openT(id); click('#phone-body [data-act="' + a + '"][data-id="' + id + '"]'); }
+    function activeCards() { toList(); return qa("#phone-body .ticket.active").length; }
+    function mins(kind) { return minsOfKind(todayDay(), kind); }
+    function demoDay() {
+      reset(); render();
+      click("#btn-clock-in"); click("#btn-ff15"); click("#btn-ff15");
+      act(1042, "start-travel"); click("#btn-ff15"); act(1042, "arrived"); click("#btn-ff60"); act(1042, "complete");
+      click("#btn-ff15"); click("#btn-ff15");
+      act(1043, "start-travel"); click("#btn-ff15"); act(1043, "arrived"); click("#btn-ff60"); act(1043, "complete");
+      click("#btn-ff15");
+      click("#btn-clock-out");
+    }
+
+    /* 1. Teejay's exact path */
+    reset(); render();
+    ok(!!q("#btn-clock-in") && !q("#btn-clock-out"), "Before clock in: only Clock in is offered");
+    click("#btn-clock-in");
+    ok(state.clockedIn && !!q("#btn-clock-out"), "Clock in works and Clock out appears");
+    click("#btn-ff15");
+    openT(1042);
+    ok(activeTicketId() === null && openSeg().kind === "unassigned", "Opening #1042 starts nothing");
+    click('#phone-body [data-act="start-travel"][data-id="1042"]');
+    ok(activeTicketId() === 1042, "Start travel on #1042 makes it the active ticket");
+    ok(!!q("#btn-clock-out"), "Clock out is visible on the ticket screen");
+    click("#btn-ff15");
+    openT(1043);
+    ok(!!q('#phone-body .warn') && q('#phone-body .warn').textContent.indexOf("#1042") > -1, "Ticket #1043 warns that starting will end #1042");
+    click('#phone-body [data-act="start-travel"][data-id="1043"]');
+    ok(state.lastToast.indexOf("Ended time on #1042") > -1, "Start travel on #1043 ends #1042 with toast: " + state.lastToast);
+    ok(activeTicketId() === 1043 && openCount() === 1, "Only #1043 is active, one open segment");
+    ok(activeCards() === 1, "UI shows exactly one Active ticket card");
+    ok(ticketInfo(ticketById(1042)).pill === "Paused", "#1042 is shown as Paused, not Traveling");
+    click("#btn-ff15");
+    openT(1044);
+    click('#phone-body [data-act="start-travel"][data-id="1044"]');
+    ok(state.lastToast.indexOf("Ended time on #1043") > -1, "Start travel on #1044 ends #1043 with toast: " + state.lastToast);
+    ok(activeCards() === 1 && activeTicketId() === 1044, "Still exactly one active ticket (#1044)");
+    openT(1044);
+    var dis = q('#phone-body [data-act="start-travel"][data-id="1044"]');
+    ok(dis && dis.disabled, "Trying travel on #1044 again: button is disabled ('Traveling now')");
+    click('#phone-body [data-act="arrived"][data-id="1044"]');
+    ok(activeTicketId() === 1044 && openCount() === 1 && openSeg().kind === "onsite", "Arrived on #1044: travel ends, on-site starts, still one active");
+    var before = state.segments.length;
+    startTicketTime(1042, "travel");
+    ok(activeTicketId() === 1042 && openCount() === 1, "Starting #1042 again ends #1044; still one active");
+    openT(1044);
+    ok(!!q("#btn-clock-out"), "Clock out reachable from the detail screen");
+    click("#btn-clock-out");
+    ok(!state.clockedIn && state.clockOutAt != null, "Clock out works");
+    ok(openCount() === 0, "Clock out ended every open segment");
+    ok(!q("#btn-clock-out") && !!q("#btn-view-ts"), "After clock out the footer offers View timesheet");
+    ok(state.lastToast.indexOf("Ended time on #1042") > -1, "Clock out toast reports the ended ticket: " + state.lastToast);
+    var segsAfter = state.segments.length;
+    openT(1042);
+    ok(!q('#phone-body [data-act="start-travel"][data-id="1042"]'), "After clock out, Start travel is no longer offered");
+    startTicketTime(1042, "travel");
+    ok(state.segments.length === segsAfter && activeTicketId() === null, "Even a forced start after clock out records nothing");
+
+    /* 2. Sample day: gaps, review time, totals */
+    demoDay();
+    var auto = null;
+    state.segments.forEach(function (s) { if (s.kind === "autofill") { auto = s; } });
+    ok(auto && auto.ticketId === 1043 && segDur(auto) === 30, "Gap after #1042 became 30m auto-filled travel on #1043");
+    ok(state.segments[0].kind === "unassigned" && segDur(state.segments[0]) === 30, "30m before the first ticket is Needs office review (not auto-filled)");
+    ok(mins("unassigned") === 45, "Needs review = 30m before first + 15m after last (got " + mins("unassigned") + ")");
+    ok(dayElapsed() === 30 + 15 + 60 + 30 + 15 + 60 + 15, "Day total = clock in to clock out (" + dayElapsed() + " min)");
+    var tt = totalsFor(todayDay());
+    ok(tt.rows[0].total === 75 && tt.rows[1].total === 105, "Per-ticket totals #1042=75m, #1043=105m incl. auto-filled travel (got " + tt.rows[0].total + "/" + tt.rows[1].total + ")");
+    ok(tt.rows[0].total + tt.rows[1].total + tt.rows[2].total + tt.shop + tt.review === dayElapsed(), "Ticket totals + shop + review equal the day total");
+
+    /* 3. Timesheets reflect the live day, then reassign + approve */
+    click("#tab-timesheets");
+    ok(!!q("#ts-seg-table") && q("#ts-seg-table").textContent.indexOf("Auto-filled travel") > -1, "Timesheets tab lists the live day's segments");
+    ok(q("#ts-week").querySelectorAll(".week-row").length === 6, "Week list has 5 past/seeded days + today");
+    ok(q("#btn-approve").disabled, "Approve is blocked while Needs office review time exists");
+    click('#ts-seg-table [data-act="reassign"][data-sid="' + auto.id + '"]');
+    ok(!!q(".modal") && q("#btn-modal-apply"), "Reassign opens on the auto-filled segment");
+    click('.modal [data-choice="t:1042"]');
+    click("#btn-modal-apply");
+    ok(auto.kind === "reassigned" && auto.ticketId === 1042 && totalsFor(todayDay()).rows[0].total === 105, "Auto-filled travel reassigned to previous ticket #1042 (now 105m)");
+    var reviews = state.segments.filter(function (s) { return s.kind === "unassigned"; });
+    reviews.forEach(function (s) {
+      click('#ts-seg-table [data-act="reassign"][data-sid="' + s.id + '"]');
+      click('.modal [data-choice="shop"]');
+      click("#btn-modal-apply");
+    });
+    ok(mins("unassigned") === 0 && mins("shop") === 45, "Needs-review time moved to shop time");
+    ok(!q("#btn-approve").disabled, "Approve day is now enabled");
+    click("#btn-approve");
+    ok(state.approved && q("#btn-approve").disabled && !q('#ts-seg-table [data-act="reassign"]'), "Day approved and locked");
+
+    demoDay();
+    click("#tab-timesheets");
+    var auto2 = null;
+    state.segments.forEach(function (s) { if (s.kind === "autofill") { auto2 = s; } });
+    click('#ts-seg-table [data-act="reassign"][data-sid="' + auto2.id + '"]');
+    click('.modal [data-choice="split"]');
+    q("#split-mins").value = "10";
+    click("#btn-modal-apply");
+    var movedMin = 0, restMin = 0;
+    state.segments.forEach(function (s) { if (s.kind === "reassigned") { movedMin += segDur(s); } if (s.kind === "autofill") { restMin += segDur(s); } });
+    ok(movedMin === 10 && restMin === 20, "Split: 10m to previous ticket, 20m stays auto-filled travel (" + movedMin + "/" + restMin + ")");
+    click('#ts-week [data-key="d3"]');
+    var wed = dayByKey("d3");
+    ok(approveBlock(wed) !== "", "Seeded Wed 11/25 has unresolved review time and cannot be approved yet");
+    wed.segments.filter(function (s) { return s.kind === "unassigned"; }).forEach(function (s) {
+      click('#ts-seg-table [data-act="reassign"][data-sid="' + s.id + '"]');
+      click('.modal [data-choice="shop"]');
+      click("#btn-modal-apply");
+    });
+    click("#btn-approve");
+    ok(isApproved(wed), "Seeded Wed 11/25 resolved and approved");
+
+    /* 4. 120-min cap and 16 h stale rule */
+    reset(); render();
+    click("#btn-clock-in");
+    act(1042, "start-travel"); click("#btn-ff60"); act(1042, "complete");
+    click("#btn-ff60"); click("#btn-ff60"); click("#btn-ff60");
+    act(1043, "start-travel");
+    ok(mins("autofill") === 120 && mins("unassigned") === 60, "Gap of 180m: 120m auto-filled, 60m left as Needs office review");
+    reset(); render();
+    click("#btn-clock-in"); act(1042, "start-travel");
+    for (var i = 0; i < 15; i++) { click("#btn-ff60"); }
+    ok(state.clockedIn && openCount() === 1, "After 15 h the day is still running");
+    click("#btn-ff60");
+    ok(!state.clockedIn && !!state.stale && openCount() === 0, "At 16 h the stale day reconciles and is flagged");
+    ok(minsOfKind(todayDay(), "travel") === 0, "The stale running segment was reconciled at 0 min");
+    ok(dayStatus(todayDay()).t.indexOf("stale") > -1, "Day status shows Needs review · stale day");
+    reset(); render();
+    click("#btn-clock-in"); click("#btn-ff960");
+    ok(!state.clockedIn && !!state.stale, "+16 hr button triggers the stale-day rule");
+
+    /* 5. Charts and fixes tabs */
+    click("#tab-charts");
+    ok(!!q("#flow-current") && !!q("#flow-proposed") && q("#flow-current").querySelectorAll(".node").length >= 10 && q("#flow-proposed").querySelectorAll(".node").length >= 10, "Workflow charts: current and proposed flowcharts render side by side");
+    click("#tab-fixes");
+    ok(qa(".fix-card").length === 7, "Fixes tab lists 7 known issues");
+    ok(q("#fix-2 .chip").textContent.indexOf("Separate") > -1, "Signature-card issue is marked as a separate fix");
+    ok(qa(".chip.g").length === 3 && qa(".chip.a").length === 3 && qa(".chip.r").length === 1, "Fix scoring: 3 by design, 3 design + code change, 1 separate");
+
+    /* 6. Fuzz: random button clicks never break the invariants */
+    var seed = 12345;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    function invariants(tag) {
+      var good = true, why = "";
+      if (openCount() > 1) { good = false; why = "more than one open segment"; }
+      if (!state.clockedIn && openCount() !== 0) { good = false; why = "open segment while clocked out"; }
+      if (state.clockedIn && activeTicketId() === null && openSeg() && openSeg().kind !== "unassigned") { good = false; why = "bad open kind"; }
+      if (!!q("#btn-clock-out") !== state.clockedIn) { good = false; why = "Clock out button visibility mismatch"; }
+      if (qa("#phone-body .ticket.active").length > 1) { good = false; why = "two Active ticket cards"; }
+      var lives = qa("#phone-body .pill.live").length;
+      if (lives > 1) { good = false; why = "two live pills"; }
+      if (state.clockInAt != null) {
+        var segs = state.segments, sum = 0;
+        if (segs.length && segs[0].start !== state.clockInAt) { good = false; why = "first segment not at clock in"; }
+        for (var k = 0; k < segs.length; k++) {
+          sum += segDur(segs[k]);
+          if (k < segs.length - 1 && segs[k].end !== segs[k + 1].start) { good = false; why = "gap or overlap between segments"; }
+          if (segs[k].end != null && segs[k].end < segs[k].start) { good = false; why = "negative segment"; }
+        }
+        if (sum !== dayElapsed()) { good = false; why = "segments sum " + sum + " != day " + dayElapsed(); }
+      }
+      if (!good) { ok(false, "Fuzz invariant broke (" + tag + "): " + why); }
+      return good;
+    }
+    var fuzzOk = true, clicks = 0, outs = 0;
+    for (var run = 0; run < 6 && fuzzOk; run++) {
+      reset(); render();
+      for (var step = 0; step < 60 && fuzzOk; step++) {
+        var els = qa("#panel-tech [data-act], .chrome [data-act]");
+        var list = [];
+        for (var n = 0; n < els.length; n++) {
+          var a = els[n].getAttribute("data-act");
+          if (a === "reset" || a === "tab") { continue; }
+          if (a === "ff" && els[n].getAttribute("data-min") === "960" && rnd() < 0.9) { continue; }
+          if (a === "clock-out" && rnd() < 0.85) { continue; }
+          if (els[n].disabled) { continue; }
+          list.push(els[n]);
+        }
+        if (!list.length) { break; }
+        var pick = list[Math.floor(rnd() * list.length)];
+        if (pick.getAttribute("data-act") === "clock-out") { outs++; }
+        pick.click(); clicks++;
+        fuzzOk = invariants("run " + run + " step " + step);
+      }
+      if (state.clockedIn) {
+        var co = q("#btn-clock-out");
+        if (!co) { fuzzOk = false; ok(false, "Fuzz: clocked in but no Clock out button"); }
+        else { co.click(); fuzzOk = ok(!state.clockedIn && openCount() === 0, "Fuzz run " + run + ": Clock out worked after random activity") && invariants("final"); }
+      }
+    }
+    ok(fuzzOk, "Fuzz: " + clicks + " random clicks (" + outs + " clock-outs), invariants held every step");
+
+    reset();
+    state.tab = "tech";
+    render();
+    var el = document.getElementById("autotest-log");
+    el.style.display = "block";
+    el.textContent = (failed ? "SELF-TEST " + failed + " FAILED" : "SELF-TEST ALL PASSED (" + log.length + " checks)") + "\n" + log.join("\n");
+    document.title = (failed ? "FAIL" : "PASS") + " one-clock mockup v2";
+    if (!keepLogVisible) { el.style.display = "block"; }
+    return failed === 0;
+  }
+
+  /* ---------- init ---------- */
+  state = freshState();
+  document.getElementById("charts-body").innerHTML = renderCharts();
+  document.getElementById("fixes-body").innerHTML = renderFixes();
+  render();
+  window.__vtMockup = {
+    runSelfTest: function () { return runSelfTest(true); },
+    getState: function () { return cloneJson({ clockedIn: state.clockedIn, openCount: openCount(), active: activeTicketId(), now: state.now }); }
+  };
+  if (/[?&]autotest=1/.test(window.location.search)) { runSelfTest(true); }
+})();
+</script>
+</body>
+</html>
