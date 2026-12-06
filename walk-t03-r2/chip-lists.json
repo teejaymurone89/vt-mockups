@@ -1,0 +1,4519 @@
+{
+ "other_chip": "Other (add a note)",
+ "defaults": {
+  "arrival_reported": [
+   [
+    "Panel showing a trouble",
+    "a trouble on the panel"
+   ],
+   [
+    "Alarm went off, no cause found",
+    "an alarm with no known cause"
+   ],
+   [
+    "Central station called it in",
+    "a central station alert"
+   ],
+   [
+    "Routine visit, nothing reported",
+    "a routine visit with nothing reported"
+   ]
+  ],
+  "found_condition": [
+   [
+    "Device in trouble",
+    null
+   ],
+   [
+    "Damaged wiring",
+    null
+   ],
+   [
+    "No trouble present",
+    null
+   ]
+  ],
+  "performed": [
+   [
+    "Repaired the wiring",
+    null
+   ],
+   [
+    "Replaced the device",
+    null
+   ],
+   [
+    "Reseated connections",
+    null
+   ],
+   [
+    "Adjusted the device",
+    null
+   ]
+  ],
+  "verified": [
+   [
+    "Tested device operation",
+    null
+   ],
+   [
+    "Cleared all panel troubles",
+    null
+   ],
+   [
+    "Confirmed signals with central station",
+    null
+   ]
+  ],
+  "photo_hint": [
+   [
+    "Work done",
+    null
+   ],
+   [
+    "Display — normal",
+    null
+   ],
+   [
+    "Display — troubles remaining",
+    null
+   ]
+  ],
+  "departure": [
+   [
+    "Restored to normal",
+    "System restored to normal with no troubles present upon departure",
+    "normal"
+   ],
+   [
+    "Left in trouble, office notified",
+    "System left in trouble; office notified",
+    null
+   ],
+   [
+    "Left offline, customer notified",
+    "System left offline; customer notified",
+    null
+   ],
+   [
+    "Left on test, central station notified",
+    "System left on test; central station notified",
+    null
+   ]
+  ],
+  "follow_up": [
+   [
+    "Return visit needed, office to schedule",
+    null
+   ],
+   [
+    "Parts needed, office to order",
+    null
+   ],
+   [
+    "Quote needed for the repair",
+    null
+   ],
+   [
+    "Customer to call the office",
+    null
+   ]
+  ],
+  "anything_else": [
+   [
+    "Reviewed the work with the site contact",
+    null
+   ],
+   [
+    "Left a copy with the site contact",
+    null
+   ],
+   [
+    "Customer signed on the phone",
+    null
+   ],
+   [
+    "Nothing else to add",
+    null
+   ]
+  ]
+ },
+ "types": [
+  {
+   "group": "Ticket type",
+   "name": "Service",
+   "source": "TicketCatalog::TYPES (app/Tickets/TicketCatalog.php:61)",
+   "inherits": "Tenant defaults",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Service",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Device in trouble",
+       null
+      ],
+      [
+       "Ground fault",
+       null
+      ],
+      [
+       "Open circuit",
+       null
+      ],
+      [
+       "Low or failed battery",
+       null
+      ],
+      [
+       "Damaged wiring",
+       null
+      ],
+      [
+       "Loose connection",
+       null
+      ],
+      [
+       "Programming error",
+       null
+      ],
+      [
+       "No trouble present",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Service",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Repaired the wiring",
+       null
+      ],
+      [
+       "Replaced the device",
+       null
+      ],
+      [
+       "Replaced the battery",
+       null
+      ],
+      [
+       "Reseated connections",
+       null
+      ],
+      [
+       "Corrected the programming",
+       null
+      ],
+      [
+       "Cleaned the device",
+       null
+      ],
+      [
+       "Adjusted the device",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Service",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested device operation",
+       null
+      ],
+      [
+       "Cleared all panel troubles",
+       null
+      ],
+      [
+       "Confirmed signals with central station",
+       null
+      ],
+      [
+       "Walk-tested the zone",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a trouble on the panel; determined open circuit and loose connection on NAC 2.\nA) Reseated connections and adjusted the device.\nB) Tested device operation and cleared all panel troubles.\nSystem restored to normal with no troubles present upon departure.\nC) Reviewed the work with the site contact."
+  },
+  {
+   "group": "Ticket type",
+   "name": "Inspection",
+   "source": "TicketCatalog::TYPES (app/Tickets/TicketCatalog.php:61); system type, not renamable (TicketLookupSettings.php:56)",
+   "inherits": "Tenant defaults",
+   "opener": "for",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Inspection",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Scheduled inspection",
+       "a scheduled inspection"
+      ],
+      [
+       "Re-inspection of open deficiencies",
+       "a re-inspection of open deficiencies"
+      ],
+      [
+       "AHJ inspection, tech to assist",
+       "an AHJ inspection with the tech assisting"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Inspection",
+     "title": "What did the inspection find?",
+     "chips": [
+      [
+       "All devices passed",
+       "all devices passed"
+      ],
+      [
+       "Deficiencies found, listed on the report",
+       "deficiencies (listed on the report)"
+      ],
+      [
+       "Impairment found",
+       "an impairment"
+      ],
+      [
+       "Some areas not accessible",
+       "some areas not accessible"
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Inspection",
+     "title": "What did you test?",
+     "chips": [
+      [
+       "Placed the system on test with central station",
+       null
+      ],
+      [
+       "Tested all initiating devices",
+       null
+      ],
+      [
+       "Tested all notification appliances",
+       null
+      ],
+      [
+       "Inspected the panel and batteries",
+       null
+      ],
+      [
+       "Recorded results on the inspection report",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Inspection",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Took the system off test with central station",
+       null
+      ],
+      [
+       "Confirmed the panel normal at the end of the test",
+       null
+      ],
+      [
+       "Reviewed the report with the site contact",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Inspection",
+     "title": "Photos",
+     "chips": [
+      [
+       "Inspection tag",
+       null
+      ],
+      [
+       "Deficiency",
+       null
+      ],
+      [
+       "Panel — normal",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Inspection",
+     "title": "How did the inspection end?",
+     "chips": [
+      [
+       "Passed, restored to normal",
+       "System passed inspection and was restored to normal",
+       "normal"
+      ],
+      [
+       "Passed with deficiencies, restored to normal",
+       "System restored to normal; deficiencies listed on the report",
+       null
+      ],
+      [
+       "Failed, left in trouble, office notified",
+       "System failed inspection and was left in trouble; office notified",
+       null
+      ],
+      [
+       "Impaired, fire watch advised, office notified",
+       "System left impaired; fire watch advised and office notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Inspection",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Deficiency quote needed",
+       null
+      ],
+      [
+       "Return to finish untested areas",
+       null
+      ],
+      [
+       "AHJ report to be filed by the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Priya Shah, office manager, for a scheduled inspection; determined deficiencies (listed on the report) on the fire alarm system.\nA) Placed the system on test with central station, tested all initiating devices, tested all notification appliances and inspected the panel and batteries.\nB) Took the system off test with central station and reviewed the report with the site contact.\nSystem restored to normal; deficiencies listed on the report.\nFollow-up: deficiency quote needed.\nC) Left a copy with the site contact."
+  },
+  {
+   "group": "Ticket type",
+   "name": "Install",
+   "source": "TicketCatalog::TYPES (app/Tickets/TicketCatalog.php:61)",
+   "inherits": "Tenant defaults",
+   "opener": "for",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Install",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "New install per the job",
+       "a new install per the job"
+      ],
+      [
+       "Phase continued from the last visit",
+       "the next phase of the job"
+      ],
+      [
+       "Replacing existing equipment",
+       "a replacement of existing equipment"
+      ],
+      [
+       "Punch list items",
+       "punch list items"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Install",
+     "title": "What was the site ready for?",
+     "chips": [
+      [
+       "Site ready for install",
+       "the site ready for install"
+      ],
+      [
+       "Rough-in complete",
+       "rough-in complete"
+      ],
+      [
+       "Site not ready, other trades working",
+       "the site not ready with other trades working"
+      ],
+      [
+       "Existing wiring reusable",
+       "existing wiring reusable"
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Install",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Pulled wire",
+       null
+      ],
+      [
+       "Mounted devices",
+       null
+      ],
+      [
+       "Terminated and dressed the wiring",
+       null
+      ],
+      [
+       "Installed and powered the panel",
+       null
+      ],
+      [
+       "Programmed the system",
+       null
+      ],
+      [
+       "Labeled devices and circuits",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Install",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested every installed device",
+       null
+      ],
+      [
+       "Confirmed signals with central station",
+       null
+      ],
+      [
+       "Confirmed the panel normal with no troubles",
+       null
+      ],
+      [
+       "Walked the customer through the system",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Install",
+     "title": "Photos",
+     "chips": [
+      [
+       "Installed device",
+       null
+      ],
+      [
+       "Panel wiring",
+       null
+      ],
+      [
+       "Label",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Install",
+     "title": "Where did you leave the job?",
+     "chips": [
+      [
+       "Install complete, system normal",
+       "Install complete; system left normal with no troubles",
+       "normal"
+      ],
+      [
+       "Phase complete, more work scheduled",
+       "Phase complete; system left in its current state with more work scheduled",
+       null
+      ],
+      [
+       "Left offline until the next phase, customer notified",
+       "System left offline until the next phase; customer notified",
+       null
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Install",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Next phase to be scheduled",
+       null
+      ],
+      [
+       "Material short, office to order",
+       null
+      ],
+      [
+       "Inspection or acceptance test to be booked",
+       null
+      ],
+      [
+       "As-builts to the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, for the next phase of the job; determined rough-in complete on the 2nd floor east wing.\nA) Mounted devices, terminated and dressed the wiring and labeled devices and circuits.\nB) Tested every installed device.\nPhase complete; system left in its current state with more work scheduled.\nFollow-up: next phase to be scheduled."
+  },
+  {
+   "group": "Ticket type",
+   "name": "Remote",
+   "source": "TicketCatalog::TYPES (app/Tickets/TicketCatalog.php:61)",
+   "inherits": "Tenant defaults",
+   "opener": "spoke",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Remote",
+     "title": "Who did you talk to, and what did they need?",
+     "chips": [
+      [
+       "Customer called with a problem",
+       "a problem with the system"
+      ],
+      [
+       "Programming change requested",
+       "a programming change"
+      ],
+      [
+       "Central station signal issue",
+       "a central station signal issue"
+      ],
+      [
+       "Video access or app issue",
+       "a video access or app issue"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Remote",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Programming error",
+       null
+      ],
+      [
+       "Communicator not reporting",
+       null
+      ],
+      [
+       "User code issue",
+       null
+      ],
+      [
+       "Network or app login issue",
+       null
+      ],
+      [
+       "No issue found",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Remote",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Connected remotely to the panel",
+       null
+      ],
+      [
+       "Changed programming as requested",
+       null
+      ],
+      [
+       "Added or removed user codes",
+       null
+      ],
+      [
+       "Reset the app or network login",
+       null
+      ],
+      [
+       "Walked the customer through it by phone",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Remote",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Had the customer confirm it works",
+       null
+      ],
+      [
+       "Confirmed a test signal at central station",
+       null
+      ],
+      [
+       "Checked the event log",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Remote",
+     "title": "Photos",
+     "chips": [
+      [
+       "Screenshot of the change",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Remote",
+     "title": "How did it end?",
+     "chips": [
+      [
+       "Resolved remotely",
+       "Issue resolved remotely; system normal",
+       "normal"
+      ],
+      [
+       "Needs a site visit, office notified",
+       "Could not resolve remotely; office notified for a site visit",
+       null
+      ],
+      [
+       "Customer to test and call back",
+       "Change made; customer to test and call back",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Spoke with the customer by phone about a programming change; determined user code issue on the intrusion panel.\nA) Connected remotely to the panel and added or removed user codes.\nB) Had the customer confirm it works.\nIssue resolved remotely; system normal."
+  },
+  {
+   "group": "Inspection code",
+   "name": "NFPA 72 fire alarm (incl. template 'Annual fire alarm inspection')",
+   "source": "Nfpa::SUBJECTS (app/Inspections/Nfpa.php:14-18); TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78)",
+   "inherits": "Inspection",
+   "opener": "for",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Inspection",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Scheduled inspection",
+       "a scheduled inspection"
+      ],
+      [
+       "Re-inspection of open deficiencies",
+       "a re-inspection of open deficiencies"
+      ],
+      [
+       "AHJ inspection, tech to assist",
+       "an AHJ inspection with the tech assisting"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "NFPA 72 fire alarm (incl. template 'Annual fire alarm inspection')",
+     "title": "What did the inspection find?",
+     "chips": [
+      [
+       "All devices passed",
+       "all devices passed"
+      ],
+      [
+       "Failed smoke or heat detectors",
+       null
+      ],
+      [
+       "Failed horns or strobes",
+       null
+      ],
+      [
+       "Batteries failed the load test",
+       "batteries failing the load test"
+      ],
+      [
+       "Communicator failed to report",
+       null
+      ],
+      [
+       "Deficiencies listed on the report",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "NFPA 72 fire alarm (incl. template 'Annual fire alarm inspection')",
+     "title": "What did you test?",
+     "chips": [
+      [
+       "Placed the system on test with central station",
+       null
+      ],
+      [
+       "Tested smokes, heats and pulls",
+       null
+      ],
+      [
+       "Tested horns and strobes",
+       null
+      ],
+      [
+       "Tested waterflow and tamper inputs",
+       null
+      ],
+      [
+       "Load-tested the batteries",
+       null
+      ],
+      [
+       "Tested the communicator",
+       null
+      ],
+      [
+       "Recorded results on the NFPA 72 report",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "NFPA 72 fire alarm (incl. template 'Annual fire alarm inspection')",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Took the system off test with central station",
+       null
+      ],
+      [
+       "Confirmed the panel normal at the end of the test",
+       null
+      ],
+      [
+       "Reviewed the report with the site contact",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Inspection",
+     "title": "Photos",
+     "chips": [
+      [
+       "Inspection tag",
+       null
+      ],
+      [
+       "Deficiency",
+       null
+      ],
+      [
+       "Panel — normal",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Inspection",
+     "title": "How did the inspection end?",
+     "chips": [
+      [
+       "Passed, restored to normal",
+       "System passed inspection and was restored to normal",
+       "normal"
+      ],
+      [
+       "Passed with deficiencies, restored to normal",
+       "System restored to normal; deficiencies listed on the report",
+       null
+      ],
+      [
+       "Failed, left in trouble, office notified",
+       "System failed inspection and was left in trouble; office notified",
+       null
+      ],
+      [
+       "Impaired, fire watch advised, office notified",
+       "System left impaired; fire watch advised and office notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Inspection",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Deficiency quote needed",
+       null
+      ],
+      [
+       "Return to finish untested areas",
+       null
+      ],
+      [
+       "AHJ report to be filed by the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Priya Shah, office manager, for a scheduled inspection; determined all devices passed on the FACP.\nA) Placed the system on test with central station, tested smokes, heats and pulls, tested horns and strobes, load-tested the batteries and recorded results on the NFPA 72 report.\nB) Took the system off test with central station and confirmed the panel normal at the end of the test.\nSystem passed inspection and was restored to normal.\nC) Left a copy with the site contact."
+  },
+  {
+   "group": "Inspection code",
+   "name": "NFPA 25 sprinkler",
+   "source": "Nfpa::SUBJECTS (app/Inspections/Nfpa.php:14-18)",
+   "inherits": "Inspection",
+   "opener": "for",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Inspection",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Scheduled inspection",
+       "a scheduled inspection"
+      ],
+      [
+       "Re-inspection of open deficiencies",
+       "a re-inspection of open deficiencies"
+      ],
+      [
+       "AHJ inspection, tech to assist",
+       "an AHJ inspection with the tech assisting"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "NFPA 25 sprinkler",
+     "title": "What did the inspection find?",
+     "chips": [
+      [
+       "All components passed",
+       "all components passed"
+      ],
+      [
+       "Valve not supervised or tamper failed",
+       null
+      ],
+      [
+       "Low air or water pressure",
+       null
+      ],
+      [
+       "Corroded or painted heads",
+       null
+      ],
+      [
+       "Waterflow switch failed",
+       null
+      ],
+      [
+       "Deficiencies listed on the report",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "NFPA 25 sprinkler",
+     "title": "What did you test?",
+     "chips": [
+      [
+       "Notified central station and the fire department",
+       null
+      ],
+      [
+       "Inspected valves, gauges and heads",
+       null
+      ],
+      [
+       "Flowed the inspector's test",
+       null
+      ],
+      [
+       "Tested waterflow and tamper switches",
+       null
+      ],
+      [
+       "Ran the main drain test",
+       null
+      ],
+      [
+       "Recorded results on the NFPA 25 report",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "NFPA 25 sprinkler",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed all valves open and supervised",
+       null
+      ],
+      [
+       "Confirmed signals at central station",
+       null
+      ],
+      [
+       "Reviewed the report with the site contact",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "NFPA 25 sprinkler",
+     "title": "Photos",
+     "chips": [
+      [
+       "Gauge reading",
+       null
+      ],
+      [
+       "Valve position",
+       null
+      ],
+      [
+       "Deficiency",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Inspection",
+     "title": "How did the inspection end?",
+     "chips": [
+      [
+       "Passed, restored to normal",
+       "System passed inspection and was restored to normal",
+       "normal"
+      ],
+      [
+       "Passed with deficiencies, restored to normal",
+       "System restored to normal; deficiencies listed on the report",
+       null
+      ],
+      [
+       "Failed, left in trouble, office notified",
+       "System failed inspection and was left in trouble; office notified",
+       null
+      ],
+      [
+       "Impaired, fire watch advised, office notified",
+       "System left impaired; fire watch advised and office notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Inspection",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Deficiency quote needed",
+       null
+      ],
+      [
+       "Return to finish untested areas",
+       null
+      ],
+      [
+       "AHJ report to be filed by the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, for a scheduled inspection; determined corroded or painted heads on Riser 1.\nA) Notified central station and the fire department, inspected valves, gauges and heads, flowed the inspector's test and tested waterflow and tamper switches.\nB) Confirmed all valves open and supervised and confirmed signals at central station.\nSystem restored to normal; deficiencies listed on the report.\nFollow-up: deficiency quote needed.\nC) Left a copy with the site contact."
+  },
+  {
+   "group": "Task template",
+   "name": "Replace panel battery",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Replace panel battery",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Low battery trouble",
+       null
+      ],
+      [
+       "Battery failed the load test",
+       null
+      ],
+      [
+       "Battery past its date code",
+       null
+      ],
+      [
+       "Swollen or leaking battery",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Replace panel battery",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the standby batteries",
+       null
+      ],
+      [
+       "Cleared the low-battery trouble",
+       null
+      ],
+      [
+       "Logged the new date code",
+       null
+      ],
+      [
+       "Disposed of the old batteries",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Replace panel battery",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Load-tested the new batteries",
+       null
+      ],
+      [
+       "Confirmed the panel normal on AC and battery",
+       null
+      ],
+      [
+       "Cleared all panel troubles",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Replace panel battery",
+     "title": "Photos",
+     "chips": [
+      [
+       "Battery date code",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a device beeping or chirping; determined battery past its date code on the FACP.\nA) Replaced the standby batteries and logged the new date code.\nB) Load-tested the new batteries and confirmed the panel normal on AC and battery.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Motion / sensor / contact trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Motion / sensor / contact trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Zone faulted",
+       null
+      ],
+      [
+       "Low sensor battery",
+       null
+      ],
+      [
+       "Misaligned magnet",
+       null
+      ],
+      [
+       "Damaged sensor",
+       null
+      ],
+      [
+       "Damaged wiring",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Motion / sensor / contact trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the sensor battery",
+       null
+      ],
+      [
+       "Realigned the magnet",
+       null
+      ],
+      [
+       "Replaced the sensor",
+       null
+      ],
+      [
+       "Repaired the wiring",
+       null
+      ],
+      [
+       "Reseated the sensor",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Motion / sensor / contact trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Walk-tested the zone",
+       null
+      ],
+      [
+       "Confirmed the panel ready to arm",
+       null
+      ],
+      [
+       "Confirmed signals with central station",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported the system will not arm or reset; determined misaligned magnet on Zone 7 back door.\nA) Realigned the magnet.\nB) Walk-tested the zone and confirmed the panel ready to arm.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Unable to arm / keypad trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Unable to arm / keypad trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Zone left open",
+       null
+      ],
+      [
+       "Keypad not communicating",
+       null
+      ],
+      [
+       "Keypad damaged",
+       null
+      ],
+      [
+       "User code issue",
+       null
+      ],
+      [
+       "Power or battery issue",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Unable to arm / keypad trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Cleared the open zone",
+       null
+      ],
+      [
+       "Reseated the keypad wiring",
+       null
+      ],
+      [
+       "Replaced the keypad",
+       null
+      ],
+      [
+       "Reset the user codes",
+       null
+      ],
+      [
+       "Walked the customer through arming",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Unable to arm / keypad trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed the system arms and disarms",
+       null
+      ],
+      [
+       "Had the customer arm it",
+       null
+      ],
+      [
+       "Confirmed signals with central station",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported the system will not arm or reset; determined keypad not communicating on the front keypad.\nA) Reseated the keypad wiring and walked the customer through arming.\nB) Confirmed the system arms and disarms and had the customer arm it.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Cameras down / video trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Cameras down / video trouble",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Cameras down",
+       "cameras down"
+      ],
+      [
+       "No recording",
+       "the recorder not recording"
+      ],
+      [
+       "Can't view on the app",
+       "no video on the app"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Cameras down / video trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Camera offline",
+       null
+      ],
+      [
+       "Recorder not recording",
+       null
+      ],
+      [
+       "Hard drive failed",
+       null
+      ],
+      [
+       "Power or PoE switch issue",
+       null
+      ],
+      [
+       "Network issue",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Cameras down / video trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Rebooted the recorder",
+       null
+      ],
+      [
+       "Replaced the camera",
+       null
+      ],
+      [
+       "Replaced the hard drive",
+       null
+      ],
+      [
+       "Reset the PoE port",
+       null
+      ],
+      [
+       "Re-aimed and refocused the camera",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Cameras down / video trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed live view on every camera",
+       null
+      ],
+      [
+       "Confirmed recording on playback",
+       null
+      ],
+      [
+       "Confirmed the app works for the customer",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Cameras down / video trouble",
+     "title": "Photos",
+     "chips": [
+      [
+       "Camera view",
+       null
+      ],
+      [
+       "Recorder screen",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, who reported cameras down; determined camera offline and power or PoE switch issue on Camera 4 loading dock.\nA) Reset the PoE port and re-aimed and refocused the camera.\nB) Confirmed live view on every camera and confirmed recording on playback.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Install / replace communicator",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Install)",
+   "inherits": "Install",
+   "opener": "for",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Install",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "New install per the job",
+       "a new install per the job"
+      ],
+      [
+       "Phase continued from the last visit",
+       "the next phase of the job"
+      ],
+      [
+       "Replacing existing equipment",
+       "a replacement of existing equipment"
+      ],
+      [
+       "Punch list items",
+       "punch list items"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Install / replace communicator",
+     "title": "What was the site ready for?",
+     "chips": [
+      [
+       "Old communicator failing",
+       null
+      ],
+      [
+       "Network sunset (3G/LTE)",
+       null
+      ],
+      [
+       "No signal at the panel location",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Install / replace communicator",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Installed the new communicator",
+       null
+      ],
+      [
+       "Programmed and registered it",
+       null
+      ],
+      [
+       "Moved the antenna for signal",
+       null
+      ],
+      [
+       "Labeled the communicator",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Install / replace communicator",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed test signals at central station",
+       null
+      ],
+      [
+       "Checked the signal strength",
+       null
+      ],
+      [
+       "Confirmed the panel normal",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Install / replace communicator",
+     "title": "Photos",
+     "chips": [
+      [
+       "Communicator install",
+       null
+      ],
+      [
+       "Signal strength",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Install",
+     "title": "Where did you leave the job?",
+     "chips": [
+      [
+       "Install complete, system normal",
+       "Install complete; system left normal with no troubles",
+       "normal"
+      ],
+      [
+       "Phase complete, more work scheduled",
+       "Phase complete; system left in its current state with more work scheduled",
+       null
+      ],
+      [
+       "Left offline until the next phase, customer notified",
+       "System left offline until the next phase; customer notified",
+       null
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Install",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Next phase to be scheduled",
+       null
+      ],
+      [
+       "Material short, office to order",
+       null
+      ],
+      [
+       "Inspection or acceptance test to be booked",
+       null
+      ],
+      [
+       "As-builts to the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk for a replacement of existing equipment; determined network sunset (3G/LTE) on the FACP.\nA) Installed the new communicator, programmed and registered it and labeled the communicator.\nB) Confirmed test signals at central station and checked the signal strength.\nInstall complete; system left normal with no troubles."
+  },
+  {
+   "group": "Task template",
+   "name": "Smoke detector trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Smoke detector trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Dirty detector",
+       null
+      ],
+      [
+       "Detector out of sensitivity",
+       null
+      ],
+      [
+       "Loose head or base",
+       null
+      ],
+      [
+       "Failed detector",
+       null
+      ],
+      [
+       "Damaged wiring",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Smoke detector trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Cleaned the detector",
+       null
+      ],
+      [
+       "Reseated the detector",
+       null
+      ],
+      [
+       "Replaced the detector like-for-like",
+       null
+      ],
+      [
+       "Repaired the base wiring",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Smoke detector trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested the detector with smoke",
+       null
+      ],
+      [
+       "Confirmed the detector clear at the panel",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a trouble on the panel; determined dirty detector on Smoke detector 2nd floor corridor.\nA) Cleaned the detector and reseated the detector.\nB) Tested the detector with smoke and confirmed the detector clear at the panel.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "FACP / fire alarm trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "FACP / fire alarm trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Ground fault",
+       null
+      ],
+      [
+       "Open circuit",
+       null
+      ],
+      [
+       "AC power loss",
+       null
+      ],
+      [
+       "Battery trouble",
+       null
+      ],
+      [
+       "Communicator trouble",
+       null
+      ],
+      [
+       "Panel hardware fault",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "FACP / fire alarm trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Reviewed the panel history",
+       null
+      ],
+      [
+       "Repaired the wiring",
+       null
+      ],
+      [
+       "Restored AC power",
+       null
+      ],
+      [
+       "Replaced the panel board",
+       null
+      ],
+      [
+       "Cleared the trouble",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "FACP / fire alarm trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Cleared all panel troubles",
+       null
+      ],
+      [
+       "Confirmed signals with central station",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a trouble on the panel; determined ground fault on NAC 2.\nA) Reviewed the panel history and repaired the wiring.\nB) Cleared all panel troubles and took the system off test.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Access control / gate / door",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Access control / gate / door",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Door won't unlock",
+       "the door will not unlock"
+      ],
+      [
+       "Door won't lock",
+       "the door will not lock"
+      ],
+      [
+       "Gate stuck",
+       "the gate stuck"
+      ],
+      [
+       "Fob not working",
+       "a fob not working"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Access control / gate / door",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Reader not reading",
+       null
+      ],
+      [
+       "Strike or maglock failed",
+       null
+      ],
+      [
+       "Door out of alignment",
+       null
+      ],
+      [
+       "Power supply failed",
+       null
+      ],
+      [
+       "Fob or card not enrolled",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Access control / gate / door",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the reader",
+       null
+      ],
+      [
+       "Replaced the strike or maglock",
+       null
+      ],
+      [
+       "Adjusted the door and closer",
+       null
+      ],
+      [
+       "Replaced the power supply",
+       null
+      ],
+      [
+       "Enrolled the fobs",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Access control / gate / door",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested the open, lock and close cycle",
+       null
+      ],
+      [
+       "Had the customer badge in",
+       null
+      ],
+      [
+       "Checked the event log",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, who reported the door will not unlock; determined strike or maglock failed on Main entry door.\nA) Replaced the strike or maglock.\nB) Tested the open, lock and close cycle and had the customer badge in.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Smoke detector replacement",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Smoke detector replacement",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Detector past its 10-year life",
+       null
+      ],
+      [
+       "Detector failed testing",
+       null
+      ],
+      [
+       "Detector damaged",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Smoke detector replacement",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the detector like-for-like",
+       null
+      ],
+      [
+       "Programmed the new detector",
+       null
+      ],
+      [
+       "Labeled the date on the new detector",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Smoke detector replacement",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested the new detector with smoke",
+       null
+      ],
+      [
+       "Confirmed the zone clear at the panel",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Priya Shah, office manager, who reported a device beeping or chirping; determined detector past its 10-year life on Smoke detector room 210.\nA) Replaced the detector like-for-like and labeled the date on the new detector.\nB) Tested the new detector with smoke and confirmed the zone clear at the panel.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Waterflow / sprinkler / OS&Y trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Waterflow / sprinkler / OS&Y trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Tamper switch out of adjustment",
+       null
+      ],
+      [
+       "Valve partly closed",
+       null
+      ],
+      [
+       "Waterflow switch failed",
+       null
+      ],
+      [
+       "Damaged wiring",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Waterflow / sprinkler / OS&Y trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Adjusted the tamper switch",
+       null
+      ],
+      [
+       "Opened and secured the valve",
+       null
+      ],
+      [
+       "Replaced the switch",
+       null
+      ],
+      [
+       "Repaired the wiring",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Waterflow / sprinkler / OS&Y trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested switch operation",
+       null
+      ],
+      [
+       "Confirmed the signal clear at the panel",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Waterflow / sprinkler / OS&Y trouble",
+     "title": "Photos",
+     "chips": [
+      [
+       "Valve position",
+       null
+      ],
+      [
+       "Switch",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, who reported a trouble on the panel; determined tamper switch out of adjustment on OS&Y valve riser 1.\nA) Adjusted the tamper switch.\nB) Tested switch operation and confirmed the signal clear at the panel.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Delayed egress / fire door",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Delayed egress / fire door",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Mag lock not releasing",
+       null
+      ],
+      [
+       "Hold-open not releasing",
+       null
+      ],
+      [
+       "Timer out of adjustment",
+       null
+      ],
+      [
+       "Door out of alignment",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Delayed egress / fire door",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the mag lock",
+       null
+      ],
+      [
+       "Replaced the hold-open",
+       null
+      ],
+      [
+       "Adjusted the timer",
+       null
+      ],
+      [
+       "Adjusted the door and closer",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Delayed egress / fire door",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested the 15-second countdown",
+       null
+      ],
+      [
+       "Confirmed the door releases on fire alarm",
+       null
+      ],
+      [
+       "Confirmed the door latches when closed",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, who reported a device beeping or chirping; determined hold-open not releasing on Stair 2 exit door.\nA) Replaced the hold-open.\nB) Confirmed the door releases on fire alarm and confirmed the door latches when closed.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Pull station trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Pull station trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Pull station damaged",
+       null
+      ],
+      [
+       "Cover missing",
+       null
+      ],
+      [
+       "Loose or open wiring",
+       null
+      ],
+      [
+       "Station stuck in alarm",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Pull station trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Replaced the pull station",
+       null
+      ],
+      [
+       "Installed a new cover",
+       null
+      ],
+      [
+       "Repaired the wiring",
+       null
+      ],
+      [
+       "Reset the station",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Pull station trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested activation and reset",
+       null
+      ],
+      [
+       "Confirmed the signal clear at the panel",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported the panel in alarm; determined station stuck in alarm on Pull station main lobby.\nA) Reset the station.\nB) Tested activation and reset and confirmed the signal clear at the panel.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Timer test / no timer test",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Timer test / no timer test",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Timer test not received",
+       null
+      ],
+      [
+       "Wrong timer test interval",
+       null
+      ],
+      [
+       "Communicator not reporting",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Timer test / no timer test",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Corrected the timer test programming",
+       null
+      ],
+      [
+       "Rebooted the communicator",
+       null
+      ],
+      [
+       "Sent a manual test",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Timer test / no timer test",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Had central station confirm the timer test",
+       null
+      ],
+      [
+       "Noted the next timer test time",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a central station alert; determined wrong timer test interval on the communicator.\nA) Corrected the timer test programming and sent a manual test.\nB) Had central station confirm the timer test.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Failure to communicate",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Failure to communicate",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Phone line down",
+       null
+      ],
+      [
+       "Cell signal too low",
+       null
+      ],
+      [
+       "Communicator failed",
+       null
+      ],
+      [
+       "Account programming wrong",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Failure to communicate",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Moved the communicator antenna",
+       null
+      ],
+      [
+       "Replaced the communicator",
+       null
+      ],
+      [
+       "Corrected the account programming",
+       null
+      ],
+      [
+       "Repaired the wiring",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Failure to communicate",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed test signals at central station",
+       null
+      ],
+      [
+       "Checked the signal strength",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a central station alert; determined cell signal too low on the communicator.\nA) Moved the communicator antenna.\nB) Confirmed test signals at central station and checked the signal strength.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Ground fault trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Ground fault trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Ground fault on a NAC",
+       null
+      ],
+      [
+       "Ground fault on an SLC",
+       null
+      ],
+      [
+       "Water in a device box",
+       null
+      ],
+      [
+       "Pinched wire",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Ground fault trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Isolated the grounded circuit",
+       null
+      ],
+      [
+       "Repaired the pinched wire",
+       null
+      ],
+      [
+       "Dried and resealed the box",
+       null
+      ],
+      [
+       "Replaced the damaged device",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Ground fault trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Confirmed the ground fault cleared at the panel",
+       null
+      ],
+      [
+       "Tested the repaired circuit",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Dana at the front desk, who reported a trouble on the panel; determined ground fault on a NAC and pinched wire on NAC 2.\nA) Isolated the grounded circuit and repaired the pinched wire.\nB) Confirmed the ground fault cleared at the panel and tested the repaired circuit.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Duct detector trouble",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Service",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Panel showing a trouble",
+       "a trouble on the panel"
+      ],
+      [
+       "Panel in alarm",
+       "the panel in alarm"
+      ],
+      [
+       "Device beeping or chirping",
+       "a device beeping or chirping"
+      ],
+      [
+       "System won't arm or reset",
+       "the system will not arm or reset"
+      ],
+      [
+       "Central station called it in",
+       "a central station alert"
+      ],
+      [
+       "Recurring problem, back again",
+       "a recurring problem"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Duct detector trouble",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Dirty duct detector",
+       null
+      ],
+      [
+       "Sampling tube blocked",
+       null
+      ],
+      [
+       "Relay not shutting down the unit",
+       null
+      ],
+      [
+       "Failed duct detector",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Duct detector trouble",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Cleaned the duct detector",
+       null
+      ],
+      [
+       "Cleared the sampling tube",
+       null
+      ],
+      [
+       "Repaired the shutdown relay",
+       null
+      ],
+      [
+       "Replaced the duct detector",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Duct detector trouble",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Tested the detector with smoke",
+       null
+      ],
+      [
+       "Confirmed the unit shuts down on alarm",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Luis Ortega, facilities, who reported a trouble on the panel; determined dirty duct detector on Duct detector RTU-3.\nA) Cleaned the duct detector.\nB) Tested the detector with smoke and confirmed the unit shuts down on alarm.\nSystem restored to normal with no troubles present upon departure."
+  },
+  {
+   "group": "Task template",
+   "name": "Fire inspection repairs",
+   "source": "TaskTypeSeeds::TEMPLATES (app/TaskTypes/TaskTypeSeeds.php:23-78) (kind Service)",
+   "inherits": "Service",
+   "opener": "reported",
+   "flag": null,
+   "lists": {
+    "arrival_reported": {
+     "from": "Fire inspection repairs",
+     "title": "Who did you meet, and what was reported?",
+     "chips": [
+      [
+       "Repairs from the inspection",
+       "deficiencies to repair from the inspection"
+      ],
+      [
+       "Re-inspection after repairs",
+       "a re-inspection after repairs"
+      ]
+     ]
+    },
+    "found_condition": {
+     "from": "Fire inspection repairs",
+     "title": "What did you find?",
+     "chips": [
+      [
+       "Deficiencies from the last inspection",
+       null
+      ],
+      [
+       "Some deficiencies already fixed",
+       null
+      ],
+      [
+       "Parts on hand for all repairs",
+       null
+      ]
+     ]
+    },
+    "performed": {
+     "from": "Fire inspection repairs",
+     "title": "What did you do?",
+     "chips": [
+      [
+       "Repaired each listed deficiency",
+       null
+      ],
+      [
+       "Replaced failed devices",
+       null
+      ],
+      [
+       "Replaced the batteries",
+       null
+      ],
+      [
+       "Updated the inspection report",
+       null
+      ]
+     ]
+    },
+    "verified": {
+     "from": "Fire inspection repairs",
+     "title": "How did you verify it?",
+     "chips": [
+      [
+       "Retested every repaired device",
+       null
+      ],
+      [
+       "Confirmed the panel normal",
+       null
+      ],
+      [
+       "Took the system off test",
+       null
+      ]
+     ]
+    },
+    "photo_hint": {
+     "from": "Tenant defaults",
+     "title": "Photos",
+     "chips": [
+      [
+       "Work done",
+       null
+      ],
+      [
+       "Display — normal",
+       null
+      ],
+      [
+       "Display — troubles remaining",
+       null
+      ]
+     ]
+    },
+    "departure": {
+     "from": "Tenant defaults",
+     "title": "How did you leave the system?",
+     "chips": [
+      [
+       "Restored to normal",
+       "System restored to normal with no troubles present upon departure",
+       "normal"
+      ],
+      [
+       "Left in trouble, office notified",
+       "System left in trouble; office notified",
+       null
+      ],
+      [
+       "Left offline, customer notified",
+       "System left offline; customer notified",
+       null
+      ],
+      [
+       "Left on test, central station notified",
+       "System left on test; central station notified",
+       null
+      ]
+     ]
+    },
+    "follow_up": {
+     "from": "Tenant defaults",
+     "title": "What happens next?",
+     "chips": [
+      [
+       "Return visit needed, office to schedule",
+       null
+      ],
+      [
+       "Parts needed, office to order",
+       null
+      ],
+      [
+       "Quote needed for the repair",
+       null
+      ],
+      [
+       "Customer to call the office",
+       null
+      ]
+     ]
+    },
+    "anything_else": {
+     "from": "Tenant defaults",
+     "title": "Your notes",
+     "chips": [
+      [
+       "Reviewed the work with the site contact",
+       null
+      ],
+      [
+       "Left a copy with the site contact",
+       null
+      ],
+      [
+       "Customer signed on the phone",
+       null
+      ],
+      [
+       "Nothing else to add",
+       null
+      ]
+     ]
+    }
+   },
+   "sample_note": "1) Upon arrival, met with Priya Shah, office manager, who reported deficiencies to repair from the inspection; determined deficiencies from the last inspection on the fire alarm system.\nA) Repaired each listed deficiency and updated the inspection report.\nB) Retested every repaired device and confirmed the panel normal.\nSystem restored to normal with no troubles present upon departure."
+  }
+ ]
+}
