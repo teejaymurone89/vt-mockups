@@ -182,7 +182,7 @@ Each criterion is testable by a Jest component test (T1) against the fixture. Th
 
 ### 3.2 Library tables (office, tenant-scoped, Settings-editable)
 
-Conventions for all tables: `tenant_id` FK (restrictOnDelete) indexed, `unique(tenant_id, id)`, RLS enabled in the same migration, composite `(tenant_id, …)` FKs, `timestampsTz`, `status` ACTIVE | ARCHIVED (no delete), `key` = immutable slug where noted. Names are final unless a builder finds a clash (`database/migrations/2026_12_08_…` onward; timestamps chosen at build time).
+Conventions for all tables: `tenant_id` FK (restrictOnDelete) indexed, `unique(tenant_id, id)`, RLS enabled in the same migration, composite `(tenant_id, …)` FKs, `timestampsTz`, `status` ACTIVE | ARCHIVED (no delete), except that `task_card_options` uses a boolean `active` instead, and the two join tables have no status: a link is retired by deleting its row (O1 as built, Pip 2026-12-07 10:09), `key` = immutable slug where noted. Names are final unless a builder finds a clash (`database/migrations/2026_12_08_…` onward; timestamps chosen at build time).
 
 | Table | Columns (beyond the conventions) | Replaces in v4 | Seed rows |
 |---|---|---|---|
