@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VeraTracks: site walk, add systems and equipment (mockup, fake data)</title><style>:root{--navy:#133348;--text2:#42596a;--muted:#526477;--faint:#8a97a5;--line:#d6e0e8;--line2:#e0e7ed;--page:#f4f5f7;--card:#fff;--green:#0f5f3f;--greenText:#0b6b3a;--greenBg:#e3f4ea;--greenLine:#bcdcc9;--warnBg:#fff4d6;--warnLine:#f3d98b;--warnText:#8a5200;--reqBg:#fde8e6;--reqLine:#f1b5af;--reqText:#b42318;--panelBg:#eef1f8;--panelLine:#d9deea;--tag:#edf1f6;--chipBtn:#eef3f8;--accent2:#94a6c8;--terra:#c8553d;--font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#dfe4ea;font:400 16px/1.35 var(--font);color:var(--navy);-webkit-font-smoothing:antialiased}
+button{font-family:var(--font);cursor:pointer}
+.ic{display:block;flex:none}
+#nav{position:sticky;top:0;z-index:50;background:#133348;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#nav b{color:#fff;font:700 13px var(--font);margin-right:6px}
+#nav button{border:1px solid #3d5a70;background:#1c4560;color:#dbe7ef;border-radius:8px;padding:5px 9px;font:600 12px var(--font)}
+#nav button.on{background:#fff;color:#133348}
+body.shot #nav{display:none}
+#stage{display:flex;justify-content:center;padding:24px 12px}
+.frame{position:relative;background:var(--page);overflow:hidden;display:flex;flex-direction:column}
+.phone{width:390px;height:844px;border-radius:48px;box-shadow:0 0 0 9px #11161b,0 24px 60px rgba(0,0,0,.35)}
+.sb{height:50px;flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px}
+.sb-time{font:600 16px var(--font);letter-spacing:-.2px}
+.sb-island{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;border-radius:20px;background:#000}
+.sb-right{display:flex;align-items:center;gap:6px}.sb-right b{font:600 12px var(--font)}
+.head{flex:none;height:58px;display:flex;align-items:center;padding:0 14px;gap:10px}
+.chipBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--chipBtn);display:flex;align-items:center;justify-content:center;color:var(--navy);padding:0}
+.headMid{flex:1;min-width:0}.headT{font:700 17px/1.25 var(--font)}.headS{font:500 12.5px/1.3 var(--font);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led{width:34px;height:34px;display:flex;align-items:center;justify-content:center}.led::before{content:"";width:11px;height:11px;border-radius:50%;background:#16a36a;box-shadow:0 0 6px rgba(22,163,106,.65)}
+.led.off::before{background:#9aa7b3;box-shadow:none}
+.tk{flex:none;background:#133348;color:#fff;display:flex;align-items:center;padding:8px 14px;gap:8px;height:58px}
+.tk .l{flex:1;min-width:0}.tk .l b{font:700 15px var(--font)}.tk .l div{font:500 12px var(--font);color:#b9cad6}
+.tk .tm{text-align:right}.tk .tm b{font:700 21px var(--font);letter-spacing:.5px}.tk .tm div{font:500 11px var(--font);color:#b9cad6}
+.tk .tb{width:34px;height:34px;border-radius:9px;border:1px solid #3d5a70;background:#1f425a;display:flex;align-items:center;justify-content:center;color:#fff}
+.steps{flex:none;display:flex;align-items:flex-start;padding:8px 14px 6px;border-bottom:1px solid var(--line2);background:var(--page);height:58px}
+.stp{flex:1;text-align:center;position:relative}
+.stp i{display:flex;width:26px;height:26px;border-radius:50%;border:2px solid #c3ced8;margin:0 auto 2px;align-items:center;justify-content:center;font:700 12px var(--font);font-style:normal;color:var(--muted);background:#fff}
+.stp.cur i{background:var(--navy);border-color:var(--navy);color:#fff}.stp.done i{background:#16a36a;border-color:#16a36a;color:#fff}
+.stp span{font:600 11.5px var(--font);color:var(--muted)}.stp.cur span{color:var(--navy);font-weight:700}
+.stp:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:#d6dfe6}
+.stp.done:not(:last-child)::after{background:#16a36a}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.foot{flex:none;background:#fff;border-top:1px solid var(--line2);padding:10px 14px 4px;display:flex;gap:10px;flex-wrap:wrap}
+.foot .note{flex-basis:100%;text-align:center;font:500 12px var(--font);color:var(--muted);order:3}
+.foot .note.bad{color:var(--reqText);font-weight:600}
+.homebar{flex:none;height:26px;background:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}.homebar i{width:130px;height:5px;border-radius:3px;background:#0f1a22}
+.btn{height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 15.5px var(--font);padding:0 16px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff;flex:1}
+.btn.dis{background:#e3e9ee;border-color:#e3e9ee;color:#7b8a98}
+.btn.full{width:100%}.btn.sm{height:38px;font-size:14px;border-radius:10px;padding:0 12px}.btn.red{background:#fff;color:var(--reqText);border-color:var(--reqLine)}
+.btn.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card.ok{border-color:var(--greenLine)}.card.bad{border-color:var(--reqLine)}
+.cp{padding:12px 14px}
+.lbl{font:600 11.5px var(--font);letter-spacing:.5px;color:var(--muted);text-transform:uppercase;margin:14px 2px 7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl .r{margin-left:auto;font:600 12px var(--font);letter-spacing:0;text-transform:none;color:var(--muted)}
+.fl{font:600 13px var(--font);color:var(--text2);margin:10px 0 5px}
+.in{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:44px;padding:11px 12px;font:500 15px/1.3 var(--font);display:flex;align-items:center;gap:8px;color:var(--navy)}
+.in.ph{color:var(--faint)}.in.foc{border-color:var(--navy);box-shadow:0 0 0 3px rgba(19,51,72,.12)}
+.in .sfx{margin-left:auto;color:var(--muted);font-size:13px}
+.hint{font:500 12.5px/1.35 var(--font);color:var(--muted);margin-top:5px}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:19px;height:38px;padding:0 13px;font:600 14px var(--font);display:flex;align-items:center;gap:6px;color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip small{font:600 12px var(--font);opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gb{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:56px;padding:8px 10px;font:700 14.5px/1.2 var(--font);display:flex;align-items:center;gap:9px;color:var(--navy);text-align:left}
+.gb.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gb .gi{width:32px;height:32px;border-radius:9px;background:var(--tag);display:flex;align-items:center;justify-content:center;flex:none}
+.gb.on .gi{background:#2a4a63}
+.gb small{display:block;font:500 11.5px var(--font);color:var(--muted);margin-top:1px}.gb.on small{color:#b9cad6}
+.banner{border-radius:12px;padding:10px 12px;font:500 13.5px/1.4 var(--font);display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;background:var(--panelBg);border:1px solid var(--panelLine)}
+.banner b{font-weight:700}.banner.warn{background:var(--warnBg);border-color:var(--warnLine);color:#5b3a00}.banner.err{background:var(--reqBg);border-color:var(--reqLine);color:#7a1a12}.banner.good{background:var(--greenBg);border-color:var(--greenLine);color:#0b4a2e}.banner.off{background:#eef1f4;border-color:var(--line2);color:var(--text2)}
+.badge{display:inline-flex;align-items:center;gap:4px;font:700 11px/20px var(--font);border-radius:10px;padding:0 8px;background:var(--tag);color:var(--navy);letter-spacing:.2px;white-space:nowrap}
+.badge.new{background:#e1ecff;color:#1b4aa8}.badge.live{background:var(--greenBg);color:var(--greenText)}.badge.req{background:var(--reqBg);color:var(--reqText)}.badge.opt{background:#e7ebef;color:var(--muted)}.badge.warn{background:var(--warnBg);color:var(--warnText)}
+.rowi{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--line2)}.rowi:last-child{border-bottom:0}
+.rowi .t{flex:1;min-width:0}.rowi .t b{font:700 15px/1.25 var(--font);display:block}.rowi .t span{font:500 12.5px/1.3 var(--font);color:var(--muted);display:block}
+.n{min-width:46px;height:38px;border-radius:10px;background:var(--navy);color:#fff;font:700 13px var(--font);display:flex;align-items:center;justify-content:center;padding:0 6px;flex:none}
+.n.gr{background:var(--tag);color:var(--navy)}
+.sico{width:34px;height:34px;border-radius:10px;background:var(--tag);display:flex;align-items:center;justify-content:center;flex:none}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{border:1.5px dashed #b7c3ce;border-radius:12px;background:#fafbfc;overflow:hidden;position:relative}
+.slot .im{height:84px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:var(--muted);font:600 12px var(--font)}
+.slot .cap{padding:6px 9px 8px;border-top:1px solid var(--line2);background:#fff}
+.slot .cap b{font:700 12.5px/1.25 var(--font);display:block}.slot .cap span{font:500 11px/1.3 var(--font);color:var(--muted);display:block}
+.slot.got{border:1px solid var(--greenLine)}
+.slot.got .im{background:linear-gradient(135deg,#3b4b58,#1f2c36)}
+.slot.got .im svg.sk{opacity:.9}
+.slot.miss{border-color:#e48d85;background:#fff7f6}.slot.miss .im{color:var(--reqText)}
+.slot.skip{border-color:var(--warnLine);background:#fffaf0}.slot.skip .im{color:var(--warnText)}
+.slot .tg{position:absolute;top:6px;left:6px}
+.slot .ck{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#16a36a;display:flex;align-items:center;justify-content:center}
+.ovl{position:absolute;inset:0;background:rgba(10,24,34,.5);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;padding:8px 16px 28px;max-height:88%;overflow:hidden}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#cfd8df;margin:2px auto 12px}
+.sheet h3{margin:0 0 4px;font:700 19px/1.25 var(--font)}
+.sheet p{margin:0 0 10px;font:500 14px/1.4 var(--font);color:var(--text2)}
+.radio{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;font:600 14.5px/1.25 var(--font)}
+.radio i{width:20px;height:20px;border-radius:50%;border:2px solid #b7c3ce;flex:none}.radio.on{border-color:var(--navy);background:#f3f7fb}.radio.on i{border-color:var(--navy);background:radial-gradient(var(--navy) 45%,#fff 50%)}
+.radio small{display:block;font:500 12px var(--font);color:var(--muted);margin-top:1px}
+.res{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px;background:#fff}
+.res div{padding:10px 12px;border-bottom:1px solid var(--line2);font:500 13px/1.3 var(--font);color:var(--muted)}.res div b{display:block;font:700 14.5px var(--font);color:var(--navy)}.res div:last-child{border-bottom:0}.res div.hl{background:#f3f7fb}
+.sum{display:flex;gap:8px;margin-bottom:12px}.sum div{flex:1;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:9px 6px;text-align:center}.sum b{display:block;font:700 22px var(--font)}.sum span{font:600 11.5px var(--font);color:var(--muted)}
+.ptr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line2)}.ptr:last-child{border-bottom:0}
+.ptr .ad{width:50px;font:700 13px var(--font);color:var(--navy);flex:none}.ptr .t{flex:1;min-width:0}.ptr .t b{font:700 14px var(--font);display:block}.ptr .t span{font:500 12px/1.3 var(--font);color:var(--muted);display:block}
+.dash{border:1.5px dashed #b7c3ce;border-radius:14px;background:#fbfcfd;padding:26px 18px;text-align:center}
+.dash h2{font:700 20px/1.25 var(--font);margin:12px 0 6px}.dash p{font:500 14px/1.45 var(--font);color:var(--text2);margin:0 0 16px}
+.ring{width:64px;height:64px;border-radius:50%;background:var(--tag);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--tag);border-radius:16px;padding:5px 11px;font:700 13px var(--font)}
+.ck2{display:flex;gap:9px;align-items:center;font:500 13.5px/1.3 var(--font);padding:5px 0}
+/* desktop + ipad */
+.desk{width:1180px;height:780px;border-radius:12px;box-shadow:0 0 0 1px #c3ccd5,0 20px 50px rgba(0,0,0,.25);flex-direction:row;background:#f4f6f8}
+.side{width:84px;background:#3b536b;color:#cfdbe6;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:14px;flex:none}
+.side .logo{font:800 11px/1.05 var(--font);color:#f2a65a;text-align:center;letter-spacing:.5px;margin-bottom:6px}
+.side .it{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10.5px var(--font);width:64px;padding:7px 0;border-radius:10px}.side .it.on{background:#4c6680;color:#fff}
+.dmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.dtop{height:60px;background:#3b536b;color:#fff;display:flex;align-items:center;padding:0 22px;gap:14px;flex:none}
+.dtop h1{margin:0;font:700 17px var(--font)}.dtop small{display:block;font:500 11.5px var(--font);color:#b9cad6}
+.dtop .av{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#d0674c;display:flex;align-items:center;justify-content:center;font:700 13px var(--font)}
+.dbody{padding:18px 22px;overflow:hidden;flex:1;min-height:0;position:relative}
+.dc{background:#fff;border:1px solid #dfe5ea;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.dc h2{margin:0;font:700 15px var(--font);padding:13px 16px;border-bottom:1px solid #e6ebef;display:flex;align-items:center;gap:10px}
+.dc h2 small{font:500 12.5px var(--font);color:var(--muted)}
+table{border-collapse:collapse;width:100%}th{font:600 11px var(--font);letter-spacing:.4px;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 16px;background:#fafbfc;border-bottom:1px solid #e6ebef}
+td{font:500 13px/1.35 var(--font);padding:10px 16px;border-bottom:1px solid #eef1f4;vertical-align:middle}td b{font-weight:700}td small{display:block;color:var(--muted);font-size:12px}
+tr.hl td{background:#f4f8ff}
+.dbtn{border:1px solid #c9d3dc;background:#fff;border-radius:8px;height:32px;padding:0 11px;font:600 12.5px var(--font);color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.dbtn.terra{background:var(--terra);border-color:var(--terra);color:#fff}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:430px;background:#fff;border-left:1px solid #d4dbe2;box-shadow:-12px 0 30px rgba(0,0,0,.12);padding:18px 20px;overflow:hidden}
+.drawer h3{margin:0;font:700 18px var(--font)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.th{width:92px;height:68px;border-radius:8px;background:linear-gradient(135deg,#3b4b58,#1f2c36);position:relative;display:flex;align-items:center;justify-content:center}
+.th span{position:absolute;bottom:3px;left:5px;font:600 9.5px var(--font);color:#dbe7ef}
+.th.m{background:#fff7f6;border:1.5px dashed #e48d85}.th.m span{color:var(--reqText)}
+.tog{width:40px;height:23px;border-radius:12px;background:#16a36a;position:relative;flex:none;display:inline-block}.tog::after{content:"";position:absolute;top:2.5px;right:2.5px;width:18px;height:18px;border-radius:50%;background:#fff}.tog.off{background:#c3ced8}.tog.off::after{right:auto;left:2.5px}
+.ipad{width:834px;height:1112px;border-radius:30px;box-shadow:0 0 0 10px #11161b,0 24px 60px rgba(0,0,0,.35)}
+.ipad .sb{height:30px;padding:4px 28px 0}
+.split{flex:1;min-height:0;display:flex}
+.lcol{width:290px;border-right:1px solid var(--line2);background:#f9fafb;padding:12px;overflow:hidden;flex:none}
+.rcol{flex:1;min-width:0;padding:14px 18px;overflow:hidden}
+.sel{background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:10px 12px;margin-bottom:10px}.nsel{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.sel b,.nsel b{font:700 14.5px var(--font);display:block}.sel span,.nsel span{font:500 12px/1.3 var(--font);color:var(--muted);display:block;margin-top:2px}
+.sel .badge,.nsel .badge{display:inline-flex;margin:0 4px 0 0;font-size:10.5px;color:inherit}
+.sel .badge.new,.nsel .badge.new{color:#1b4aa8}.sel .badge.live,.nsel .badge.live{color:var(--greenText)}.sel .badge.req,.nsel .badge.req{color:var(--reqText)}
+.drawer td:first-child{white-space:nowrap;width:70px}
+</style></head><body><div id="nav"></div><div id="stage"></div><script>var S={board:false,panel:true,wiring:false,label:false,battery:false,skipped:false};
+var P={
+back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2-.5-3 0-5 1-8z"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/>',key:'<circle cx="8" cy="14" r="3.5"/><path d="M10.5 11.5L19 3M16 6l2.5 2.5M13.5 8.5L15.5 10.5"/>',
+video:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>',cross:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/>',chev:'<path d="M6 9l6 6 6-6"/>',chevr:'<path d="M9 6l6 6-6 6"/>',
+wifioff:'<path d="M3 3l18 18M5 10.5a11 11 0 015-2.7M19 10.5a11 11 0 00-3-2M8.5 14a6 6 0 013-1.6M15.5 14a6 6 0 00-1-.8M12 18h.01"/>',
+clock:'<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M9 3h6"/>',exit:'<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>',
+cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+batt:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M11 11v3"/>',more:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+home:'<path d="M4 11l8-7 8 7v9H4z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+users:'<circle cx="9" cy="9" r="3.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 5.5a3 3 0 010 6"/>',inbox:'<path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/>',
+merge:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6c5 0 7.5 2 7.5 4M8.5 18c5 0 7.5-2 7.5-4"/>',
+edit:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',door:'<path d="M6 21V4h12v17M4 21h16M14 12h.01"/>',
+bell:'<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/>',
+pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+function ic(n,s,c,w){s=s||20;return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';}
+var SK='<svg class="sk" width="70" height="52" viewBox="0 0 70 52"><rect x="4" y="3" width="62" height="46" rx="3" fill="#2f4150" stroke="#8aa0b2"/><rect x="10" y="9" width="30" height="22" rx="2" fill="#1b2832" stroke="#6f8699"/><rect x="44" y="9" width="16" height="6" rx="1" fill="#3f5a70"/><rect x="44" y="19" width="16" height="12" rx="1" fill="#3f5a70"/><circle cx="14" cy="40" r="2" fill="#6ee7a8"/><circle cx="22" cy="40" r="2" fill="#f2c14e"/><path d="M12 14h24M12 19h18M12 24h22" stroke="#6f8699" stroke-width="1.2"/></svg>';
+// ---------- shared pieces ----------
+function sb(){return '<div class="sb"><span class="sb-time">9:42</span><span class="sb-island"></span><span class="sb-right"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#133348"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#133348"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#133348"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#133348"/></svg><b>LTE</b><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#133348" opacity=".4"/><rect x="2" y="2" width="14" height="9" rx="2" fill="#133348"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#133348" opacity=".4"/></svg></span></div>';}
+function head(t,s,off){return '<header class="head"><button class="chipBtn" data-go="back">'+ic('back',20)+'</button><div class="headMid"><div class="headT">'+t+'</div><div class="headS">'+s+'</div></div><button class="chipBtn">'+ic('more',20)+'</button><span class="led'+(off?' off':'')+'"></span></header>';}
+function tk(){return '<div class="tk"><div class="l"><b>T-1008 · On site</b><div>Since 9:24 AM</div></div><div class="tm"><b>00:18:40</b><div>since 9:24 AM</div></div><span class="tb">'+ic('clock',18)+'</span><span class="tb">'+ic('exit',18)+'</span></div>';}
+function steps(n,done){var nm=['Panel','Points','Photos','Review'],h='<div class="steps">';for(var i=1;i<=4;i++){var c=(done&&done.indexOf(i)>=0)?'done':(i==n?'cur':'');h+='<div class="stp '+c+'"><i>'+(c=='done'?ic('check',14,'#fff',3):i)+'</i><span>'+nm[i-1]+'</span></div>';}return h+'</div>';}
+function foot(l,r,note,bad){return '<div class="foot">'+l+r+(note?'<div class="note'+(bad?' bad':'')+'">'+note+'</div>':'')+'</div><div class="homebar"><i></i></div>';}
+function phone(o){return '<div class="frame phone" id="frame">'+sb()+head(o.t,o.s||'T-1008 · Tbm Fire &amp; Security',o.off)+tk()+(o.steps||'')+'<main id="mn">'+o.body+'</main>'+(o.foot||'')+(o.sheet?'<div class="ovl">'+o.sheet+'</div>':'')+'</div>';}
+function sheetWrap(inner){return '<div class="sheet"><div class="grab"></div>'+inner+'</div>';}
+function badge(t,c){return '<span class="badge '+(c||'')+'">'+t+'</span>';}
+// ---------- photo slot data ----------
+var SLOTS={fire:[
+ {k:'panel',l:'Panel exterior',h:'Door closed, whole cabinet',req:1},
+ {k:'board',l:'Main board',h:'Door open, board and LEDs visible',req:1},
+ {k:'wiring',l:'Board and wiring',h:'Field wiring terminals'},
+ {k:'label',l:'Labels and serial',h:'Model and serial plate'},
+ {k:'battery',l:'Battery date',h:'Date code on the battery'}]};
+function slot(s,state,tag){var c=state=='got'?'got':state=='miss'?'miss':state=='skip'?'skip':'';var im=state=='got'?SK+'<span class="ck">'+ic('check',13,'#fff',3)+'</span>':state=='skip'?ic('lock',22)+'<span>Skipped: no access</span>':ic('cam',24)+'<span>'+(s.req?'Take photo':'Add photo')+'</span>';
+ var t=s.req?badge('REQUIRED','req'):badge('OPTIONAL','opt');if(state=='got')t=badge('SAVED ON PHONE','live');if(state=='skip')t=badge('SKIPPED','warn');
+ return '<div class="slot '+c+'" data-tap="'+s.k+'"><div class="im">'+im+'</div><span class="tg">'+(state=='got'?'':t)+'</span><div class="cap"><b>'+s.l+'</b><span>'+(state=='got'?'Saved on phone · uploads when online':s.h)+'</span></div></div>';}
+function st(k,def){return S[k]?'got':(def||'miss');}
+function slotsHtml(){var f=SLOTS.fire,h='<div class="slots">';f.forEach(function(s){h+=slot(s,s.req?(s.k=='panel'?(S.panel?'got':'miss'):(S.skipped?'skip':(S.board?'got':'miss'))):(S[s.k]?'got':'opt'));});return h+'</div>';}
+function sysIcon(k){return {fire:'flame',intr:'shield',acc:'key',vid:'video',nurse:'cross',icom:'phone',oth:'grid'}[k];}
+// ---------- screens ----------
+function s01(){return phone({t:'Equipment walk',steps:steps(1),
+ body:'<div class="lbl">Systems at this site</div><div class="dash"><div class="ring">'+ic('cpu',30)+'</div><h2>No systems on file yet</h2><p>Add what you find on site: fire, intrusion, access, video and more. It goes on the customer’s record right away. No need to wait for the office.</p><button class="btn pri full" data-go="02">'+ic('plus',20)+' Add system</button></div><div class="banner" style="margin-top:14px">'+ic('info',18)+'<div>Add the <b>main panel</b> first, with photos of the panel and its main board. Then add sub-equipment and points.</div></div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri dis">'+ic('lock',18)+' Next: Points</button>','Add a system first',0)});}
+function typeBtn(k,l,sub,on){return '<button class="gb'+(on?' on':'')+'" data-go="03"><span class="gi">'+ic(sysIcon(k),19)+'</span><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span></button>';}
+function s02(){return phone({t:'Add system',steps:steps(1),
+ body:'<div class="lbl">What kind of system is it?</div><div class="grid">'+typeBtn('fire','Fire alarm','',1)+typeBtn('intr','Intrusion')+typeBtn('acc','Access control')+typeBtn('vid','Video / CCTV')+typeBtn('nurse','Nurse call')+typeBtn('icom','Intercom')+typeBtn('oth','Other','Name it yourself')+'</div>'
+ +'<div class="banner" style="margin-top:14px">'+ic('cam',18)+'<div><b>Fire alarm needs 2 photos:</b> the panel and its main board. Sub-equipment and devices are optional.</div></div>'
+ +'<div class="hint" style="margin-top:2px">Other company types are added by an Admin in Settings.</div>',
+ foot:foot('<button class="btn" data-go="back">Cancel</button>','<button class="btn pri" data-go="03">Continue '+ic('chevr',18)+'</button>')});}
+function s03(){return phone({t:'Add system',steps:steps(1),
+ body:'<div class="pill">'+ic('flame',16)+' Fire alarm <span style="color:var(--muted);font-weight:600;margin-left:6px">Change</span></div>'
+ +'<div class="fl">System name</div><div class="in">Main fire alarm</div><div class="fl">Where is the panel?</div><div class="in">Basement electrical room B-02</div>'
+ +'<div class="lbl">Main panel <span class="r">From your company catalog</span></div>'
+ +'<div class="in foc">'+ic('search',18)+'FX-6<span class="sfx">3 matches</span></div>'
+ +'<div class="res"><div class="hl"><b>Acme FX-640 (example)</b>Fire panel · addressable · 2 loops</div><div><b>Acme FX-640-4 (example)</b>Fire panel · addressable · 4 loops</div><div><b>Acme FX-60 (example)</b>Fire panel · conventional · 6 zones</div><div style="color:var(--navy);font-weight:700;display:flex;gap:8px;align-items:center">'+ic('edit',17)+' Not in the catalog? Type manufacturer and model</div></div>'
+ +'<div class="hint">Catalog search needs signal. Offline, type the manufacturer and model. The office matches it later.</div>',
+ foot:foot('<button class="btn" data-go="back">Save draft</button>','<button class="btn pri dis">Next</button>')});}
+function s04(){var need=!S.board&&!S.skipped;var okAll=!need;
+ return phone({t:'Add system',steps:steps(1),
+ body:'<div class="pill">'+ic('flame',16)+' Fire alarm</div><div class="fl">System name</div><div class="in">Main fire alarm</div><div class="fl">Where is the panel?</div><div class="in">Basement electrical room B-02</div>'
+ +'<div class="lbl">Main panel</div><div class="card ok"><div class="rowi"><span class="sico">'+ic('cpu',19)+'</span><div class="t"><b>Acme FX-640 (example)</b><span>From catalog · 2-loop addressable</span></div>'+badge('CATALOG','live')+'</div><div class="cp"><div class="row2"><div><div class="fl" style="margin-top:0">Serial</div><div class="in">FX6-0000123</div></div><div><div class="fl" style="margin-top:0">Firmware</div><div class="in">4.12.3</div></div></div><div class="fl">Monitoring</div><div class="chips"><span class="chip">Not monitored</span><span class="chip on">Cellular</span><span class="chip">IP</span><span class="chip">Phone line</span></div></div></div>'
+ +'<div class="lbl">Photos <span class="r" id="pc">'+((S.panel?1:0)+(S.board?1:0))+' of 2 required</span></div>'
+ +(need?'<div class="banner err" id="bn">'+ic('alert',18)+'<div><b>1 required photo missing.</b> Take the main board photo to save this system.</div></div>':'<div class="banner good" id="bn">'+ic('check',18)+'<div><b>Required photos are in.</b> They upload when you have signal.</div></div>')
+ +'<div id="sl">'+slotsHtml()+'</div><div class="hint">Tap a tile to take or retake the photo. In this mockup, tapping the red tile saves it.</div><button class="btn sm" style="margin-top:10px" data-go="13">Can’t get to it? Skip with a reason</button>',
+ foot:foot('<button class="btn" data-go="back">Save draft</button>',okAll?'<button class="btn pri" data-go="05" id="sv">Save system</button>':'<button class="btn pri dis" id="sv">Save system</button>',okAll?'Goes on the customer’s record right away':'Main board photo needed to save',!okAll)});}
+function dupSheet(){return sheetWrap('<h3>This looks like a system already here</h3><p>We found a similar fire alarm on this site. Using the existing one keeps the customer’s record clean.</p><div class="card" style="margin-bottom:12px"><div class="rowi"><span class="sico">'+ic('flame',19)+'</span><div class="t"><b>Fire alarm · Main FACP</b><span>Acme FX-640 · Basement B-02 · added by office</span></div>'+badge('ON FILE')+'</div></div><button class="btn pri full" style="margin-bottom:8px">Use the existing system</button><button class="btn full" style="margin-bottom:8px">Add as a second panel anyway</button><button class="btn full" data-go="back">Cancel</button><div class="hint" style="text-align:center">Matched on type, model and location.</div>');}
+function s05v(){var b=S.board,p=S.panel;S.board=true;S.panel=true;var h=s04();S.board=b;S.panel=p;return h.replace('<div class="foot">','<div class="foot" style="display:none">').replace('</main>','</main><div class="ovl">'+dupSheet()+'</div>');}
+function s06(){return phone({t:'Equipment walk',steps:steps(1),
+ body:'<div class="banner good">'+ic('check',18)+'<div><b>Main fire alarm is on the record.</b> The office can see it now.</div></div>'
+ +'<div class="lbl">Systems at this site <span class="r">1 added today</span></div>'
+ +'<div class="card ok"><div class="rowi"><span class="sico">'+ic('flame',19)+'</span><div class="t"><b>Main fire alarm</b><span>Acme FX-640 · Basement electrical room B-02</span></div>'+badge('NEW','new')+badge('LIVE','live')+'</div>'
+ +'<div class="rowi" style="gap:8px"><span style="font:600 13px var(--font);color:var(--greenText);display:flex;gap:6px;align-items:center">'+ic('cam',16)+' 2 of 2 required photos</span><span style="margin-left:auto;font:500 12.5px var(--font);color:var(--muted)">3 optional</span></div>'
+ +'<div class="rowi"><div class="t"><b>Sub-equipment</b><span>None yet: power supplies, NACs, expanders…</span></div><button class="btn sm" data-go="07">'+ic('plus',16)+' Add</button></div>'
+ +'<div class="rowi"><div class="t"><b>Points and zones</b><span>None yet</span></div><button class="btn sm" data-go="08">'+ic('plus',16)+' Add</button></div></div>'
+ +'<button class="btn full" data-go="02">'+ic('plus',20)+' Add another system</button><div class="hint" style="text-align:center;margin-top:8px">Customer has intrusion or access too? Add it here.</div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri" data-go="08">Next: Points '+ic('chevr',18)+'</button>')});}
+function s07(){var chip=function(l,on,r){return '<span class="chip'+(on?' on':'')+'">'+l+(r?' <small>photo</small>':'')+'</span>';};
+ return phone({t:'Add sub-equipment',s:'Under Main fire alarm',steps:steps(1,[]),
+ body:'<div class="lbl">What is it?</div><div class="chips">'+chip('NAC power supply',1)+chip('NAC booster')+chip('Loop expander card')+chip('Annunciator')+chip('Communicator')+chip('Battery cabinet')+chip('Remote keypad')+chip('Other')+'</div>'
+ +'<div class="hint">The panel’s main board is required. Separate controllers (access controllers, NVR/DVR) need a photo each. Loop cards, power supplies and keypads are optional.</div>'
+ +'<div class="lbl">Part</div><div class="in">'+ic('search',18)+'<span style="color:var(--muted)">Acme PS-6A (example)</span><span class="sfx">catalog</span></div>'
+ +'<div class="row2"><div><div class="fl">Quantity</div><div class="in">1</div></div><div><div class="fl">Serial</div><div class="in">PS6-0004411</div></div></div>'
+ +'<div class="fl">Location</div><div class="in">2nd floor IDF</div><div class="fl">Connected to</div><div class="in">NAC 1 and 2</div>'
+ +'<div class="lbl">Photo <span class="r">Optional</span></div><div class="slots">'+slot({k:'ps',l:'Power supply and batteries',h:'Show the battery date code'},'opt')+slot({k:'ps2',l:'Label',h:'Model and serial plate'},'opt')+'</div>',
+ foot:foot('<button class="btn" data-go="back">Cancel</button>','<button class="btn pri" data-go="06">Save and add another</button>')});}
+function ptrow(a,t,s,n){return '<div class="ptr"><span class="ad">'+a+'</span><div class="t"><b>'+t+'</b><span>'+s+'</span></div>'+(n?badge('NEW','new'):'')+'</div>';}
+function s08(){return phone({t:'Points and zones',s:'Main fire alarm · Acme FX-640',steps:steps(2,[1]),
+ body:'<div class="chips" style="margin-bottom:12px"><span class="chip on">Loop 1 <small>14</small></span><span class="chip">Loop 2 <small>0</small></span><span class="chip">All</span></div>'
+ +'<div class="row2" style="margin-bottom:12px"><button class="btn" data-go="09">'+ic('list',19)+' Bulk add</button><button class="btn pri" data-go="10">'+ic('plus',19)+' Add point</button></div>'
+ +'<div class="lbl">Loop 1 <span class="r">14 points added on this phone</span></div><div class="card">'+ptrow('L1-001','Smoke detector','Photo · Corridor 101',1)+ptrow('L1-002','Smoke detector','Photo · Corridor 101',1)+ptrow('L1-003','Smoke detector','Photo · Room 102',1)+ptrow('L1-004','Smoke detector','Photo · Room 103',1)+ptrow('L1-005','Smoke detector','Photo · Room 104',1)+ptrow('L1-013','Pull station','Exit, east stair',1)+ptrow('L1-014','Duct detector','AHU 1 supply',1)+'</div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri" data-go="11">Next: Photos '+ic('chevr',18)+'</button>')});}
+function s09(){var b=s08().replace('<div class="foot">','<div class="foot" style="display:none">');
+ var sh=sheetWrap('<h3>Bulk add points</h3><p>For a run of devices with sequential addresses.</p><div class="lbl" style="margin-top:4px">Device type</div><div class="chips"><span class="chip on">Smoke</span><span class="chip">Heat</span><span class="chip">Pull</span><span class="chip">Duct</span><span class="chip">Monitor</span><span class="chip">More…</span></div>'
+ +'<div class="row2"><div><div class="fl">First address</div><div class="in" style="padding:0"><input id="bs" value="1" inputmode="numeric" style="border:0;background:none;font:500 15px var(--font);width:100%;padding:11px 12px;color:var(--navy)"></div></div><div><div class="fl">How many</div><div class="in" style="padding:0"><input id="bc" value="12" inputmode="numeric" style="border:0;background:none;font:500 15px var(--font);width:100%;padding:11px 12px;color:var(--navy)"></div></div></div>'
+ +'<div class="fl">Loop</div><div class="chips"><span class="chip on">Loop 1</span><span class="chip">Loop 2</span></div><div class="fl">Location (same for all, edit later)</div><div class="in">2nd floor corridor</div>'
+ +'<div class="banner" style="margin:12px 0 10px">'+ic('list',18)+'<div id="bp">Will add <b>12 smoke detectors</b>: L1-001 to L1-012. Photos are optional.</div></div><button class="btn pri full">Add 12 points</button>');
+ return b.replace('</main>','</main><div class="ovl">'+sh+'</div>');}
+function s10(){return phone({t:'Add point',s:'Main fire alarm · Loop 1',steps:steps(2,[1]),
+ body:'<div class="lbl" style="margin-top:2px">Device type</div><div class="chips"><span class="chip on">Smoke</span><span class="chip">Heat</span><span class="chip">Pull station</span><span class="chip">Duct</span><span class="chip">Waterflow</span><span class="chip">Tamper</span><span class="chip">Monitor module</span><span class="chip">Horn/strobe</span><span class="chip">More…</span></div>'
+ +'<div class="row2"><div><div class="fl">Loop / address</div><div class="in">L1-015</div></div><div><div class="fl">Zone</div><div class="in">Z3</div></div></div>'
+ +'<div class="fl">Location</div><div class="in">Room 105, ceiling</div><div class="fl">Notes</div><div class="in ph">Optional</div>'
+ +'<div class="lbl">Photo <span class="r">Optional</span></div><div class="slots">'+slot({k:'pt',l:'Device photo',h:'Show the device and its label'},'opt')+'<div class="hint" style="margin:0;align-self:center">Add a photo for keypads, readers and cameras too.</div></div>',
+ foot:foot('<button class="btn" data-go="back">Save point</button>','<button class="btn pri" data-go="08">Save and add next</button>')});}
+function s11(){return phone({t:'Photos',s:'T-1008 · Tbm Fire &amp; Security',steps:steps(3,[1,2]),
+ body:'<div class="banner err">'+ic('alert',18)+'<div><b>1 required photo missing.</b> Access controller board. You can’t finish the walk until it’s added or skipped.</div></div>'
+ +'<div class="lbl">Main fire alarm '+badge('COMPLETE','live')+'<span class="r">2 of 2 required</span></div><div class="slots">'+slot(SLOTS.fire[0],'got')+slot(SLOTS.fire[1],'got')+'</div>'
+ +'<div class="lbl">Suggested shots <span class="r">Optional</span></div><div class="slots">'+slot(SLOTS.fire[2],'opt')+slot(SLOTS.fire[3],'opt')+slot(SLOTS.fire[4],'opt')+slot({k:'ps',l:'NAC power supply',h:'Boards and batteries'},'opt')+'</div>'
+ +'<div class="lbl">Front desk access control '+badge('1 MISSING','req')+'<span class="r">1 of 2 required</span></div><div class="slots">'+slot({k:'a1',l:'Controller enclosure',h:'Closed, whole cabinet',req:1},'got')+slot({k:'a2',l:'Controller board',h:'Open, board and ports visible',req:1},'miss')+'</div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri" data-go="12">Next: Review '+ic('chevr',18)+'</button>')});}
+function recRow(ic1,t,s,b){return '<div class="rowi"><span class="sico">'+ic(ic1,18)+'</span><div class="t"><b>'+t+'</b><span>'+s+'</span></div>'+b+'</div>';}
+function s12(){return phone({t:'Review',steps:steps(4,[1,2,3]),
+ body:'<div class="sum"><div><b>2</b><span>Systems</span></div><div><b>3</b><span>Sub-equip.</span></div><div><b>26</b><span>Points</span></div><div><b>9</b><span>Photos</span></div></div>'
+ +'<div class="banner err">'+ic('alert',18)+'<div><b>Can’t finish yet.</b> Front desk access control needs a controller board photo.<br><span style="font-weight:600;text-decoration:underline">Add photo</span> · <span style="font-weight:600;text-decoration:underline" data-go="13">Skip with a reason</span></div></div>'
+ +'<div class="lbl">New on the customer’s record <span class="r">Live now</span></div><div class="card">'
+ +recRow('flame','Main fire alarm','Acme FX-640 · 14 points · 2 of 2 photos',badge('NEW','new'))
+ +recRow('batt','NAC power supply','Under Main fire alarm · 1 photo',badge('NEW','new'))
+ +recRow('key','Front desk access control','Sample AC-4 (example) · 12 points',badge('NEW','new')+badge('NO PHOTO','req'))
+ +'</div><div class="card"><div class="cp"><div class="ck2">'+ic('check',17,'#0b6b3a',3)+'Marked “added by tech” with your name and this ticket</div><div class="ck2">'+ic('check',17,'#0b6b3a',3)+'The office is told and can edit or merge them</div></div></div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri dis">'+ic('lock',18)+' Finish walk</button>','1 required photo missing',1)});}
+function s13(){var b=s12().replace(/<div class="foot">[\s\S]*?<div class="homebar">/,'<div class="foot" style="display:none"></div><div class="homebar">');
+ var sh=sheetWrap('<h3>Skip this photo?</h3><p>Front desk access control · controller board. The office will see why it’s missing.</p><div class="radio on"><i></i><div>No access<small>Locked room, no key or no one to open it</small></div></div><div class="radio"><i></i><div>Unsafe to open<small>Live power, ladder or lift needed</small></div></div><div class="radio"><i></i><div>Customer said no</div></div><div class="radio"><i></i><div>No separate board<small>The enclosure has nothing else to show</small></div></div><div class="radio"><i></i><div>Other<small>Add a note</small></div></div><button class="btn pri full" style="margin-top:4px" data-go="14">Skip photo</button><div class="hint" style="text-align:center">The system is marked “Photos skipped” until someone adds one.</div>');
+ return b.replace('</main>','</main><div class="ovl">'+sh+'</div>');}
+function s14(){return phone({t:'Review',off:1,steps:steps(4,[1,2,3]),
+ body:'<div class="banner off">'+ic('wifioff',18)+'<div><b>Offline.</b> Everything is saved on this phone. It goes to the office when you’re back online.</div></div><div class="sum"><div><b>2</b><span>Systems</span></div><div><b>3</b><span>Sub-equip.</span></div><div><b>26</b><span>Points</span></div><div><b>9</b><span>Photos</span></div></div>'
+ +'<div class="banner good">'+ic('check',18)+'<div><b>All required photos are in.</b> 1 was skipped: no access.</div></div><div class="lbl">New on the customer’s record</div><div class="card">'
+ +recRow('flame','Main fire alarm','Acme FX-640 · 14 points · 2 of 2 photos',badge('NEW','new'))
+ +recRow('batt','NAC power supply','Under Main fire alarm · 1 photo',badge('NEW','new'))
+ +recRow('key','Front desk access control','Sample AC-4 (example) · 12 points',badge('NEW','new')+badge('SKIPPED','warn'))
+ +'</div><div class="hint">9 photos are waiting to upload.</div>',
+ foot:foot('<button class="btn" data-go="back">Back</button>','<button class="btn pri" data-go="14">'+ic('check',19)+' Finish walk</button>','Saved on this phone · sends when online')});}
+// ---------- office ----------
+function dside(){var it=function(i,l,on){return '<div class="it'+(on?' on':'')+'">'+ic(i,22)+l+'</div>';};return '<div class="side"><div class="logo">VERA<br>TRACKS</div>'+it('home','Home')+it('cal','Schedule')+it('tag','Tickets')+it('users','Customers',1)+it('inbox','Approvals')+it('more','More')+'</div>';}
+function dtop(t,s){return '<div class="dtop"><div><h1>'+t+'</h1><small>'+s+'</small></div><div class="av">TM</div></div>';}
+function s15(){return '<div class="frame desk" id="frame">'+dside()+'<div class="dmain">'+dtop('Harbor View Medical Offices (example)','Customer · Site · Equipment')
+ +'<div class="dbody"><div class="banner" style="background:#e1ecff;border-color:#bcd0f5;color:#16397d">'+ic('info',18)+'<div><b>2 systems added by a tech on Dec 7.</b> They’re already live on the record. Review them, edit or merge any duplicates.<span style="margin-left:14px;font-weight:700">Mark all reviewed</span></div></div>'
+ +'<div class="dc"><h2>Systems <small>3 systems · 1 needs review</small><span style="margin-left:auto;display:flex;gap:8px"><span class="dbtn">All</span><span class="dbtn" style="background:#133348;color:#fff;border-color:#133348">Added by tech 2</span><span class="dbtn">Photos missing 1</span></span></h2>'
+ +'<table><tr><th>System</th><th>Panel</th><th>Location</th><th>Photos</th><th>Source</th><th style="text-align:right">Action</th></tr>'
+ +'<tr><td><b>Fire · Main FACP</b><small>Added by office · Nov 2</small></td><td>Acme FX-640<small>FX6-0000099</small></td><td>Basement B-02</td><td>—</td><td>Office</td><td></td></tr>'
+ +'<tr class="hl"><td><b>Fire · Main fire alarm</b> '+badge('NEW','new')+badge('POSSIBLE DUPLICATE','warn')+'<small>14 points · 1 sub-equipment</small></td><td>Acme FX-640<small>FX6-0000123 · fw 4.12.3</small></td><td>Basement electrical room B-02</td><td><span style="color:var(--greenText);font-weight:700">2 of 2</span> +3</td><td>Tech walk<small>Alex R. · T-1008 · 9:42 AM</small></td><td style="text-align:right;white-space:nowrap"><span class="dbtn">'+ic('merge',15)+' Merge</span> <span class="dbtn">'+ic('edit',15)+' Edit</span> <span class="dbtn terra">Reviewed</span></td></tr>'
+ +'<tr class="hl"><td><b>Access control · Front desk access control</b> '+badge('NEW','new')+badge('PHOTO SKIPPED','warn')+'<small>12 points</small></td><td>Sample AC-4 (example)<small>AC4-0000777</small></td><td>Front desk closet</td><td><span style="color:var(--warnText);font-weight:700">1 of 2</span><small>Board: no access</small></td><td>Tech walk<small>Alex R. · T-1008 · 9:51 AM</small></td><td style="text-align:right;white-space:nowrap"><span class="dbtn">'+ic('edit',15)+' Edit</span> <span class="dbtn terra">Reviewed</span></td></tr></table></div>'
+ +'<div class="dc"><h2>Recent changes <small>audit trail</small></h2><table><tr><td>9:51 AM</td><td>System added: Front desk access control (tech walk, Alex R., T-1008)</td></tr><tr><td>9:42 AM</td><td>System added: Main fire alarm (tech walk, Alex R., T-1008)</td></tr></table></div>'
+ +'</div></div></div>';}
+function s16(){var base=s15().replace(/<\/div><\/div><\/div>$/,'');
+ var dr='<div class="drawer"><div style="display:flex;align-items:center;gap:10px"><h3>Main fire alarm</h3>'+badge('NEW','new')+'<span style="margin-left:auto" class="dbtn">'+ic('x',15)+'</span></div><div style="color:var(--muted);font:500 13px var(--font);margin:3px 0 12px">Added by tech walk · Alex R. · T-1008 · Dec 7, 9:42 AM</div>'
+ +'<div class="banner warn" style="margin-bottom:12px">'+ic('merge',18)+'<div><b>Matches Fire · Main FACP</b> (same model and room). Merge keeps the older record and moves this one’s points, photos and notes onto it.<div style="margin-top:8px;display:flex;gap:8px"><span class="dbtn terra">Merge into Main FACP</span><span class="dbtn">Keep both</span></div></div></div>'
+ +'<div class="fl" style="margin-top:4px">Photos</div><div class="thumbs"><div class="th"><span>Panel exterior</span></div><div class="th"><span>Main board</span></div><div class="th"><span>Battery date</span></div><div class="th"><span>Wiring</span></div><div class="th"><span>Label</span></div></div>'
+ +'<div class="fl" style="margin-top:14px">Contents</div><table style="border:1px solid #e6ebef;border-radius:8px"><tr><td>Panel</td><td>Acme FX-640 · FX6-0000123</td></tr><tr><td>Sub-equipment</td><td>1 × NAC power supply</td></tr><tr><td>Points</td><td>14 (13 smoke/pull, 1 duct)</td></tr></table>'
+ +'<div class="fl" style="margin-top:14px">Audit trail</div><table style="border:1px solid #e6ebef;border-radius:8px"><tr><td>9:42 AM</td><td>Created by Alex R. from the tech app (tech walk)</td></tr><tr><td>9:43 AM</td><td>14 points and 1 device added</td></tr><tr><td>9:44 AM</td><td>5 photos attached</td></tr></table></div>';
+ return base+dr+'</div></div></div>';}
+function tgl(l,s,on){return '<tr><td><b>'+l+'</b><small>'+s+'</small></td><td style="width:70px"><span class="tog'+(on?'':' off')+'"></span></td></tr>';}
+function s18(){return '<div class="frame desk" id="frame">'+dside().replace('it on','it').replace('>More<','>More<')+'<div class="dmain">'+dtop('Settings · Site walk','Admin only')
+ +'<div class="dbody"><div style="display:flex;gap:8px;margin-bottom:14px"><span class="dbtn">Fire alarm</span><span class="dbtn">Intrusion</span><span class="dbtn" style="background:#133348;color:#fff;border-color:#133348">Access control</span><span class="dbtn">Video</span><span class="dbtn">Nurse call</span><span class="dbtn">Intercom</span><span class="dbtn">Other</span><span class="dbtn">+ Company type</span></div>'
+ +'<div style="display:flex;gap:14px"><div class="dc" style="flex:1.2"><h2>Required photos <small>Access control</small></h2><table><tr><th>Photo</th><th>Required</th><th>Per</th></tr>'
+ +'<tr><td><b>Controller enclosure</b><small>Closed, whole cabinet</small></td><td><span class="tog"></span></td><td>Controller</td></tr><tr><td><b>Controller board</b><small>Open, board and ports visible</small></td><td><span class="tog"></span></td><td>Each board</td></tr><tr><td><b>Wiring and terminals</b></td><td><span class="tog off"></span></td><td>Controller</td></tr><tr><td><b>Label and serial</b></td><td><span class="tog off"></span></td><td>Controller</td></tr><tr><td><b>Reader</b><small>Sub-equipment</small></td><td><span class="tog off"></span></td><td>Each reader</td></tr><tr><td><b>Camera</b> <small>Video type</small></td><td><span class="tog off"></span></td><td>Each camera</td></tr></table></div>'
+ +'<div style="flex:1"><div class="dc"><h2>If a photo can’t be taken</h2><table>'+tgl('Allow a reason-coded skip','The tech picks a reason. The office sees it.',1)+tgl('Skipped photo needs a note','Required for “Other”',1)+tgl('Tell office when a photo is skipped','In-app alert',1)+'</table><div style="padding:10px 16px 14px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">No access</span><span class="badge">Unsafe to open</span><span class="badge">Customer said no</span><span class="badge">No separate board</span><span class="badge">Other</span><span class="badge new">+ Add reason</span></div></div>'
+ +'<div class="dc"><h2>Techs can</h2><table>'+tgl('Add systems and equipment from a walk','Fire, intrusion, access, video and more',1)+tgl('Delete equipment','Never: techs add only',0)+tgl('Edit existing office records','Per role, added later',0)+'</table></div></div></div>'
+ +'<div class="hint" style="margin-top:2px">Changes apply to the next walk. A walk already in progress keeps the rules it started with.</div></div></div></div>';}
+function s19(){var left='<div class="lcol"><div class="lbl" style="margin-top:0">Systems <span class="r">2 added</span></div><div class="sel"><b>Main fire alarm</b><span>Acme FX-640 · Basement B-02</span><div style="margin-top:6px">'+badge('NEW','new')+badge('2 OF 2 PHOTOS','live')+'</div></div><div class="nsel"><b>Front desk access control</b><span>Sample AC-4 (example)</span><div style="margin-top:6px">'+badge('NEW','new')+badge('1 PHOTO MISSING','req')+'</div></div><button class="btn full" data-go="02">'+ic('plus',19)+' Add system</button><div class="lbl">Sub-equipment</div><div class="nsel"><b>NAC power supply</b><span>PS-6A · 2nd floor IDF</span></div><div class="lbl">Points <span class="r">26</span></div><div class="nsel"><b>Loop 1</b><span>14 points · smoke, pull, duct</span></div></div>';
+ var right='<div class="rcol"><div style="display:flex;gap:10px;align-items:center"><div class="sico" style="width:42px;height:42px">'+ic('flame',22)+'</div><div><div style="font:700 20px var(--font)">Main fire alarm</div><div style="font:500 13px var(--font);color:var(--muted)">Fire alarm · Acme FX-640 (example)</div></div><span style="margin-left:auto;display:flex;gap:6px">'+badge('NEW','new')+badge('LIVE','live')+'</span></div>'
+ +'<div class="row2" style="margin-top:6px"><div><div class="fl">Serial</div><div class="in">FX6-0000123</div></div><div><div class="fl">Firmware</div><div class="in">4.12.3</div></div><div><div class="fl">Location</div><div class="in">Basement electrical room B-02</div></div></div>'
+ +'<div class="lbl">Photos <span class="r">2 of 2 required · 3 optional</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+slot(SLOTS.fire[0],'got')+slot(SLOTS.fire[1],'got')+slot(SLOTS.fire[2],'got')+slot(SLOTS.fire[4],'opt')+'</div>'
+ +'<div class="lbl">Points and zones <span class="r"><span class="btn sm" style="display:inline-flex">Bulk add</span> <span class="btn sm pri" style="display:inline-flex;color:#fff">Add point</span></span></div><div class="card">'+ptrow('L1-001','Smoke detector','Photo · Corridor 101',1)+ptrow('L1-002','Smoke detector','Photo · Corridor 101',1)+ptrow('L1-003','Smoke detector','Photo · Room 102',1)+ptrow('L1-004','Smoke detector','Photo · Room 103',1)+ptrow('L1-013','Pull station','Exit, east stair',1)+ptrow('L1-014','Duct detector','AHU 1 supply',1)+'</div></div>';
+ return '<div class="frame ipad" id="frame">'+sb()+'<header class="head">'+'<button class="chipBtn">'+ic('back',20)+'</button><div class="headMid"><div class="headT">Equipment walk</div><div class="headS">T-1008 · Tbm Fire &amp; Security</div></div><button class="chipBtn">'+ic('more',20)+'</button><span class="led"></span></header>'+tk()+steps(1)+'<div class="split">'+left+right+'</div><div class="foot"><button class="btn">Back</button><button class="btn pri">Next: Points '+ic('chevr',18)+'</button></div><div class="homebar"><i></i></div></div>';}
+var SCREENS=[
+ {id:'01',n:'Empty state',f:s01},{id:'02',n:'System type',f:s02},{id:'03',n:'Panel catalog search',f:s03},{id:'04',n:'Panel + required photos',f:s04},
+ {id:'05',n:'Possible duplicate',f:s05v},{id:'06',n:'Panel added',f:s06},{id:'07',n:'Sub-equipment',f:s07},{id:'08',n:'Points list',f:s08},
+ {id:'09',n:'Bulk add',f:s09},{id:'10',n:'Add point',f:s10},{id:'11',n:'Photos step',f:s11},{id:'12',n:'Review: blocked',f:s12},
+ {id:'13',n:'Skip reason',f:s13},{id:'14',n:'Review: ready, offline',f:s14},{id:'15',n:'Office: tech-added',f:s15},{id:'16',n:'Office: merge + audit',f:s16},
+ {id:'17',n:'Settings: photo rules',f:s18},{id:'18',n:'iPad',f:s19}];
+// ---------- runtime ----------
+var cur='01',hist=[];
+function show(id,noPush){if(!noPush&&cur!==id)hist.push(cur);cur=id;var sc=SCREENS.filter(function(x){return x.id===id})[0];document.getElementById('stage').innerHTML=sc.f();
+ document.querySelectorAll('#nav button[data-id]').forEach(function(b){b.className=b.getAttribute('data-id')===id?'on':''});bind();try{location.hash='s='+id}catch(e){}}
+function bind(){var bs=document.getElementById('bs'),bc=document.getElementById('bc');if(bs&&bc){var u=function(){var s=parseInt(bs.value)||1,c=Math.max(1,Math.min(250,parseInt(bc.value)||1));var p=function(n){return ('00'+n).slice(-3)};document.getElementById('bp').innerHTML='Will add <b>'+c+' smoke detector'+(c>1?'s':'')+'</b>: L1-'+p(s)+' to L1-'+p(s+c-1)+'. Photos are optional.';var bt=document.querySelector('.sheet .btn.pri');if(bt)bt.textContent='Add '+c+' point'+(c>1?'s':'');};bs.oninput=u;bc.oninput=u;}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){var g=t.getAttribute('data-go');if(g==='back'){var p=hist.pop();if(p)show(p,1);}else show(g);return;}
+ var s=e.target.closest('[data-tap]');if(s&&cur==='04'){var k=s.getAttribute('data-tap');if(k==='board'||k==='panel'){S[k]=true;S.skipped=false;}else S[k]=!S[k];show('04',1);}});
+(function(){var nav=document.getElementById('nav');var h='<b>Site walk: add systems</b>';SCREENS.forEach(function(x){h+='<button data-id="'+x.id+'" onclick="hist=[];show(\''+x.id+'\')">'+x.id+' '+x.n+'</button>'});nav.innerHTML=h;
+ var q=location.search;if(q.indexOf('shot=1')>=0)document.body.className='shot';var m=/s=(\d+)/.exec(location.hash);show(m?m[1]:'01',1);})();
+</script></body></html>
