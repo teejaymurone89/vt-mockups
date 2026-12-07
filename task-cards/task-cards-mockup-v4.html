@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<title>VeraTracks Tech – Task Completion Guide v4 (mockup)</title>
+<style>
+/* ====== VeraTracks tech-app tokens (src/theme/tokens.ts + guidedNotes/ui/parts.tsx `G`, tech main b756c32b) ====== */
+:root{
+  --navy:#133348;      /* tokens.accent / text / G.navy */
+  --text2:#42596a;     /* G.text2 */
+  --muted:#526477;     /* tokens.muted / G.muted */
+  --faint:#8a97a5;     /* G.faint */
+  --line:#d6e0e8;      /* G.line (chip / box hairline) */
+  --line2:#e0e7ed;     /* G.line2 / tokens.line2 (card hairline) */
+  --page:#f4f5f7;      /* G.page */
+  --card:#fff;
+  --green:#0f5f3f;     /* G.green */
+  --greenText:#0b6b3a; /* G.greenText */
+  --warnBg:#fff4d6;--warnLine:#f3d98b;--warnText:#8a5200;
+  --reqBg:#fde8e6;--reqText:#b42318;
+  --optBg:#e7ebef;
+  --ifBg:#fdf0d3;--ifText:#9a5b00;
+  --panelBg:#eef1f8;--panelLine:#d9deea;
+  --locked:#e3e9ee;
+  --accent2:#94a6c8;--accentAlt:#2f4a7a;--tag:#edf1f6;--chipBtn:#eef3f8;
+  --inset-top:50px;--inset-bottom:34px; /* iPhone with Dynamic Island: status bar / home indicator */
+  --font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#dfe4ea;font:400 16px/1.35 var(--font);color:var(--navy);-webkit-font-smoothing:antialiased}
+button{font-family:var(--font)}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 0}
+.ic{display:block;flex:none}
+/* ---- device frame: 390x844, status bar + home-indicator insets ---- */
+.phone{position:relative;width:390px;height:844px;background:var(--page);border-radius:48px;box-shadow:0 0 0 9px #11161b,0 24px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:480px){html,body{overflow:hidden}.stage{padding:0;display:block}.phone{width:100vw;max-width:390px;height:100vh;max-height:844px;border-radius:0;box-shadow:none;margin:0 auto}}
+.sb{height:var(--inset-top);flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;background:var(--page)}
+.sb-time{font:600 16px var(--font);color:var(--navy);letter-spacing:-.2px}
+.sb-island{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;border-radius:20px;background:#000}
+.sb-right{display:flex;align-items:center;gap:6px}.sb-right b{font:600 12px var(--font);color:var(--navy)}
+/* ---- guided-flow header + progress row (GuidedTaskFlow st.head / st.progRow) ---- */
+.head{flex:none;height:60px;display:flex;align-items:center;padding:0 14px;background:var(--page)}
+.chipBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--chipBtn);display:flex;align-items:center;justify-content:center;color:var(--navy);padding:0;cursor:pointer}
+.chipBtn:disabled{opacity:.45;cursor:default}
+.headMid{flex:1;text-align:center;min-width:0}
+.headT{font:700 17px/1.25 var(--font);color:var(--navy)}
+.headS{font:500 12.5px/1.3 var(--font);color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.led::before{content:"";width:11px;height:11px;border-radius:50%;background:#16a36a;box-shadow:0 0 6px rgba(22,163,106,.65)}
+.progRow{flex:none;height:30px;display:flex;align-items:center;gap:10px;padding:0 16px 4px;background:var(--page);border-bottom:1px solid var(--line2)}
+.progT{font:600 12.5px var(--font);color:var(--text2);white-space:nowrap}
+.bar{flex:1;height:6px;display:flex;gap:3px}
+.bar i{flex:1;height:6px;border-radius:3px;background:#e1e7ec}
+.bar i.done{background:var(--navy)}.bar i.cur{background:var(--accent2)}.bar i.done.cur{background:var(--navy)}
+/* ---- scroll area ---- */
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 20px;overscroll-behavior:contain;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card.done{border-color:#bcdcc9}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--navy);font:700 14px var(--font);display:flex;align-items:center;justify-content:center;flex:none}
+.done .num{background:var(--green);color:#fff}
+.ch .t{flex:1;font:700 17px/1.25 var(--font);letter-spacing:-.2px;color:var(--navy);min-width:0}
+.ch .t small,.rv .t small{display:block;font:500 12.5px/1.3 var(--font);color:var(--muted);letter-spacing:0;margin-top:2px}
+.tag{display:inline-block;font:600 11.5px/18px var(--font);background:var(--tag);color:var(--navy);border-radius:9px;padding:0 8px;margin-left:6px;vertical-align:1px;letter-spacing:0}
+.prog{font:600 12.5px var(--font);color:var(--muted);white-space:nowrap}
+.done .prog{color:var(--greenText)}
+.step{padding:12px 16px;border-bottom:1px solid var(--line2)}
+.step:last-child{border-bottom:0}
+.step.sum{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.lbl{font:600 12px var(--font);letter-spacing:.4px;color:var(--muted);text-transform:uppercase}
+.step.sum .lbl{width:70px;flex:none;padding-top:2px}
+.step.sum .v{flex:1;font:500 14px/1.4 var(--font);color:var(--navy)}
+.step.sum .ed{font:700 13px var(--font);color:var(--navy)}
+.step.sum .v.auto{color:var(--faint)}
+.step.lock{font:500 13px var(--font);color:var(--faint)}
+.ok{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--greenText)}
+.q{font:700 20px/1.25 var(--font);letter-spacing:-.2px;color:var(--navy);margin:6px 0 4px}
+.ro{background:var(--panelBg);border:1px solid var(--panelLine);color:var(--navy);font:600 14.5px/1.4 var(--font);border-radius:12px;padding:11px 14px;margin-top:8px}
+.sq{font:600 12px var(--font);letter-spacing:.4px;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sq.req::after{content:"REQUIRED";font:700 11px/22px var(--font);letter-spacing:.3px;background:var(--reqBg);color:var(--reqText);border-radius:11px;padding:0 9px}
+.sq.grp{text-transform:uppercase;color:var(--text2)}
+.muted{font:400 12px var(--font);letter-spacing:0;color:var(--faint);text-transform:none}
+/* ---- symmetric option grid: app button style (parts.tsx chip / GuidedTaskFlow pick: navy when picked, 11px radius, hairline) ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:48px}
+.gb{border:1px solid var(--line);background:#fff;border-radius:11px;font:600 14px/1.2 var(--font);color:var(--navy);padding:4px 10px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:48px;overflow:hidden;position:relative;min-width:0}
+.gb:active{opacity:.85}
+.gb span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.gb.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gb.more{grid-column:1/-1;border-style:dashed;border-color:var(--faint);color:var(--muted);font-weight:500}
+.gb.empty{visibility:hidden}
+.gb.lk::before{content:"";position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accentAlt)}
+.gb.lk.on::before{background:#fff}
+.gb.none{color:var(--greenText);border-color:#bcdcc9;background:#f3faf6}
+.gb.none.on{background:var(--green);border-color:var(--green);color:#fff}
+.gb.sug{border-color:var(--navy);box-shadow:0 0 0 3px rgba(19,51,72,.12)}
+.gb.sug::after{content:"SUGGESTED";position:absolute;top:3px;left:0;right:0;font:700 8.5px var(--font);letter-spacing:.4px;color:var(--accentAlt)}
+.fu{border-left:3px solid var(--line2);padding-left:12px;margin-top:6px}
+/* ---- inputs (parts.tsx box / input) ---- */
+input[type=text],input[type=search],textarea{width:100%;font:400 14px var(--font);color:var(--navy);border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 14px;margin-top:8px;height:46px;outline:none;-webkit-appearance:none}
+textarea{height:auto;min-height:92px;padding:10px 14px;resize:none}
+input::placeholder,textarea::placeholder{color:#9aa7b3}
+input.srch{padding-left:40px;margin-top:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23526477' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center}
+input:focus,textarea:focus{border-color:var(--navy)}
+input.bad{border-color:var(--reqText);background:#fff8f7}
+input::-webkit-search-cancel-button{-webkit-appearance:none;height:16px;width:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526477' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center/contain no-repeat}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.qty{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-top:8px}
+.qty button{width:44px;height:46px;border-radius:11px;border:1px solid var(--line);background:#fff;font:600 20px var(--font);color:var(--navy);cursor:pointer;padding:0}
+.qty span{min-width:24px;text-align:center;font:700 16px var(--font)}
+.err{font:500 13px var(--font);color:var(--reqText);margin-top:6px}
+.err:empty{display:none}
+/* ---- buttons ---- */
+.btn{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:0 18px;font:700 16px var(--font);height:48px;min-height:48px;cursor:pointer;margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sm{height:44px;min-height:44px;font-size:15px;padding:0 20px;border-radius:11px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:700}
+.btn:disabled{background:var(--locked);border:1px solid var(--line);color:var(--faint);cursor:not-allowed}
+.btn:disabled::before{content:"";width:16px;height:16px;background:var(--faint);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn.ghost:disabled{background:#fff;opacity:.5}.btn.ghost:disabled::before{display:none}
+.link{background:none;border:0;color:var(--navy);font:700 14px var(--font);cursor:pointer;padding:8px 0}
+.link.sm{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.link.red{color:var(--reqText)}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--ifBg);color:var(--ifText);border-radius:11px;font:700 11.5px/22px var(--font);letter-spacing:.2px;padding:0 10px;margin-top:10px}
+.badges{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bdg{border:0;background:var(--tag);color:var(--navy);border-radius:14px;height:28px;padding:0 10px 0 12px;font:600 12.5px var(--font);cursor:pointer;display:flex;align-items:center;gap:7px}
+.bdg .i{display:inline-flex;color:var(--muted)}
+.photos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.thumb{width:44px;height:44px;border-radius:10px;background:#dfe6ec;position:relative;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.thumb b{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:rgba(19,51,72,.85);color:#fff;font:600 13px/22px var(--font);text-align:center;cursor:pointer}
+.pbtn{border:1px solid var(--line);background:#fff;border-radius:11px;height:44px;padding:0 14px;font:700 14px var(--font);color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.warn{margin-top:12px;background:var(--warnBg);border:1px solid var(--warnLine);color:var(--warnText);border-radius:12px;padding:11px 12px;font:700 13.5px/1.4 var(--font)}
+.warn .link{display:inline-flex;align-items:center;gap:6px;color:var(--warnText);text-decoration:underline;padding:4px 0}
+/* "This will read:" = GuidedTaskFlow `panel` */
+.pv{margin-top:14px;background:var(--panelBg);border:1px solid var(--panelLine);border-radius:12px;padding:12px 14px;font:500 14.5px/20px var(--font);color:var(--navy)}
+.pv .lbl{display:block;font:700 12.5px var(--font);letter-spacing:.3px;color:var(--text2);margin-bottom:4px}
+.gap{display:inline-block;min-width:34px;border-bottom:2px dotted var(--accent2);line-height:1.1}
+/* unit cards = radioCard rows */
+.unit{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px}
+.unit.sel{border-color:var(--line)}
+.unit .ui{width:36px;height:36px;border-radius:50%;background:#e8eef4;color:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+.unit .ut{flex:1;min-width:0}.unit .ut b{display:block;font:700 15px/19px var(--font);color:var(--navy)}.unit .ut small{font:400 12.5px/16px var(--font);color:var(--muted)}
+.hrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.hist{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:11px;padding:0 14px;height:44px;font:700 14px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.rep{display:inline-flex;align-items:center;background:var(--reqBg);color:var(--reqText);border-radius:11px;font:700 12px/22px var(--font);padding:0 10px}
+.ulist{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.ub{border:0;border-top:1px solid var(--line2);background:#fff;text-align:left;padding:8px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:56px}
+.ub:first-child{border-top:0}
+.ub b{font:700 15px/19px var(--font);color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ub small{font:400 12.5px/16px var(--font);color:var(--muted)}
+.ub.new b{color:var(--muted);font-weight:700}
+.addnew{width:100%;border:1px dashed var(--faint);background:#fff;color:var(--navy);border-radius:12px;padding:11px 14px;font:700 14.5px var(--font);cursor:pointer;text-align:left}
+.addnew small{display:block;font:400 12.5px var(--font);color:var(--ifText);margin-top:2px}
+.hintbox{background:var(--panelBg);border:1px solid var(--panelLine);border-radius:12px;padding:10px 12px;font:400 14px/20px var(--font);color:var(--navy);margin-top:10px}
+.addbtn{width:100%;border:1.5px dashed #c3cfda;background:transparent;color:var(--navy);border-radius:14px;padding:0 16px;font:700 15px var(--font);min-height:56px;cursor:pointer;margin-bottom:12px}
+.sec{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:16px;margin-bottom:12px}
+.sec h3{margin:0 0 4px;font:700 17px/1.25 var(--font);letter-spacing:-.2px;color:var(--navy)}
+.sec p{margin:6px 0;color:var(--muted);font:400 14.5px/20px var(--font)}
+.mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line2);font:500 14.5px/20px var(--font);color:var(--navy)}
+.mini:first-of-type{border-top:0}
+.mini .num{width:24px;height:24px;font-size:12px;background:var(--green);color:#fff}
+/* notes with hanging indents */
+.notes{font:400 14px/21px var(--font);background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0 0;color:var(--navy);text-align:left}
+.n1{padding-left:3ch;text-indent:-3ch;font-weight:600;margin-top:8px}.n1:first-child{margin-top:0}
+.n2{margin-left:3ch;padding-left:3ch;text-indent:-3ch;font-weight:400}
+.n0{height:.4em}
+.complete{flex:1;background:var(--green);color:#fff;border:0;border-radius:11px;height:48px;font:700 16px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.complete:disabled{background:var(--locked);border:1px solid var(--line);color:var(--faint);cursor:not-allowed}
+.need{background:var(--reqBg);color:var(--reqText);border-radius:12px;padding:10px 12px;font:700 13.5px/19px var(--font);margin-bottom:10px}
+.rv{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;border:1px solid #bcdcc9}
+.rv.bad{border-color:#f0b4b4}
+.rv .h{display:flex;gap:10px;align-items:flex-start;font:700 15.5px/20px var(--font);color:var(--navy)}
+.rv .h .num{width:24px;height:24px;font-size:12px}
+.rv .h span.t{flex:1}
+.rv .h .ed{font:700 13px var(--font);color:var(--navy)}
+.rv ol{list-style:none;margin:8px 0 0;padding:0 0 0 34px;font:400 13.5px/18.5px var(--font);color:var(--muted)}
+.rv ol li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
+.rv ol b{color:var(--navy)}
+/* ---- footer = parts.tsx Footer: page bg, hairline top, 48px navy CTA, 12.5 helper ---- */
+nav.bot{flex:none;background:var(--page);border-top:1px solid var(--line2);padding:12px 16px 4px}
+nav.bot .hint{font:400 12.5px/17px var(--font);color:var(--muted);text-align:center;margin-top:8px}
+nav.bot .hint:empty{display:none}
+nav.bot .hint.okh{color:var(--greenText);font-weight:600}
+nav.bot .row .btn{margin-top:0;flex:1}
+nav.bot .row .btn.ghost{flex:0 0 96px}
+.homebar{flex:none;height:var(--inset-bottom);background:var(--page);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.homebar i{width:134px;height:5px;border-radius:3px;background:#0b1620}
+.foot{text-align:center;padding:6px 0 4px}
+.foot .link{font:400 14px var(--font);color:var(--muted)}
+/* ---- success + toast (LeaveJobToast: #1f2937, 10px radius, 13.5/600 white, top 60) ---- */
+.succ{padding:18px 4px;text-align:center}
+.succ .big{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;margin:8px auto 12px}
+.succ h2{margin:0;font:700 24px var(--font);letter-spacing:-.36px}
+.succ>p{margin:4px 0 8px;font:400 14.5px var(--font);color:var(--muted)}
+.saved{background:#e3f4ea;border:1px solid #bcdcc9;border-radius:12px;padding:12px 14px;text-align:left;font:400 13.5px/19px var(--font);margin:12px 0;color:var(--navy)}
+.saved b{font-weight:700;color:var(--greenText)}
+.saved ul{margin:6px 0 0;padding-left:18px}.saved li{margin:3px 0}
+.succ .btn{margin-top:14px}
+.toastWrap{position:absolute;top:calc(var(--inset-top) + 10px);left:16px;right:16px;display:flex;justify-content:center;z-index:30;pointer-events:none;animation:toastOut .4s ease 3.6s forwards}
+.toast{background:#1f2937;color:#fff;border-radius:10px;padding:10px 14px;font:600 13.5px var(--font)}
+@keyframes toastOut{to{opacity:0}}
+/* ---- bottom sheet (OtherSheet / LeaveJobSheet: 36x4 handle, 20px top radius, rgba(13,35,51,.36) scrim) ---- */
+#sheetWrap{display:none}
+#sheetWrap.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(13,35,51,.36);z-index:20}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:10px 18px calc(var(--inset-bottom) + 6px);z-index:21;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:4px 0 6px;font:700 17px/1.25 var(--font);color:var(--navy)}
+.sheet p{margin:8px 0;font:400 14.5px/20px var(--font);color:var(--muted)}
+.sheet p b{color:var(--navy)}
+.sheet .btn{width:100%;margin-top:14px}
+.visit{border-top:1px solid var(--line2);padding:12px 0;font:400 13.5px/19px var(--font);color:var(--navy)}
+.visit .vh{font:700 13.5px var(--font);color:var(--navy);margin-bottom:4px}
+.visit .n2{margin-left:0;color:var(--text2)}
+
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+  <div class="sb" aria-hidden="true">
+    <span class="sb-time">10:42</span>
+    <span class="sb-island"></span>
+    <span class="sb-right">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#133348"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#133348"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#133348"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#133348"/></svg>
+      <b>LTE</b>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#133348" opacity=".4"/><rect x="2" y="2" width="14" height="9" rx="2" fill="#133348"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#133348" opacity=".4"/></svg>
+    </span>
+  </div>
+  <header class="head">
+    <button class="chipBtn" id="hdrBack" data-act="back" aria-label="Back"></button>
+    <div class="headMid"><div class="headT" id="hdrProg"></div><div class="headS">Ticket #10482 · Harbor View Apartments</div></div>
+    <span class="led" title="Connected, all changes synced"></span>
+  </header>
+  <div class="progRow"><span class="progT" id="hdrCount"></span><div class="bar" id="hdrBar"></div></div>
+  <main id="app"></main>
+  <nav class="bot" id="nav"></nav>
+  <div class="homebar"><i></i></div>
+  <div id="sheetWrap"></div>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var ICON={"backarrow": "<path d=\"M19 12H5\"/><path d=\"m11 18-6-6 6-6\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "cpu": "<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/><path d=\"M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h12l-2 4 2 4H4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "lock": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "chev": "<path d=\"m9 18 6-6-6-6\"/>"};
+/* ===================== OPTION LIBRARY (office-editable in Settings → Task options) ===================== */
+var SYSTEMS=[{k:'fire',n:'Fire alarm'},{k:'intr',n:'Intrusion'},{k:'acc',n:'Access control'},{k:'nurse',n:'Nurse call'},{k:'cctv',n:'CCTV'},{k:'icom',n:'Intercom'},{k:'co',n:'CO / gas'},{k:'env',n:'Environmental'},{k:'gen',n:'Other / general'}];
+var SVC_LIST=['Service','Inspection','Install','Maintenance'];
+/* Device catalog: name | aliases | systems | category | family.  Seedable 1:1 from the VeraTracks equipment catalog. */
+var DEVICE_ROWS=[
+// Fire
+'Smoke detector (photo)|smoke,photoelectric,photo,detector|fire|Fire|smoke',
+'Ionization smoke detector|ion,ionization,smoke|fire|Fire|smoke',
+'Multi-criteria detector|multi sensor,multisensor,smoke heat|fire|Fire|smoke',
+'Heat detector|heat,rate of rise,ror,fixed temp|fire|Fire|smoke',
+'Duct smoke detector|duct,duct detector,hvac|fire|Fire|smoke',
+'Beam smoke detector|beam,projected beam|fire|Fire|smoke',
+'Aspirating smoke detector|vesda,asd,aspirating|fire|Fire|smoke',
+'Flame detector|flame,uv,ir|fire|Fire|smoke',
+'Smoke/CO combo detector|combo,co,carbon monoxide,smoke co|fire,co|Fire|co',
+'Manual pull station|pull,mps,manual station,pull box|fire|Fire|manual',
+'Horn/strobe|horn,strobe,nac,notification,appliance|fire|Fire|notif',
+'Strobe (ceiling)|strobe,visual,nac|fire|Fire|notif',
+'Speaker/strobe|speaker,voice,evac,strobe|fire|Fire|notif',
+'Fire bell|bell,gong|fire|Fire|notif',
+'Chime/strobe|chime,strobe|fire|Fire|notif',
+'Fire alarm control panel|facp,panel,fire panel|fire|Fire|fapanel',
+'Remote annunciator|annunciator,lcd,rap|fire|Fire|fapanel',
+'NAC power extender|nac booster,power supply,npe,booster|fire|Fire|fapanel',
+'Addressable monitor module|monitor module,input module,mm|fire|Fire|supv',
+'Control/relay module|relay module,control module,cm|fire|Fire|supv',
+'Isolator module|isolator,sli|fire|Fire|supv',
+'Waterflow switch|flow,water flow,vsr,sprinkler|fire|Fire|supv',
+'Valve tamper switch|supervisory,osy,tamper,valve|fire|Fire|supv',
+'Sprinkler pressure switch|pressure,dry pipe,low air|fire|Fire|supv',
+'Magnetic door holder|door holder,mag holder,hold open|fire|Fire|supv',
+'Elevator recall relay|elevator,recall,shunt trip|fire|Fire|supv',
+'Fire/smoke damper|damper,fsd,smoke damper|fire|Fire|supv',
+'Fire alarm communicator|dialer,dact,communicator,cell|fire|Fire|comm',
+'Panel batteries (fire)|battery,batteries,sla|fire|Fire|fapanel',
+'Knox box tamper|knox,key box|fire|Fire|supv',
+// CO / gas
+'Carbon monoxide detector|co,carbon monoxide,co detector,co alarm|co,fire,intr|CO / gas|co',
+'Natural gas detector|gas,methane,natural gas|co|CO / gas|co',
+'Propane detector|lp,propane,gas|co|CO / gas|co',
+'Refrigerant leak detector|freon,refrigerant,leak|co|CO / gas|co',
+'NO2 detector (garage)|no2,garage,exhaust|co|CO / gas|co',
+'Gas shutoff valve controller|shutoff,gas valve|co|CO / gas|acpanel',
+// Intrusion
+'Door contact|contact,door switch,reed,magnetic,door sensor|intr|Intrusion|isensor',
+'Window contact|contact,window,reed,window sensor|intr|Intrusion|isensor',
+'Overhead door contact|garage door contact,overhead,roll up|intr|Intrusion|isensor',
+'Recessed contact|contact,recessed,hidden contact|intr|Intrusion|isensor',
+'Wireless door/window sensor|wireless,contact,transmitter|intr|Intrusion|isensor',
+'Motion detector (PIR)|motion,pir,occupancy|intr|Intrusion|isensor',
+'Dual-tech motion detector|dual tech,microwave,motion|intr|Intrusion|isensor',
+'Ceiling motion (360°)|ceiling,360,motion|intr|Intrusion|isensor',
+'Pet-immune motion|pet,motion,pir|intr|Intrusion|isensor',
+'Glass break detector|glass,glassbreak,acoustic|intr|Intrusion|isensor',
+'Shock/vibration sensor|shock,vibration,seismic|intr|Intrusion|isensor',
+'Photoelectric beam (perimeter)|beam,perimeter,photo beam|intr|Intrusion|isensor',
+'Safe/vault sensor|safe,vault|intr|Intrusion|isensor',
+'Keypad|keypad,touchpad,arm,disarm|intr|Intrusion|ipanel',
+'Touchscreen keypad|touchscreen,keypad,touch|intr|Intrusion|ipanel',
+'Key fob|fob,remote,keyfob|intr|Intrusion|holdup',
+'Siren (interior)|siren,sounder,bell,horn|intr|Intrusion|ipanel',
+'Siren (exterior)|siren,bell box,outdoor siren|intr|Intrusion|ipanel',
+'Strobe (intrusion)|strobe,beacon|intr|Intrusion|ipanel',
+'Intrusion control panel|panel,alarm panel,burglar panel,control panel|intr|Intrusion|ipanel',
+'Wireless receiver|receiver,rf,wireless|intr|Intrusion|ipanel',
+'Zone expander|expander,zone module|intr|Intrusion|ipanel',
+'Communicator (cellular)|cell,communicator,lte,cellular,dialer|intr,fire|Intrusion|comm',
+'Communicator (IP)|ip,internet,communicator,network|intr,fire|Intrusion|comm',
+'Phone line dialer|pots,dialer,phone line,landline|intr,fire|Intrusion|comm',
+'Panel battery (intrusion)|battery,batteries|intr|Intrusion|ipanel',
+'Cabinet tamper switch|tamper,cabinet|intr|Intrusion|isensor',
+// Holdup / panic
+'Holdup button|hold up,holdup,hold-up,panic,duress,hold|intr|Holdup / panic|holdup',
+'Panic button (wireless)|panic,wireless panic,duress|intr|Holdup / panic|holdup',
+'Holdup pendant|pendant,panic,wearable|intr|Holdup / panic|holdup',
+'Money clip|money clip,bill trap,holdup|intr|Holdup / panic|holdup',
+'Foot rail|foot rail,foot bar,holdup|intr|Holdup / panic|holdup',
+// Access control
+'Card reader|reader,prox,badge,card|acc|Access control|reader',
+'Keypad reader|pin,keypad reader|acc|Access control|reader',
+'Biometric reader|fingerprint,biometric,face|acc|Access control|reader',
+'Mobile/BLE reader|mobile,ble,bluetooth,phone|acc|Access control|reader',
+'Electric strike|strike,door strike,e-strike|acc|Access control|lock',
+'Maglock|mag lock,magnetic lock,maglock|acc|Access control|lock',
+'Electrified mortise lock|mortise,lockset,electrified lock|acc|Access control|lock',
+'Electrified exit device|panic bar,crash bar,exit device,ped|acc|Access control|lock',
+'Wireless lock|wireless lock,battery lock|acc|Access control|lock',
+'REX motion sensor|rex,request to exit,exit sensor|acc|Access control|rex',
+'REX button|exit button,push to exit,rex|acc|Access control|rex',
+'Door position switch|dps,door contact,door position|acc|Access control|rex',
+'Access controller|controller,acp,door controller,panel|acc|Access control|acpanel',
+'Access power supply|power supply,psu,lock power|acc|Access control|acpanel',
+'Door operator (ADA)|auto door,operator,ada,handicap|acc|Access control|acpanel',
+'Turnstile|turnstile,gate|acc|Access control|acpanel',
+'Gate operator|gate,gate opener,slide gate|acc|Access control|acpanel',
+// Nurse call
+'Pillow speaker|pillow,call cord,bed station,pillow speaker|nurse|Nurse call|nurse',
+'Patient station (call cord)|call cord,patient station,bedside|nurse|Nurse call|nurse',
+'Pull cord station (bath)|pull cord,bath station,emergency cord,bathroom|nurse|Nurse call|nurse',
+'Dome light|dome,corridor light,zone light|nurse|Nurse call|nurse',
+'Master station|master,nurse station,console|nurse|Nurse call|nurse',
+'Staff/duty station|staff station,duty station|nurse|Nurse call|nurse',
+'Code blue station|code blue,emergency|nurse|Nurse call|nurse',
+'Wireless call pendant|pendant,wireless,resident pendant|nurse|Nurse call|nurse',
+'Nurse call controller|controller,nurse call panel|nurse|Nurse call|acpanel',
+'Wander/door alarm|wander,elopement,door alarm|nurse|Nurse call|rex',
+// CCTV
+'Fixed camera|camera,bullet,cam|cctv|CCTV|cam',
+'Dome camera|dome,camera,cam|cctv|CCTV|cam',
+'PTZ camera|ptz,pan tilt|cctv|CCTV|cam',
+'Fisheye camera|fisheye,360 camera|cctv|CCTV|cam',
+'LPR camera|lpr,license plate|cctv|CCTV|cam',
+'NVR|nvr,recorder,network recorder|cctv|CCTV|cam',
+'DVR|dvr,recorder|cctv|CCTV|cam',
+'PoE switch|poe,switch,network switch|cctv|CCTV|cam',
+'Recorder hard drive|hdd,hard drive,drive|cctv|CCTV|cam',
+'Video monitor|monitor,display,screen|cctv|CCTV|cam',
+'Camera cabling (Cat6)|cable,cat6,cat5,network cable|cctv|CCTV|power',
+'Coax/balun|coax,balun,rg59|cctv|CCTV|power',
+'Camera power supply|power supply,camera psu|cctv|CCTV|power',
+// Intercom
+'Intercom door station|intercom,call box,door station|icom|Intercom|icom',
+'Video door station|video intercom,door station|icom|Intercom|icom',
+'Master intercom station|master,intercom master|icom|Intercom|icom',
+'Telephone entry panel|entry panel,telephone entry,directory|icom|Intercom|icom',
+'Intercom sub-station|handset,sub station,apartment station|icom|Intercom|icom',
+'Door release relay|release,relay,door release|icom,acc|Intercom|icom',
+// Environmental
+'Water/flood sensor|water,flood,leak|env,intr|Environmental|env',
+'Temperature sensor|temp,temperature,high temp|env,intr|Environmental|env',
+'Freeze sensor|freeze,low temp|env,intr|Environmental|env',
+'Humidity sensor|humidity,rh|env|Environmental|env',
+'High-water float switch|float,sump,high water|env|Environmental|env',
+'AC power-loss sensor|ac loss,power loss|env|Environmental|env',
+// Power / wiring (all systems)
+'Wiring / circuit|wiring,cable,circuit,wire,loop|*|Power / wiring|power',
+'Junction box|junction,jbox,box|*|Power / wiring|power',
+'End-of-line resistor|eol,resistor,end of line|*|Power / wiring|power',
+'Power supply (general)|power supply,psu|*|Power / wiring|power',
+'Transformer|transformer,plug in|*|Power / wiring|power',
+'Backup battery|battery,batteries,standby|*|Power / wiring|power',
+'Surge protector|surge,suppressor|*|Power / wiring|power',
+'UPS|ups,battery backup|*|Power / wiring|power',
+'Relay|relay|*|Power / wiring|power',
+'Fuse|fuse,ptc|*|Power / wiring|power'
+];
+var DEVICES=DEVICE_ROWS.map(function(r){var p=r.split('|');return {n:p[0],sn:p[0].replace(/\s*\(.*?\)\s*/g,' ').trim(),al:p[1].split(','),sys:p[2].split(','),cat:p[3],fam:p[4]};});
+var CATS=['Fire','CO / gas','Intrusion','Holdup / panic','Access control','Nurse call','CCTV','Intercom','Environmental','Power / wiring'];
+
+/* Condition phrases: label → [predicate, effect (null = use family default)] */
+var CP={
+'Dirty':['was dirty',null],'Trouble / chirping':['was chirping and in trouble',null],'Failed / no response':['failed to respond',null],
+'False alarms':['was causing false alarms',''],'End of life':['had reached end of life',null],'End-of-life signal':['was giving an end-of-life signal',''],
+'CO alarm':['was in CO alarm',''],'Sensor fault':['had a sensor fault',null],'Physical damage':['was physically damaged',null],
+'Missing / removed':['was missing from its mount',null],'Wrong address':['was reporting the wrong address',null],'Covered / painted':['was covered or painted over',null],
+'Head not seated':['was not seated in its base',null],'Open circuit':['had an open circuit',null],'Ground fault':['had a ground fault',null],
+'Low battery':['had a low battery',null],'AC power loss':['had lost AC power',null],'Comm failure':['was failing to communicate with the monitoring center',null],
+'Programming issue':['had a programming issue',null],'No output':['was not sounding or flashing',''],'Weak / dim strobe':['had a weak or dim strobe',''],
+'Out of sync':['was flashing out of sync',''],"Stuck / won't reset":['was stuck and would not reset',null],'Failed to report':['failed to report to the panel',''],
+'Accidental activation':['was activated accidentally',''],'Broken glass / cover':['had a broken glass rod or cover',null],'Activated, no fire':['was activated with no fire present',''],
+'Tamper':['was in tamper',null],'Misaligned':['was misaligned',null],'Supervision loss':['lost supervision with the receiver',null],'Masked / blocked':['was masked or blocked',null],
+'Gap too wide':['had too wide a magnet gap',null],'Keys not responding':['had keys that were not responding',''],'Display blank':['had a blank display',''],
+'Not sounding':['was not sounding',''],'Low signal':['had low signal strength',null],'Offline':['was offline',null],
+'Not reading cards':['was not reading cards','so badges were not accepted'],'Intermittent read':['was reading cards intermittently',''],'No power / dark':['had no power',''],
+'Not unlocking':['was not releasing','so the door would not unlock'],'Not locking':['was not locking','so the door was left unsecured'],
+'Door held / forced alarms':['was causing door held/forced alarms',''],'Intermittent':['was working intermittently',''],'Low / no voltage':['had low or no output voltage',null],
+'Not triggering':['was not triggering','so the door did not shunt on exit'],'False triggering':['was triggering falsely',''],
+'Call not annunciating':['was not annunciating calls at the master station',''],"Won't reset / cancel":['would not cancel after a call','leaving the call active at the master station'],
+'Cord damaged / missing':['had a damaged or missing cord',''],'Light out':['had a light out','so calls were not visible in the corridor'],'Audio issue':['had poor or no audio',''],
+'No video':['had no video',''],'Image blurry / dark':['had a blurry or dark image',''],'Not recording':['was not recording',''],'Drive failure':['had a hard drive failure',''],
+'Port / link down':['had a port or link down',''],'Door release not working':['was not releasing the door',''],'Water detected':['was detecting water',''],
+'Temp out of range':['was reporting temperature out of range',''],'Loose / corroded':['was loose or corroded',null]
+};
+/* Families: shared option sets per device family. First items = most common. */
+var FAM={
+smoke:{eff:'causing a trouble signal at the panel',cond:['Dirty','Trouble / chirping','Failed / no response','False alarms','End of life','Physical damage','Head not seated','Missing / removed','Wrong address','Covered / painted','Open circuit','Ground fault'],
+ cause:['Dust/debris','End of life','Construction dust','Humidity/steam','Insects','Removed by others','HVAC dust/airflow','Cooking smoke','Physical damage','Wiring loose/open','Programming','Painted over','Water intrusion','Unknown'],
+ fix:['Cleaned','Replaced detector head','Reseated head','Replaced base','Re-terminated wiring','Readdressed','Reprogrammed','Reset','Removed cover'],
+ verify:['Tested with smoke aerosol','Tested with heat','Tested OK at panel','Tested with monitoring','Not able to test']},
+co:{eff:'causing a trouble signal at the panel',cond:['End-of-life signal','CO alarm','Sensor fault','Trouble / chirping','Failed / no response','Low battery','Physical damage','Open circuit'],
+ cause:['End of life','Actual CO present','Sensor contamination','Power loss','Wiring loose/open','Low battery','Removed by others','Unknown'],
+ fix:['Replaced detector','Ventilated & reset','Reset','Replaced battery','Re-terminated wiring','Notified owner/fire dept'],
+ verify:['Tested with CO test gas','Tested OK at panel','Tested with monitoring','Not able to test']},
+notif:{eff:'causing a NAC trouble at the panel',cond:['No output','Weak / dim strobe','Out of sync','Physical damage','Open circuit','Ground fault','Missing / removed'],
+ cause:['Wiring loose/open','End of life','Physical damage','Water intrusion','Power supply fault','Sync module fault','Programming','Removed by others','Unknown'],
+ fix:['Replaced device','Re-terminated wiring','Repaired wiring','Adjusted candela/settings','Reprogrammed','Reset'],
+ verify:['Tested OK at panel','Audibility/visual check OK','Not able to test']},
+manual:{eff:'causing an alarm/trouble at the panel',cond:["Stuck / won't reset",'Activated, no fire','Broken glass / cover','Failed to report','Physical damage','Missing / removed','Open circuit'],
+ cause:['Malicious activation','Accidental activation','Physical damage','Worn mechanism','Wiring loose/open','Missing reset key','Unknown'],
+ fix:['Reset','Replaced device','Installed protective cover','Re-terminated wiring','Replaced glass rod'],
+ verify:['Tested OK at panel','Tested with monitoring','Not able to test']},
+fapanel:{eff:'',cond:['Ground fault','Open circuit','Low battery','AC power loss','Comm failure','Trouble / chirping','Programming issue','Display blank','Failed / no response'],
+ cause:['Wiring loose/open','Water intrusion','End of life','Breaker off','Phone/cell outage','Programming','Power supply fault','Physical damage','Unknown'],
+ fix:['Re-terminated wiring','Repaired wiring','Replaced batteries','Reprogrammed','Reset','Replaced board/module','Restored AC breaker'],
+ verify:['Tested OK at panel','Tested with monitoring','Not able to test']},
+supv:{eff:'causing a supervisory/trouble at the panel',cond:['Failed / no response','Tamper','Open circuit','Ground fault','Physical damage',"Stuck / won't reset",'False alarms'],
+ cause:['Valve closed','Water surge','Wiring loose/open','Corrosion','Mechanical failure','Physical damage','Unknown'],
+ fix:['Adjusted','Replaced device','Re-terminated wiring','Reopened valve','Reset'],
+ verify:['Tested OK at panel','Tested with monitoring','Flow test OK','Not able to test']},
+isensor:{eff:'causing a zone trouble at the panel',cond:['Failed / no response','False alarms','Tamper','Gap too wide','Misaligned','Masked / blocked','Low battery','Supervision loss','Physical damage','Open circuit','Missing / removed'],
+ cause:['End of life','Wiring loose/open','Insects','HVAC dust/airflow','Heat source','Door/window misaligned','Physical damage','Removed by others/construction','Low battery','RF interference','Pets','Programming','Unknown'],
+ fix:['Replaced device','Re-terminated wiring','Realigned','Repositioned','Cleaned','Adjusted sensitivity','Replaced battery','Reset','Bypassed zone (temporary)'],
+ verify:['Walk test OK','Tested with central station','Tested OK at panel','Not able to test']},
+holdup:{eff:'',cond:["Stuck / won't reset",'Failed to report','Accidental activation','Physical damage','Low battery','Open circuit','Supervision loss'],
+ cause:['Worn mechanism','Accidental activation','Wiring loose/open','Low battery','Physical damage','Programming','Unknown'],
+ fix:['Reset','Replaced device','Re-terminated wiring','Relocated','Replaced battery','Reprogrammed'],
+ verify:['Press test with central station','Tested OK at panel','Not able to test']},
+ipanel:{eff:'',cond:['Keys not responding','Display blank','Not sounding','Low battery','AC power loss','Comm failure','Programming issue','Tamper','Physical damage','Failed / no response'],
+ cause:['End of life','Wiring loose/open','Breaker off','Programming','Physical damage','Water intrusion','Power supply fault','Unknown'],
+ fix:['Replaced device','Replaced battery','Re-terminated wiring','Reprogrammed','Reset','Restored AC breaker'],
+ verify:['Tested OK at panel','Tested with central station','Not able to test']},
+comm:{eff:'',cond:['Comm failure','Low signal','Offline','Programming issue','AC power loss','Physical damage'],
+ cause:['Cellular outage','Antenna issue','Network change','Programming','Network sunset (3G/LTE)','Power supply fault','Unknown'],
+ fix:['Reprogrammed','Relocated antenna','Replaced communicator','Reset','Updated firmware'],
+ verify:['Tested with central station','Not able to test']},
+reader:{eff:'',cond:['Not reading cards','Intermittent read','Offline','No power / dark','Physical damage','Programming issue'],
+ cause:['Wiring loose/open','Power supply fault','Physical damage','Weather/water','Programming','Controller offline','Bad credential','Unknown'],
+ fix:['Replaced reader','Re-terminated wiring','Reset','Reprogrammed','Sealed / weatherproofed'],
+ verify:['Badge test OK','Tested from software','Not able to test']},
+lock:{eff:'',cond:['Not unlocking','Not locking','Door held / forced alarms','Intermittent','Low / no voltage','Misaligned','Physical damage'],
+ cause:['Failed solenoid','Misaligned strike/keeper','Power supply fault','Wiring loose/open','Door sag / hinge wear','Physical damage','Wrong voltage setting','Programming/schedule','Unknown'],
+ fix:['Replaced strike/lock','Adjusted alignment','Re-terminated wiring','Replaced power supply','Changed voltage/mode setting','Reprogrammed schedule'],
+ verify:['Badge test OK','Door cycled OK','Tested from software','Not able to test']},
+rex:{eff:'',cond:['Not triggering','False triggering','Misaligned','Failed / no response','Physical damage','Open circuit'],
+ cause:['Misaligned','Sensitivity setting','Wiring loose/open','HVAC dust/airflow','Physical damage','Unknown'],
+ fix:['Adjusted','Realigned','Replaced device','Re-terminated wiring'],
+ verify:['Door cycled OK','Tested from software','Not able to test']},
+acpanel:{eff:'',cond:['Offline','Low / no voltage','AC power loss','Programming issue','Failed / no response','Physical damage'],
+ cause:['Network outage','Power supply fault','Breaker off','Battery failure','Programming','Firmware','Unknown'],
+ fix:['Reset','Replaced power supply','Replaced batteries','Reprogrammed','Updated firmware','Replaced board/module'],
+ verify:['Tested from software','Badge test OK','Voltage verified','Not able to test']},
+nurse:{eff:'',cond:["Won't reset / cancel",'Call not annunciating','Cord damaged / missing','Light out','Audio issue','Failed / no response','Physical damage'],
+ cause:['Cord damaged','Cord pulled out','Bulb/LED failure','Wiring loose/open','Physical damage','Programming','Unknown'],
+ fix:['Replaced cord','Replaced station','Replaced bulb/LED','Re-terminated wiring','Reset','Reprogrammed'],
+ verify:['Call placed & cleared','Tested at master station','Not able to test']},
+cam:{eff:'',cond:['No video','Image blurry / dark','Offline','Not recording','Physical damage','Misaligned','Drive failure','Port / link down'],
+ cause:['PoE/power loss','Cable damaged','Lens dirty / spider webs','IR failure','Network change','Drive failure','Vandalism','Firmware','Unknown'],
+ fix:['Cleaned lens','Refocused / re-aimed','Replaced camera','Re-terminated cable','Rebooted','Replaced hard drive','Updated firmware'],
+ verify:['Video verified','Recording verified','Not able to test']},
+icom:{eff:'',cond:['Audio issue','No video','Door release not working','Failed / no response','Physical damage','Display blank'],
+ cause:['Wiring loose/open','Physical damage','Weather/water','Power supply fault','Programming','Unknown'],
+ fix:['Replaced station','Re-terminated wiring','Reprogrammed','Replaced relay','Reset'],
+ verify:['Test call OK','Door release OK','Not able to test']},
+env:{eff:'',cond:['Water detected','Temp out of range','Failed / no response','False alarms','Low battery','Supervision loss'],
+ cause:['Actual leak','Condensation','Sensor dirty','Low battery','Wiring loose/open','Unknown'],
+ fix:['Dried / reset','Relocated','Replaced device','Replaced battery','Notified owner'],
+ verify:['Water test OK','Tested with central station','Not able to test']},
+power:{eff:'',cond:['Loose / corroded','Open circuit','Ground fault','Low / no voltage','Physical damage','Failed / no response'],
+ cause:['Wiring loose/open','Corrosion','Water intrusion','Physical damage','Overload','End of life','Unknown'],
+ fix:['Re-terminated wiring','Repaired wiring','Replaced device','Replaced fuse','Replaced battery'],
+ verify:['Voltage verified','Tested OK at panel','Not able to test']},
+generic:{eff:'',cond:['Failed / no response','Physical damage','Open circuit','Low / no voltage','False alarms','Programming issue','Offline'],
+ cause:['Wiring loose/open','End of life','Physical damage','Power supply fault','Programming','Unknown'],
+ fix:['Replaced device','Re-terminated wiring','Repaired wiring','Reprogrammed','Reset','Adjusted'],
+ verify:['Tested OK at panel','Tested with monitoring','Not able to test']}
+};
+/* Fix sentence templates ({d} = device) */
+var FXP={'Cleaned':'Cleaned the {d}','Reseated head':'Reseated the detector head','Re-terminated wiring':'Re-terminated the wiring at the {d}','Repaired wiring':'Repaired the wiring at the {d}',
+'Readdressed':'Readdressed the {d}','Reprogrammed':'Reprogrammed the {d}','Reset':'Reset the {d}','Removed cover':'Removed the cover from the {d}','Ventilated & reset':'Ventilated the area and reset the {d}',
+'Notified owner/fire dept':'Notified the owner/fire department about the {d}','Adjusted candela/settings':'Adjusted the {d} settings','Installed protective cover':'Installed a protective cover on the {d}',
+'Restored AC breaker':'Restored the AC breaker for the {d}','Adjusted':'Adjusted the {d}','Reopened valve':'Reopened the valve at the {d}','Realigned':'Realigned the {d}','Repositioned':'Repositioned the {d}',
+'Adjusted sensitivity':'Adjusted the {d} sensitivity','Bypassed zone (temporary)':'Temporarily bypassed the zone for the {d}','Relocated':'Relocated the {d}','Relocated antenna':'Relocated the antenna for the {d}',
+'Updated firmware':'Updated the {d} firmware','Sealed / weatherproofed':'Sealed and weatherproofed the {d}','Adjusted alignment':'Adjusted the {d} alignment','Changed voltage/mode setting':'Changed the {d} voltage/mode setting',
+'Reprogrammed schedule':'Reprogrammed the door schedule','Cleaned lens':'Cleaned the {d} lens','Refocused / re-aimed':'Refocused and re-aimed the {d}','Re-terminated cable':'Re-terminated the cable at the {d}',
+'Rebooted':'Rebooted the {d}','Dried / reset':'Dried the area and reset the {d}','Notified owner':'Notified the owner about the {d}',
+'Tested – no action':'Tested the {d}; no action was needed','Adjusted on site':'Adjusted the {d} on site','Repaired on site':'Repaired the {d} on site','Tagged as deficiency':'Tagged the {d} as a deficiency',
+'Installed':'Installed the {d}','Installed & programmed':'Installed and programmed the {d}','Wired / terminated':'Wired and terminated the {d}','Mounted':'Mounted the {d}','Labeled':'Labeled the {d}',
+'Tested':'Tested the {d}','Tightened / secured':'Tightened and secured the {d}','Lubricated':'Lubricated the {d}'};
+/* Verification phrases */
+var VFP={'Tested with smoke aerosol':' and tested it with smoke aerosol; it alarmed and restored.','Tested with heat':' and heat-tested it; it alarmed and restored.',
+'Tested OK at panel':' and tested it at the panel; it restored to normal.','Tested with monitoring':' and tested it with the monitoring center; signals were received.',
+'Tested with central station':' and tested it with the central station; signals were received.','Walk test OK':' and walk-tested it; it reported to the panel.',
+'Tested with CO test gas':' and tested it with CO test gas; it alarmed and restored.','Audibility/visual check OK':' and checked audibility/visibility; it operated normally.',
+'Flow test OK':' and flow-tested it; it reported to the panel.','Press test with central station':' and press-tested it with the central station; the signal was received.',
+'Badge test OK':' and tested it with a badge; the door unlocked and relocked.','Door cycled OK':' and cycled the door; it locked and unlocked normally.',
+'Tested from software':' and tested it from the access software; it responded normally.','Voltage verified':' and verified the voltage; it was within range.',
+'Call placed & cleared':' and placed a test call; it annunciated at the master station and cleared.','Tested at master station':' and tested it at the master station; it annunciated and cleared.',
+'Video verified':' and verified live video; the image was clear.','Recording verified':' and verified recording and playback.','Test call OK':' and placed a test call; audio was clear.',
+'Door release OK':' and tested the door release; it worked.','Water test OK':' and water-tested it; it reported to the panel.','Not able to test':'; it could not be tested on this visit.'};
+/* Service-type overlay: wording + Fixed/Status option sets */
+var SVC={
+Service:{fixLbl:'B) Fixed',fixQ:'How was it fixed?',none:'No issue found',noneS:'was inspected and operating normally; no issue was found',noFix:'No repair needed',noFixS:'No repair was needed.',
+ st:['Working / restored','Temporary fix','Needs parts','Needs quote','Not fixed']},
+Inspection:{fixLbl:'B) Action',fixQ:'What action was taken?',none:'Passed – no deficiency',noneS:'passed inspection; no deficiency was found',noFix:'No action needed',noFixS:'No action was needed.',
+ fixes:['Tested – no action','Adjusted on site','Cleaned','Repaired on site','Replaced on site','Tagged as deficiency'],st:['Passed','Failed','Deficiency noted','Not tested']},
+Install:{fixLbl:'B) Installed',fixQ:'What was done?',none:'No issue found',noneS:'was installed with no issues',noFix:'Nothing else needed',noFixS:'No further work was needed.',
+ fixes:['Installed','Installed & programmed','Wired / terminated','Mounted','Labeled','Replaced existing'],st:['Installed & working','Partially installed','Needs parts','Pending programming','Needs quote']},
+Maintenance:{fixLbl:'B) Maintenance',fixQ:'What maintenance was done?',none:'No issue found',noneS:'was inspected and operating normally; no issue was found',noFix:'No repair needed',noFixS:'No repair was needed.',
+ fixes:['Cleaned','Replaced battery','Tested','Adjusted','Tightened / secured','Lubricated'],st:['Maintenance complete','Needs repair','Needs quote','Needs parts']}
+};
+var GOOD={'Working / restored':'Working; restored to normal operation.','Passed':'Passed inspection.','Installed & working':'Installed and working.','Maintenance complete':'Maintenance complete; operating normally.'};
+var REASONS=['Replacement needed','Repair needed','Parts on order','Return visit needed','Customer declined','No access','Needs programming','Monitoring company follow-up'];
+var FLAG={'Needs parts':1,'Needs quote':1,'Not fixed':1,'Failed':1,'Deficiency noted':1,'Needs repair':1};
+var PHOTO_REQ={'Temporary fix':1,'Needs parts':1,'Needs quote':1,'Failed':1,'Deficiency noted':1};
+/* Issue type → likely conditions (ranked first, marked "likely") */
+var ISSUES={'Zone trouble':['Failed / no response','Open circuit','Trouble / chirping','Tamper','Dirty','Ground fault','Gap too wide','Supervision loss','Low battery'],
+'Door not unlocking':['Not unlocking','Low / no voltage','Misaligned','Intermittent','Not reading cards','Offline'],
+"Call won't clear":["Won't reset / cancel",'Cord damaged / missing','Call not annunciating'],'No video':['No video','Offline','Port / link down','Image blurry / dark']};
+
+/* ===================== SITE RECORDS (from the site's systems & equipment) ===================== */
+function V(date,tech,tk,cond,f,x,s){return {date:date,tech:tech,ticket:tk,cond:cond,f:f,x:x,s:s};}
+var SITE={name:'Harbor View Apartments',systems:['fire','intr','acc','nurse','cctv'],
+ extraLocs:['Lobby','Leasing office','Electrical room','Riser room','Back hallway','Garage','Roof','Boiler room','Parking lot','Mail room','Fitness room','Trash room','Nurse station, 1st floor','Stair A, 2nd floor','Stair B, 3rd floor'],
+ units:[
+ {id:'F1',type:'Smoke detector (photo)',sys:'fire',zone:4,loc:'2nd floor corridor east',inst:2018,hist:[V('2025-11-19','D. Chen','#9512','Dirty','Smoke detector (Zone 4, 2nd floor corridor east) was dirty (dust/debris), causing a trouble signal at the panel.','Cleaned the smoke detector and tested it with smoke aerosol; it alarmed and restored.','Working; restored to normal operation.')]},
+ {id:'F2',type:'Smoke detector (photo)',sys:'fire',zone:4,loc:'2nd floor corridor west',inst:2018,hist:[]},
+ {id:'F3',type:'Heat detector',sys:'fire',zone:4,loc:'Trash room, 2nd floor',inst:2018,hist:[]},
+ {id:'F4',type:'Manual pull station',sys:'fire',zone:4,loc:'Stair A, 2nd floor',inst:2018,hist:[]},
+ {id:'F5',type:'Horn/strobe',sys:'fire',zone:null,loc:'2nd floor corridor',inst:2018,hist:[]},
+ {id:'F6',type:'Fire alarm control panel',sys:'fire',zone:null,loc:'Riser room',inst:2018,hist:[]},
+ {id:'F7',type:'Smoke detector (photo)',sys:'fire',zone:6,loc:'3rd floor hallway',inst:2018,hist:[]},
+ {id:'F8',type:'Carbon monoxide detector',sys:'fire',zone:9,loc:'Boiler room',inst:2021,hist:[]},
+ {id:'F9',type:'Waterflow switch',sys:'fire',zone:1,loc:'Riser room',inst:2018,hist:[]},
+ {id:'I1',type:'Motion detector (PIR)',sys:'intr',zone:4,loc:'Back hallway',inst:2019,hist:[
+   V('2026-10-14','M. Ortiz','#10211','Failed / no response','Motion detector (Zone 4, Back hallway) failed to respond (cause unknown), causing a zone trouble at the panel.','Reset the motion detector and walk-tested it; it reported to the panel.','Working; restored to normal operation.'),
+   V('2026-04-22','D. Chen','#9934','Failed / no response','Motion detector (Zone 4, Back hallway) failed to respond (wiring loose/open), causing a zone trouble at the panel.','Re-terminated the wiring at the motion detector and walk-tested it; it reported to the panel.','Working; restored to normal operation.'),
+   V('2025-09-03','M. Ortiz','#9310','False alarms','Motion detector (Zone 4, Back hallway) was causing false alarms (insects).','Cleaned the motion detector and walk-tested it; it reported to the panel.','Working; restored to normal operation.')]},
+ {id:'I2',type:'Motion detector (PIR)',sys:'intr',zone:7,loc:'Leasing office',inst:2019,hist:[]},
+ {id:'I3',type:'Door contact',sys:'intr',zone:1,loc:'Lobby main door',inst:2019,hist:[]},
+ {id:'I4',type:'Door contact',sys:'intr',zone:2,loc:'Back hallway exit',inst:2019,hist:[]},
+ {id:'I5',type:'Glass break detector',sys:'intr',zone:5,loc:'Leasing office',inst:2019,hist:[]},
+ {id:'I6',type:'Keypad',sys:'intr',zone:null,loc:'Lobby',inst:2019,hist:[]},
+ {id:'I7',type:'Intrusion control panel',sys:'intr',zone:null,loc:'Electrical room',inst:2019,hist:[]},
+ {id:'I8',type:'Siren (interior)',sys:'intr',zone:null,loc:'Electrical room',inst:2019,hist:[]},
+ {id:'I9',type:'Communicator (cellular)',sys:'intr',zone:null,loc:'Electrical room',inst:2023,hist:[]},
+ {id:'I10',type:'Holdup button',sys:'intr',zone:10,loc:'Leasing office desk',inst:2020,hist:[]},
+ {id:'A1',type:'Electric strike',sys:'acc',zone:null,loc:'Lobby main door',inst:2020,hist:[V('2026-07-08','J. Patel','#10002','Intermittent','Electric strike (Lobby main door) was working intermittently (misaligned strike/keeper).','Adjusted the electric strike alignment and cycled the door; it locked and unlocked normally.','Working; restored to normal operation.')]},
+ {id:'A2',type:'Card reader',sys:'acc',zone:null,loc:'Lobby main door',inst:2020,hist:[]},
+ {id:'A3',type:'REX motion sensor',sys:'acc',zone:null,loc:'Lobby main door',inst:2020,hist:[]},
+ {id:'A4',type:'Door position switch',sys:'acc',zone:null,loc:'Lobby main door',inst:2020,hist:[]},
+ {id:'A5',type:'Access power supply',sys:'acc',zone:null,loc:'Electrical room',inst:2020,hist:[]},
+ {id:'A6',type:'Access controller',sys:'acc',zone:null,loc:'Electrical room',inst:2020,hist:[]},
+ {id:'A7',type:'Maglock',sys:'acc',zone:null,loc:'Garage entry door',inst:2021,hist:[]},
+ {id:'A8',type:'Card reader',sys:'acc',zone:null,loc:'Garage entry door',inst:2021,hist:[]},
+ {id:'N1',type:'Pull cord station (bath)',sys:'nurse',zone:null,loc:'Room 112 bath',inst:2017,hist:[V('2026-02-11','M. Ortiz','#9701',"Won't reset / cancel",'Pull cord station (Room 112 bath) would not cancel after a call (cord pulled out), leaving the call active at the master station.','Replaced the cord (qty 1) and placed a test call; it annunciated at the master station and cleared.','Working; restored to normal operation.')]},
+ {id:'N2',type:'Pull cord station (bath)',sys:'nurse',zone:null,loc:'Room 114 bath',inst:2017,hist:[]},
+ {id:'N3',type:'Pillow speaker',sys:'nurse',zone:null,loc:'Room 112',inst:2017,hist:[]},
+ {id:'N4',type:'Dome light',sys:'nurse',zone:null,loc:'Room 112 corridor',inst:2017,hist:[]},
+ {id:'N5',type:'Master station',sys:'nurse',zone:null,loc:'Nurse station, 1st floor',inst:2017,hist:[]},
+ {id:'C1',type:'Fixed camera',sys:'cctv',zone:null,loc:'Parking lot',inst:2022,hist:[]},
+ {id:'C2',type:'NVR',sys:'cctv',zone:null,loc:'Electrical room',inst:2022,hist:[]}
+]};
+var TODAY='2026-12-06';
+var ASSIGNED=[
+ {title:'Zone 4 trouble',sys:'fire',svc:'Service',issue:'Zone trouble',zone:4,device:'',unitId:null},
+ {title:'Zone 4 trouble',sys:'intr',svc:'Service',issue:'Zone trouble',zone:4,device:'Motion detector (PIR)',unitId:'I1'},
+ {title:'Lobby door not unlocking',sys:'acc',svc:'Service',issue:'Door not unlocking',zone:null,device:'Electric strike',unitId:'A1'}
+];
+
+/* ===================== APP ===================== */
+var S,nextId;
+/*ICONS*/
+function ic(n,sz,w){return '<svg class="ic" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>';}
+var STEP_NAMES=['Checked','Found','Fixed','Status'];
+var BAD=['yes','no','ok','okay','done','n/a','na','fixed','good','y','n','k','fine','none','checked'];
+function sysName(k){for(var i=0;i<SYSTEMS.length;i++)if(SYSTEMS[i].k===k)return SYSTEMS[i].n;return '';}
+function devByName(n){for(var i=0;i<DEVICES.length;i++)if(DEVICES[i].n===n)return DEVICES[i];return null;}
+function unitById(id){for(var i=0;i<SITE.units.length;i++)if(SITE.units[i].id===id)return SITE.units[i];return null;}
+function newTask(o,added){
+  return {id:nextId++,title:o.title,added:!!added,sys:o.sys||'',svc:o.svc||'Service',issue:o.issue||'',zone:o.zone||null,guess:o.guess||null,
+    device:o.device||'',newDevice:'',unitId:o.unitId||null,prelinked:!!o.unitId,newUnit:null,pickDev:false,devQ:'',
+    confirmed:false,cond:'',condOther:'',cause:'',causeOther:'',fix:'',fixOther:'',part:'',qty:1,verify:'',fixedAuto:false,
+    status:'',reason:'',reasonOther:'',photos:0,d:['','','',''],showD:[false,false,false,false],cur:0};
+}
+function reset(){nextId=1;S={tasks:ASSIGNED.map(function(o){return newTask(o);}),screen:'task',idx:0,fromReview:false,adding:false,addText:'',notes:'',done:false,sheet:null};render();top();}
+
+/* ---------- validation ---------- */
+function isBad(s){return BAD.indexOf(s.trim().toLowerCase().replace(/[.!]+$/,''))>=0;}
+function validText(s){s=(s||'').trim();return !!s&&!isBad(s)&&s.split(/\s+/).length>=3;}
+function shortOk(s){s=(s||'').trim();return !!s&&!isBad(s);}
+function detailOk(s){s=(s||'').trim();return !s||(!isBad(s)&&s.split(/\s+/).length>=2);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- resolved option sets for a task ---------- */
+function dev(t){if(t.device==='__new')return {n:t.newDevice,sn:t.newDevice,al:[],sys:[t.sys],cat:'New device',fam:'generic',isNew:true};return t.device?devByName(t.device):null;}
+function fam(t){var d=dev(t);return FAM[d?d.fam:'generic'];}
+function svc(t){return SVC[t.svc]||SVC.Service;}
+function likely(t){return ISSUES[t.issue]||[];}
+function condRanked(t){var f=fam(t).cond,lk=likely(t);return lk.filter(function(c){return f.indexOf(c)>=0;}).concat(f.filter(function(c){return lk.indexOf(c)<0;}));}
+function fixList(t){return svc(t).fixes||fam(t).fix;}
+function unitsFor(t){return SITE.units.filter(function(u){return u.type===t.device;});}
+function linked(t){return t.unitId?unitById(t.unitId):null;}
+function hasUnit(t){return !!t.unitId||!!(t.newUnit&&nuOk(t));}
+function nuOk(t){var n=t.newUnit;return !!n&&!!n.loc&&(n.loc!=='Other'||shortOk(n.locOther));}
+function siteLocs(){var a=[];SITE.units.forEach(function(u){if(a.indexOf(u.loc)<0)a.push(u.loc);});SITE.extraLocs.forEach(function(l){if(a.indexOf(l)<0)a.push(l);});return a;}
+function locsFor(t){var a=[];SITE.units.forEach(function(u){if(u.sys===t.sys&&a.indexOf(u.loc)<0)a.push(u.loc);});siteLocs().forEach(function(l){if(a.indexOf(l)<0)a.push(l);});return a;}
+function zonesFor(t){var a=[];if(t.zone)a.push('Zone '+t.zone);SITE.units.forEach(function(u){if(u.sys===t.sys&&u.zone&&a.indexOf('Zone '+u.zone)<0)a.push('Zone '+u.zone);});for(var z=1;z<=16;z++)if(a.indexOf('Zone '+z)<0)a.push('Zone '+z);return ['No zone'].concat(a);}
+
+/* device ranking */
+function suggestedDevices(t){
+  var out=[];function add(n){if(n&&out.indexOf(n)<0&&devByName(n))out.push(n);}
+  if(t.guess)add(t.guess);
+  SITE.units.forEach(function(u){if(u.sys===t.sys&&t.zone&&u.zone===t.zone)add(u.type);});
+  SITE.units.forEach(function(u){if(u.sys===t.sys)add(u.type);});
+  DEVICES.forEach(function(d){if(d.sys.indexOf(t.sys)>=0)add(d.n);});
+  DEVICES.forEach(function(d){if(d.sys.indexOf('*')>=0)add(d.n);});
+  return out;
+}
+function devMatch(d,q){
+  var words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!words.length)return 0;
+  var hay=(d.n+' '+d.al.join(' ')).toLowerCase().replace(/[()\/,\-°]/g,' ');var toks=hay.split(/\s+/);
+  var all=words.every(function(w){return toks.some(function(k){return k.indexOf(w)===0;});});
+  if(!all)return 0;
+  var ql=q.toLowerCase().trim(),s=1;
+  if(d.al.indexOf(ql)>=0)s+=3;
+  if(d.n.toLowerCase().indexOf(ql)===0)s+=2;
+  return s;
+}
+function searchDevices(t,q){
+  var siteTypes=[];SITE.units.forEach(function(u){if(u.sys===t.sys&&siteTypes.indexOf(u.type)<0)siteTypes.push(u.type);});
+  var hits=DEVICES.map(function(d){return {d:d,s:devMatch(d,q)};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
+  var g={site:[],sys:[],other:[]};
+  hits.forEach(function(x){if(siteTypes.indexOf(x.d.n)>=0)g.site.push(x.d);else if(x.d.sys.indexOf(t.sys)>=0||x.d.sys.indexOf('*')>=0)g.sys.push(x.d);else g.other.push(x.d);});
+  return g;
+}
+function guessDevice(title){
+  var s=' '+title.toLowerCase().replace(/[^a-z0-9 ]/g,' ')+' ',best=null,bl=0;
+  DEVICES.forEach(function(d){[d.sn.toLowerCase()].concat(d.al).forEach(function(a){if(a.length>bl&&s.indexOf(' '+a+' ')>=0){best=d;bl=a.length;}});});
+  return best;
+}
+
+/* ---------- step completion ---------- */
+function stepDone(t,i){
+  if(!detailOk(t.d[i]))return false;
+  if(i===0)return t.confirmed;
+  if(i===1){
+    if(!dev(t)||!hasUnit(t)||!t.cond)return false;
+    if(t.cond==='Other')return validText(t.condOther);
+    if(t.cond==='NONE')return true;
+    if(!t.cause)return false;
+    return t.cause!=='Other'||validText(t.causeOther);
+  }
+  if(i===2){
+    if(t.fixedAuto)return true;
+    if(!t.fix||!t.verify)return false;
+    if(t.fix==='Other')return validText(t.fixOther);
+    if(/^Replaced/.test(t.fix))return shortOk(t.part)&&t.qty>=1;
+    return true;
+  }
+  if(!t.status)return false;
+  if(GOOD[t.status])return true;
+  if(!t.reason)return false;
+  return t.reason!=='Other'||validText(t.reasonOther);
+}
+function canCont(t,i){return i===0?detailOk(t.d[0]):stepDone(t,i);}
+function photoMissing(t){return !!PHOTO_REQ[t.status]&&t.photos===0;}
+function doneCount(t){var n=0;for(var i=0;i<4;i++)if(stepDone(t,i))n++;return n;}
+function taskComplete(t){return !!t.sys&&doneCount(t)===4&&!photoMissing(t);}
+function firstOpen(t){for(var i=0;i<4;i++)if(!stepDone(t,i))return i;return -1;}
+function needs(t){if(!t.sys)return ['System'];var n=[];for(var i=0;i<4;i++)if(!stepDone(t,i))n.push(STEP_NAMES[i]);if(photoMissing(t))n.push('Photo');return n;}
+function allComplete(){return S.tasks.every(taskComplete);}
+
+/* ---------- repeat issue ---------- */
+function repeatInfo(t){
+  var u=linked(t);if(!u)return null;
+  var cutoff=(+TODAY.slice(0,4)-1)+TODAY.slice(4),cnt={};
+  u.hist.forEach(function(h){if(h.date>=cutoff)cnt[h.cond]=(cnt[h.cond]||0)+1;});
+  var today=t.cond&&t.cond!=='NONE'&&t.cond!=='Other'?t.cond:null;if(today)cnt[today]=(cnt[today]||0)+1;
+  var best=null;Object.keys(cnt).forEach(function(c){if(cnt[c]>=2&&(!best||cnt[c]>cnt[best]))best=c;});
+  if(!best)return null;
+  return {cond:best,n:cnt[best],word:best.split(/[ \/]/)[0].toLowerCase(),incl:best===today};
+}
+
+/* ---------- sentence templates ---------- */
+var G='\u2063___\u2063';
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function lc(s){return s.split(' ').map(function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();}).join(' ');}
+function endDot(s){s=s.trim();return /[.!?]$/.test(s)?s:s+'.';}
+function noDot(s){return s.trim().replace(/[.!?]+$/,'');}
+function lcFirst(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+function detail(t,i){var s=(t.d[i]||'').trim();return s&&detailOk(s)?' '+endDot(cap(s)):'';}
+function dn(t){var d=dev(t);return d?lc(d.sn):G;}
+function unitWhere(u){return (u.zone?'Zone '+u.zone+', ':'')+u.loc;}
+function whereS(t){
+  var u=linked(t);if(u)return unitWhere(u);
+  var n=t.newUnit;if(!n||!n.loc)return G;
+  var l=n.loc==='Other'?(n.locOther.trim()||G):n.loc;
+  return (n.zone&&n.zone!=='No zone'?n.zone+', ':'')+l;
+}
+function checkedS(t){return (t.sys?sysName(t.sys)+' – ':'')+endDot(t.title)+detail(t,0);}
+function causeP(t){if(!t.cause)return G;if(t.cause==='Unknown')return 'cause unknown';if(t.cause==='Other')return t.causeOther.trim()?lcFirst(noDot(t.causeOther)):G;return lc(t.cause);}
+function foundS(t){
+  var d=dev(t),base=(d?d.sn:G)+' ('+whereS(t)+')';
+  if(!t.cond)return base+' '+G+'.';
+  if(t.cond==='NONE')return base+' '+svc(t).noneS+'.'+detail(t,1);
+  if(t.cond==='Other')return base+': '+(t.condOther.trim()?lcFirst(endDot(t.condOther)):G+'.')+detail(t,1);
+  var cp=CP[t.cond]||[lc(t.cond),null],eff=cp[1]===null?fam(t).eff:cp[1];
+  return base+' '+cp[0]+' ('+causeP(t)+')'+(eff?', '+eff:'')+'.'+detail(t,1);
+}
+function partDefault(fix,t){var r=fix.replace(/^Replaced\s*/,'');if(!r||/device|^detector$|station|strike\/lock|on site|existing|camera|reader|communicator/.test(r))return dev(t)?lc(dev(t).sn):'';return r;}
+function actionP(t){
+  if(!t.fix)return G;
+  if(t.fix==='Other')return t.fixOther.trim()?cap(noDot(t.fixOther)):G;
+  if(/^Replaced/.test(t.fix))return 'Replaced the '+(t.part.trim()?lc(t.part.trim()):G)+' (qty '+t.qty+')';
+  var tp=FXP[t.fix]||(t.fix+' the {d}'),d=dn(t);
+  var s=tp.replace('{d}',d);if(d==='wiring / circuit'||d==='wiring')s=s.replace(' at the '+d,'');return s;
+}
+function verifyP(t){return t.verify?VFP[t.verify]:' and '+G+'.';}
+function fixedS(t){if(t.fixedAuto)return svc(t).noFixS+detail(t,2);return actionP(t)+verifyP(t)+detail(t,2);}
+function reasonP(t){
+  var d=dn(t),st=t.status,quote=(st==='Needs quote'||st==='Temporary fix'),order=(st==='Needs parts');
+  switch(t.reason){
+    case 'Replacement needed':return order?'a replacement '+d+' needs to be ordered':quote?'a replacement '+d+' needs to be quoted':'a replacement '+d+' is needed';
+    case 'Repair needed':return quote?'a repair needs to be quoted':'a repair is needed';
+    case 'Parts on order':return 'parts are on order';
+    case 'Return visit needed':return 'a return visit is needed to finish the work';
+    case 'Customer declined':return 'the customer declined the repair';
+    case 'No access':return 'access to the area was not available';
+    case 'Needs programming':return 'programming changes are needed';
+    case 'Monitoring company follow-up':return 'the monitoring company needs to follow up';
+    case 'Other':return t.reasonOther.trim()?lcFirst(noDot(t.reasonOther)):G;
+  }
+  return G;
+}
+function statusS(t){if(!t.status)return G+'.';if(GOOD[t.status])return GOOD[t.status]+detail(t,3);return t.status+'; '+reasonP(t)+'.'+detail(t,3);}
+var SENT=[checkedS,foundS,fixedS,statusS];
+function pvHtml(s){return esc(s).split(G).join('<span class="gap">&nbsp;</span>');}
+function notesLines(){
+  var L=[];
+  S.tasks.forEach(function(t,i){
+    L.push([1,(i+1)+') Checked: '+checkedS(t)+(t.added?' (Added by tech)':'')]);
+    L.push([2,'A) Found: '+(stepDone(t,1)?foundS(t):'—')]);
+    L.push([2,svc(t).fixLbl+': '+(stepDone(t,2)?fixedS(t):'—')]);
+    L.push([2,'C) Status: '+(stepDone(t,3)?statusS(t):'—')]);
+    if(t.device==='__new'&&t.newDevice)L.push([2,'⚑ New device type “'+t.newDevice.trim()+'” added by tech – office review.']);
+  });
+  if(S.notes.trim()){L.push([0,'']);L.push([1,'Tech notes: '+S.notes.trim()]);}
+  return L;
+}
+function notesText(){return notesLines().map(function(l){return (l[0]===2?'   ':'')+l[1];}).join('\n');}
+function notesHtml(){return notesLines().map(function(l){return '<div class="n'+l[0]+'">'+(esc(l[1])||'&nbsp;')+'</div>';}).join('');}
+
+/* ---------- grid UI ---------- */
+function gb(v,label,on,act,id,extra){return '<button class="gb'+(on?' on':'')+(extra||'')+'" data-act="'+act+'"'+(id!=null?' data-id="'+id+'"':'')+' data-v="'+esc(v)+'"><span>'+esc(label)+'</span></button>';}
+/* items: array of [value,label,extraClass]; moreField: opens the More sheet */
+function grid(items,sel,act,id,moreField,cls){
+  var h='<div class="grid'+(cls?' '+cls:'')+'">'+items.map(function(it){return gb(it[0],it[1],it[0]===sel,act,id,it[2]);}).join('');
+  if(items.length%2)h+='<div class="gb empty" aria-hidden="true"></div>';
+  if(moreField)h+='<button class="gb more" data-act="more" data-id="'+id+'" data-v="'+moreField+'"><span>More…</span></button>';
+  return h+'</div>';
+}
+function topN(list,sel,n){var top=list.slice(0,n);if(sel&&list.indexOf(sel)>=0&&top.indexOf(sel)<0)top[n-1]=sel;else if(sel&&sel!=='Other'&&list.indexOf(sel)<0&&top.indexOf(sel)<0)top[n-1]=sel;return top;}
+function optGrid(list,sel,act,id,field,mark){
+  var hasMore=list.length>6,top=hasMore?topN(list,sel,6):list.slice();
+  if(sel==='Other'){if(hasMore)top[5]='Other';else top.push('Other');}
+  return grid(top.map(function(v){return [v,v==='Other'?'Other…':v,mark&&mark.indexOf(v)>=0?' lk':''];}),sel,act,id,hasMore?field:null);
+}
+
+/* ---------- step renderers ---------- */
+function txt(k,t,ph,validator,msg){
+  var v=k.indexOf('nu.')===0?t.newUnit[k.slice(3)]:t[k],bad=v.trim()&&!validator(v);
+  return '<input type="text" data-in="'+k+'" data-id="'+t.id+'" data-val="'+validator.name+'" data-msg="'+esc(msg)+'" placeholder="'+esc(ph)+'" value="'+esc(v)+'"'+(bad?' class="bad"':'')+'><div class="err" id="e-'+k+t.id+'">'+(bad?esc(msg):'')+'</div>';
+}
+function photos(t){var h='<div class="photos">';for(var i=0;i<t.photos;i++)h+='<div class="thumb">'+ic('camera',18)+'<b data-act="delphoto" data-id="'+t.id+'">×</b></div>';return h+'<button class="pbtn" data-act="photo" data-id="'+t.id+'">'+ic('camera',17)+'Add photo</button></div>';}
+function detailBox(t,i){
+  var v=t.d[i],bad=v.trim()&&!detailOk(v);
+  if(!(t.showD[i]||v))return '<button class="link" data-act="showd" data-id="'+t.id+'" data-v="'+i+'">+ Add detail (optional)</button>';
+  return '<input type="text" data-in="d'+i+'" data-id="'+t.id+'" placeholder="Short detail, e.g. unit dated 2009" value="'+esc(v)+'"'+(bad?' class="bad"':'')+'><div class="err" id="e-d'+i+t.id+'">'+(bad?'Add a few words, or leave it blank':'')+'</div>';
+}
+function devResults(t){
+  var q=t.devQ.trim();
+  if(!q){var sug=suggestedDevices(t),top=topN(sug,t.device,6);
+    return '<div class="sq">Suggested for '+esc(sysName(t.sys))+(t.zone?' · Zone '+t.zone:'')+'</div>'+grid(top.map(function(n){return [n,n];}),t.device,'device',t.id,'device');}
+  return devGroups(searchDevices(t,q),t,q,'device');
+}
+function devGroups(g,t,q,act){
+  var h='',cap=function(a,n){return a.slice(0,n);};
+  if(g.site.length)h+='<div class="sq grp">At this site</div>'+grid(g.site.map(function(d){return [d.n,d.n];}),t.device,act,t.id);
+  if(g.sys.length)h+='<div class="sq grp">'+esc(sysName(t.sys))+' devices</div>'+grid(cap(g.sys,8).map(function(d){return [d.n,d.n];}),t.device,act,t.id);
+  if(g.other.length)h+='<div class="sq grp">Other systems</div>'+grid(cap(g.other,8).map(function(d){return [d.n,d.n+' · '+d.cat];}),t.device,act,t.id);
+  if(!g.site.length&&!g.sys.length&&!g.other.length)h+='<div class="sq">No matching device type</div><button class="addnew" data-act="newdev" data-id="'+t.id+'">+ Add “'+esc(q)+'” as a new device <small>Flagged for office review</small></button>';
+  return h;
+}
+function unitCard(t){
+  var u=linked(t),d=dev(t),h='<div class="unit"><div class="ui">'+ic('cpu',18)+'</div><div class="ut"><b>'+esc(d.n)+'</b>';
+  if(u)h+='<small>'+esc(unitWhere(u))+' · installed '+u.inst+(t.prelinked?' · linked from ticket':'')+'</small>';
+  else h+='<small>New unit · history starts with this visit</small>';
+  h+='</div><button class="link" data-act="chgdev" data-id="'+t.id+'">Change</button></div>';
+  if(u){
+    var r=repeatInfo(t);
+    h+='<div class="hrow"><button class="hist" data-act="hist" data-id="'+t.id+'" id="histBtn'+t.id+'">'+ic('clock',17)+'Past service ('+u.hist.length+')</button>'+(r?'<span class="rep" id="rep'+t.id+'">Repeat: '+esc(r.word)+' '+r.n+'× in 12 mo</span>':'')+'</div>';
+  }
+  return h;
+}
+function stepOpen(t,i){
+  var id=t.id,s=svc(t),h='<div class="step open"><div class="lbl">'+(i+1)+' · '+['Checked','A) Found',s.fixLbl,'C) Status'][i]+'</div>';
+  if(i===0){
+    h+='<div class="q">What was checked</div><div class="ro">'+esc(t.title)+'</div>';
+  }else if(i===1){
+    var d=dev(t);
+    h+='<div class="q">What did you find?</div>';
+    if(!d||t.pickDev){
+      h+='<div class="sq req">Device / equipment</div><input type="search" class="srch" id="devq'+id+'" data-in="devQ" data-id="'+id+'" placeholder="Search devices…" value="'+esc(t.devQ)+'" autocomplete="off"><div id="devres'+id+'">'+devResults(t)+'</div>';
+      if(t.pickDev&&d)h+='<button class="link" data-act="cancelpick" data-id="'+id+'">Cancel – keep '+esc(d.n)+'</button>';
+    }else if(!t.unitId&&!t.newUnit){
+      var us=unitsFor(t);
+      h+='<div class="unit sel"><div class="ui">'+ic(d.isNew?'flag':'check',17)+'</div><div class="ut"><b>'+esc(d.n)+'</b><small>'+esc(d.isNew?'New device type · office review':d.cat)+'</small></div><button class="link" data-act="chgdev" data-id="'+id+'">Change</button></div>';
+      h+='<div class="sq req">Which unit? <span class="muted">'+us.length+' on record at this site</span></div><div class="ulist">';
+      h+=us.map(function(u){return '<button class="ub" data-act="unit" data-id="'+id+'" data-v="'+u.id+'"><b>'+esc((u.zone?'Zone '+u.zone+' · ':'')+u.loc)+'</b><small>'+esc(d.sn)+' · installed '+u.inst+' · '+(u.hist.length?u.hist.length+' past visit'+(u.hist.length>1?'s':''):'no past visits')+'</small></button>';}).join('');
+      h+='<button class="ub new" data-act="newunit" data-id="'+id+'"><b>+ Add new unit</b><small>Not on record – pick where it is</small></button></div>';
+    }else{
+      h+=unitCard(t);
+      if(t.newUnit){
+        h+='<div class="sq req">Where is it?</div>'+optGrid(locsFor(t).concat([]),t.newUnit.loc,'nuloc',id,'loc');
+        if(t.newUnit.loc==='Other')h+=txt('nu.locOther',t,'e.g. Unit 412 kitchen',shortOk,'Name the location');
+        h+='<div class="sq">Zone (optional)</div>'+optGrid(zonesFor(t),t.newUnit.zone,'nuzone',id,'zone');
+      }
+    }
+    if(d&&!t.pickDev&&(t.unitId||t.newUnit)){
+      var lk=likely(t),cells=topN(condRanked(t),t.cond==='NONE'?'':t.cond,5);
+      if(t.cond==='Other')cells[4]='Other';
+      var items=cells.map(function(c){return [c,c==='Other'?'Other…':c,lk.indexOf(c)>=0?' lk':''];}).concat([['NONE',s.none,' none']]);
+      h+='<div class="sq req">Condition'+(lk.length?' <span class="muted">● likely for “'+esc(t.issue)+'”</span>':'')+'</div>'+grid(items,t.cond,'cond',id,'cond');
+      if(t.cond==='Other')h+='<div class="fu">'+txt('condOther',t,'Describe what you found',validText,'Add a few words describing what you found – “ok” or “yes” isn’t enough')+'</div>';
+      else if(t.cond&&t.cond!=='NONE'){
+        h+='<div class="fu"><div class="sq req">Cause</div>'+optGrid(fam(t).cause,t.cause,'cause',id,'cause');
+        if(t.cause==='Other')h+=txt('causeOther',t,'What caused it?',validText,'Add a few words describing the cause');
+        h+='</div>';
+      }
+      h+=photos(t);
+    }
+  }else if(i===2){
+    h+='<div class="q">'+esc(s.fixQ)+'</div>';
+    if(t.cond==='NONE')h+='<div class="grid">'+gb('x',s.noFix,t.fixedAuto,'norepair',id)+'<div class="gb empty"></div></div><div style="height:8px"></div>';
+    if(!t.fixedAuto){
+      h+=optGrid(fixList(t),t.fix,'fix',id,'fix');
+      if(t.fix){
+        h+='<div class="fu">';
+        if(t.fix==='Other')h+=txt('fixOther',t,'Describe what you did',validText,'Add a few words describing what you did – “ok” or “done” isn’t enough');
+        if(/^Replaced/.test(t.fix))h+='<div class="sq req">Part and qty</div><div class="row"><input type="text" data-in="part" data-id="'+id+'" placeholder="Part" value="'+esc(t.part)+'"><div class="qty"><button data-act="qty" data-id="'+id+'" data-v="-1">−</button><span id="qty'+id+'">'+t.qty+'</span><button data-act="qty" data-id="'+id+'" data-v="1">+</button></div></div>';
+        h+='<div class="sq req">Verified</div>'+optGrid(fam(t).verify,t.verify,'verify',id,'verify')+'</div>';
+      }
+    }
+    h+=photos(t);
+  }else{
+    h+='<div class="q">What is its current status?</div>'+optGrid(s.st,t.status,'status',id,null);
+    if(t.status&&!GOOD[t.status]){
+      h+='<div class="fu"><div class="sq req">Why</div>'+optGrid(REASONS,t.reason,'reason',id,'reason');
+      if(t.reason==='Other')h+=txt('reasonOther',t,'Why is it not fully working?',validText,'Add a few words explaining why');
+      h+='</div>';
+    }
+    if(FLAG[t.status])h+='<div class="badge">'+ic('flag',12)+'Office follow-up will be flagged</div>';
+    if(photoMissing(t))h+='<div class="warn">A photo is required for “'+esc(t.status)+'”. <button class="link red" data-act="photo" data-id="'+id+'">'+ic('camera',17)+'Add photo</button></div>';
+    else if(PHOTO_REQ[t.status])h+=photos(t);
+  }
+  h+='<div class="pv"><span class="lbl">This will read:</span><span id="pv'+id+'-'+i+'">'+pvHtml(SENT[i](t))+'</span></div>';
+  h+=detailBox(t,i);
+  h+='<div><button class="btn sm" id="cont'+id+'" data-act="cont" data-id="'+id+'" data-v="'+i+'"'+(canCont(t,i)?'':' disabled')+'>'+(i===0?'Confirm':'Continue')+'</button></div>';
+  return h+'</div>';
+}
+function systemPicker(t,inSheet){
+  var site=SYSTEMS.filter(function(s){return SITE.systems.indexOf(s.k)>=0;}),other=SYSTEMS.filter(function(s){return SITE.systems.indexOf(s.k)<0;});
+  var g=t.guess?devByName(t.guess):null,gs=g?g.sys[0]:null;
+  var mk=function(arr){return arr.map(function(s){return [s.k,s.n,s.k===gs&&!t.sys?' sug':''];});};
+  var h='';
+  if(gs&&!t.sys)h+='<div class="hintbox">Suggested from your description: <b>'+esc(sysName(gs))+'</b> (matched “'+esc(g.sn)+'”)</div>';
+  h+='<div class="sq grp">At this site</div>'+grid(mk(site),t.sys,'pick_sys',t.id);
+  h+='<div class="sq grp">Other systems</div>'+grid(mk(other),t.sys,'pick_sys',t.id);
+  h+='<div class="sq grp">Service type</div>'+grid(SVC_LIST.map(function(s){return [s,s];}),t.svc,'pick_svc',t.id);
+  return h;
+}
+function badgeRow(t){
+  return '<div class="badges"><button class="bdg" data-act="info" data-id="'+t.id+'" id="bdg'+t.id+'">'+esc([sysName(t.sys),t.svc,t.issue].filter(Boolean).join(' · '))+' <span class="i">'+ic('info',15)+'</span></button><button class="link sm" data-act="chgsys" data-id="'+t.id+'">Wrong system? Change</button></div>';
+}
+function taskScreen(t,idx){
+  var comp=taskComplete(t),s=svc(t),h='<div class="card'+(comp?' done':'')+'"><div class="ch"><div class="num">'+(comp?ic('check',16,3):idx+1)+'</div><div class="t">'+esc(t.title)+(t.added?'<span class="tag">Added by tech</span>':'')+'<small>Task '+(idx+1)+'</small></div><div class="prog">'+(t.sys?doneCount(t)+'/4':'')+'</div></div>';
+  if(!t.sys){
+    h+='<div class="step open"><div class="lbl">First · Which system?</div><div class="q">Which system is this task on?</div>'+systemPicker(t)+'</div>';
+    if(t.added)h+='<div class="step"><button class="link red" data-act="deltask" data-id="'+t.id+'">Delete this task</button></div>';
+    return h+'</div>';
+  }
+  h+='<div class="step">'+badgeRow(t)+'</div>';
+  var LBL=['Checked','A) Found',s.fixLbl,'C) Status'];
+  for(var i=0;i<4;i++){
+    if(i===t.cur)h+=stepOpen(t,i);
+    else if(stepDone(t,i))h+='<div class="step sum" data-act="edit" data-id="'+t.id+'" data-v="'+i+'"><span class="lbl">'+esc(LBL[i])+'</span><span class="v'+(i===2&&t.fixedAuto?' auto':'')+'"><span class="ok">'+ic('check',14,3)+'</span>'+esc(SENT[i](t))+'</span><span class="ed">Edit</span></div>';
+    else h+='<div class="step lock">'+esc(LBL[i])+' · waiting</div>';
+  }
+  if(t.cur!==3&&photoMissing(t))h+='<div class="step"><div class="warn" style="margin:0">A photo is required for “'+esc(t.status)+'”. <button class="link red" data-act="photo" data-id="'+t.id+'">'+ic('camera',17)+'Add photo</button></div></div>';
+  if(t.added)h+='<div class="step"><button class="link red" data-act="deltask" data-id="'+t.id+'">Delete this task</button></div>';
+  return h+'</div>';
+}
+function moreScreen(){
+  var na=S.tasks.filter(function(t){return !t.added;}).length;
+  var h='<div class="sec"><h3>Assigned tasks done</h3><p>All '+na+' assigned tasks are filled in. Did you check anything else on this visit?</p>';
+  h+=S.tasks.map(function(t,i){return '<div class="mini"><div class="num">'+(taskComplete(t)?ic('check',13,3):i+1)+'</div><span>'+esc((t.sys?sysName(t.sys)+' – ':'')+t.title)+(t.added?' <span class="tag">Added</span>':'')+'</span></div>';}).join('')+'</div>';
+  if(S.adding){
+    var bad=S.addText.trim()&&!validText(S.addText);
+    h+='<div class="sec"><div class="lbl">Add task '+(S.tasks.length+1)+'</div><input type="text" id="addIn" data-in="addText" data-val="validText" data-msg="Add a few words describing what you checked" placeholder="What did you check?" value="'+esc(S.addText)+'"'+(bad?' class="bad"':'')+'><div class="err" id="e-addText">'+(bad?'Add a few words describing what you checked':'')+'</div><div class="row"><button class="btn ghost" data-act="addCancel">Cancel</button><button class="btn" id="addSave" data-act="addSave"'+(validText(S.addText)?'':' disabled')+'>Start task</button></div><p style="font-size:12px">Next you pick the system; then it gets the same Checked → Found → Fixed → Status screen.</p></div>';
+  }else h+='<button class="addbtn" data-act="add">+ Add task</button>';
+  return h;
+}
+function reviewScreen(){
+  var h='<div class="sec" style="padding:10px 14px"><h3>Review &amp; complete</h3><p>Tap a task to edit it.</p></div>';
+  h+=S.tasks.map(function(t,i){
+    var c=taskComplete(t),u=linked(t);
+    return '<div class="rv'+(c?'':' bad')+'" data-act="goto" data-v="'+i+'" id="rv'+t.id+'"><div class="h"><div class="num" style="background:'+(c?'var(--green)':'var(--red)')+';color:#fff">'+(c?ic('check',13,3):'!')+'</div><span class="t">'+(i+1)+') '+esc(t.title)+(t.added?' <span class="tag">Added</span>':'')+'<small>'+esc([sysName(t.sys),t.svc].filter(Boolean).join(' · '))+(u?' · '+esc(dev(t).sn+', '+unitWhere(u)):t.newUnit?' · new unit':'')+'</small></span><span class="ed">Edit</span></div>'+
+      (c?'<ol><li><b>A)</b> '+esc(foundS(t))+'</li><li><b>B)</b> '+esc(fixedS(t))+'</li><li><b>C)</b> '+esc(statusS(t))+'</li></ol>':'<ol><li style="color:var(--red)">Needs: '+esc(needs(t).join(', '))+'</li></ol>')+
+      (FLAG[t.status]&&c?'<div style="padding-left:32px"><span class="badge" style="margin-top:4px">'+ic('flag',12)+'Office follow-up</span></div>':'')+'</div>';
+  }).join('');
+  h+='<div class="sec"><h3>Tech notes (optional)</h3><textarea id="notes" data-in="notes" rows="3" placeholder="Anything else the office should know">'+esc(S.notes)+'</textarea></div>';
+  h+='<div class="sec"><h3>Completion notes preview</h3><div style="font-size:12px;color:var(--grey)">Built automatically – every tech’s notes read the same way</div><div class="notes" id="preview"></div></div>';
+  return h;
+}
+function flagLine(){var f=S.tasks.map(function(t,i){return FLAG[t.status]?'Task '+(i+1)+' ('+t.status+')':null;}).filter(Boolean);return f.length?'<div class="badge">'+ic('flag',12)+'Office follow-up flagged: '+esc(f.join(', '))+'</div>':'';}
+function savedLines(){
+  return S.tasks.map(function(t){var d=dev(t);if(!d)return '';var u=linked(t);
+    if(u)return '<li><b>'+esc(d.sn)+' ('+esc(unitWhere(u))+')</b> – visit added; now '+(u.hist.length+1)+' visits on record</li>';
+    return '<li><b>'+esc(d.sn)+' ('+esc(whereS(t))+')</b> – new unit record created; history starts with this visit</li>';}).join('');
+}
+
+/* ---------- sheets ---------- */
+function sheetHtml(){
+  var sh=S.sheet;if(!sh)return '';
+  var t=sh.tid?T(sh.tid):null,h='<div class="shade" data-act="closesheet"></div><div class="sheet" id="sheet"><div class="grab"></div>';
+  if(sh.kind==='info'){
+    h+='<h3>Where the options come from</h3><p>The choices on this task come from the <b>'+esc(sysName(t.sys))+'</b> system on record for '+esc(SITE.name)+', the <b>'+esc(t.svc)+'</b> service type, and the issue'+(t.issue?' (<b>'+esc(t.issue)+'</b>)':'')+', which puts the most likely answers first.</p><p>Once you pick a device, the conditions, causes and fixes follow that device.</p><p>The office edits these lists in <b>Settings → Task options</b>.</p><button class="btn" style="width:100%" data-act="closesheet">Got it</button>';
+  }else if(sh.kind==='system'){
+    h+='<h3>Change system / service</h3><p>Changing the system clears this task’s Found and Fixed answers.</p>'+systemPicker(t,true)+'<button class="btn ghost" style="width:100%" data-act="closesheet">Cancel</button>';
+  }else if(sh.kind==='hist'){
+    var u=linked(t),r=repeatInfo(t),hs=u.hist.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+    h+='<h3>Past service · '+esc(dev(t).sn)+'</h3><p>'+esc(unitWhere(u))+' · installed '+u.inst+' · '+hs.length+' visits</p>'+(r?'<span class="rep">Repeat: '+esc(r.word)+' '+r.n+'× in 12 mo'+(r.incl?' (incl. today)':'')+'</span>':'');
+    h+=hs.map(function(v){var dt=new Date(v.date+'T12:00:00');return '<div class="visit"><div class="vh">'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+esc(v.tech)+' · Ticket '+esc(v.ticket)+'</div><div class="n2">A) Found: '+esc(v.f)+'</div><div class="n2">B) Fixed: '+esc(v.x)+'</div><div class="n2">C) Status: '+esc(v.s)+'</div></div>';}).join('');
+    h+='<button class="btn" style="width:100%" data-act="closesheet">Close</button>';
+  }else{
+    var title={device:'All device types',cond:'All conditions',cause:'All causes',fix:'All fixes',verify:'All verifications',reason:'All reasons',loc:'All site locations',zone:'Zones on record'}[sh.field];
+    h+='<h3>'+title+'</h3><input type="search" class="srch" id="sheetQ" data-in="sheetQ" placeholder="Search…" value="'+esc(sh.q||'')+'" autocomplete="off"><div id="sheetList">'+sheetList()+'</div><button class="btn ghost" style="width:100%" data-act="closesheet">Close</button>';
+  }
+  return h+'</div>';
+}
+function sheetGroups(t,f){
+  var all=function(k){var a=[];Object.keys(FAM).forEach(function(n){FAM[n][k].forEach(function(x){if(a.indexOf(x)<0)a.push(x);});});return a;};
+  var rest=function(a,b){return b.filter(function(x){return a.indexOf(x)<0;});};
+  var dname=dev(t)?dev(t).sn:'';
+  if(f==='cond'){var m=condRanked(t);return [['Most likely for '+dname,m],['Other conditions',rest(m,Object.keys(CP))],['',['Other']]];}
+  if(f==='cause'){var c=fam(t).cause;return [['Common for '+dname,c],['Other causes',rest(c,all('cause'))],['',['Other']]];}
+  if(f==='fix'){var x=fixList(t);var allf=all('fix');Object.keys(SVC).forEach(function(k){(SVC[k].fixes||[]).forEach(function(v){if(allf.indexOf(v)<0)allf.push(v);});});return [['Common for '+dname,x],['Other fixes',rest(x,allf)],['',['Other']]];}
+  if(f==='verify'){var v=fam(t).verify;return [['For '+dname,v],['Other',rest(v,Object.keys(VFP))]];}
+  if(f==='reason')return [['Reasons',REASONS],['',['Other']]];
+  if(f==='loc'){var sl=[];SITE.units.forEach(function(u){if(u.sys===t.sys&&sl.indexOf(u.loc)<0)sl.push(u.loc);});return [[sysName(t.sys)+' equipment locations',sl],['Other site locations',rest(sl,siteLocs())],['',['Other']]];}
+  if(f==='zone'){var z=zonesFor(t);return [['Zones',z]];}
+  return [];
+}
+function sheetList(){
+  var sh=S.sheet,t=T(sh.tid),q=(sh.q||'').toLowerCase().trim(),h='';
+  if(sh.field==='device'){
+    if(q)return devGroups(searchDevices(t,q),t,sh.q.trim(),'device');
+    CATS.forEach(function(c){var ds=DEVICES.filter(function(d){return d.cat===c;});h+='<div class="sq grp">'+esc(c)+' ('+ds.length+')</div>'+grid(ds.map(function(d){return [d.n,d.n];}),t.device,'device',t.id);});
+    return h;
+  }
+  var act={cond:'cond',cause:'cause',fix:'fix',verify:'verify',reason:'reason',loc:'nuloc',zone:'nuzone'}[sh.field];
+  var cur={cond:t.cond,cause:t.cause,fix:t.fix,verify:t.verify,reason:t.reason,loc:t.newUnit&&t.newUnit.loc,zone:t.newUnit&&t.newUnit.zone}[sh.field];
+  sheetGroups(t,sh.field).forEach(function(g){
+    var items=g[1].filter(function(v){return !q||v.toLowerCase().indexOf(q)>=0||(v==='Other'&&'other'.indexOf(q)===0);});
+    if(!items.length)return;
+    if(g[0])h+='<div class="sq grp">'+esc(g[0])+'</div>';
+    h+=grid(items.map(function(v){return [v,v==='Other'?'Other (describe)…':v];}),cur,act,t.id);
+  });
+  return h||'<div class="sq">Nothing matches “'+esc(sh.q)+'”. Pick Other to describe it.</div>'+grid([['Other','Other (describe)…']],null,act,t.id);
+}
+
+/* ---------- render ---------- */
+function render(){
+  var app=document.getElementById('app'),nav=document.getElementById('nav'),sw=document.getElementById('sheetWrap'),h='',n='';
+  if(S.done){
+    app.innerHTML='<div class="succ"><div class="big">'+ic('check',38,3)+'</div><h2>Job completed</h2><div class="toastWrap"><div class="toast" role="status">Saved to equipment history</div></div><p>Ticket #10482 · '+esc(SITE.name)+'</p>'+flagLine()+'<div class="saved"><b>Saved to equipment history</b><ul>'+savedLines()+'</ul></div><div class="notes" id="finalNotes">'+notesHtml()+'</div><button class="btn" data-act="reset">Reset demo</button></div>';
+    nav.style.display='none';sw.innerHTML='';sw.className='';updateHeader();return;
+  }
+  nav.style.display='';
+  if(S.screen==='task'){
+    var t=S.tasks[S.idx],last=S.idx===S.tasks.length-1;
+    h=taskScreen(t,S.idx);
+    n='<div class="row"><button class="btn ghost" data-act="back"'+(S.idx===0&&!S.fromReview?' disabled':'')+'>Back</button><button class="btn" id="nextBtn" data-act="next">'+(S.fromReview?'Back to review':last?'Next: add or review':'Next task')+'</button></div><div class="hint" id="navHint"></div>';
+  }else if(S.screen==='more'){
+    h=moreScreen();
+    n='<div class="row"><button class="btn ghost" data-act="back">Back</button><button class="btn" id="reviewBtn" data-act="review">Review &amp; complete</button></div>';
+  }else{
+    h=reviewScreen();
+    n='<div id="needBox"></div><div class="row"><button class="btn ghost" data-act="back">Back</button><button class="complete" id="completeBtn" data-act="complete">Complete job</button></div>';
+  }
+  h+='<div class="foot"><button class="link" data-act="reset">Reset demo</button></div>';
+  app.innerHTML=h;nav.innerHTML=n;
+  sw.innerHTML=sheetHtml();sw.className=S.sheet?'open':'';
+  if(S.screen==='more'&&S.adding){var a=document.getElementById('addIn');a.focus();a.setSelectionRange(a.value.length,a.value.length);}
+  if(S.focus){var f=document.getElementById(S.focus);if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length);}S.focus=null;}
+  refresh();
+}
+function updateHeader(){
+  var p=document.getElementById('hdrProg'),bar=document.getElementById('hdrBar'),hb=document.getElementById('hdrBack'),pc=document.getElementById('hdrCount');
+  p.textContent=S.done?'Completed':S.screen==='task'?'Task '+(S.idx+1)+' of '+S.tasks.length:S.screen==='more'?'Add or review':'Review';
+  var nd=S.tasks.filter(taskComplete).length;pc.textContent=S.done?'All done':nd+' of '+S.tasks.length+' tasks done';
+  hb.disabled=S.done||(S.screen==='task'&&S.idx===0&&!S.fromReview);hb.style.visibility=S.done?'hidden':'visible';
+  bar.innerHTML=S.tasks.map(function(t,i){return '<i class="'+(taskComplete(t)?'done ':'')+(S.screen==='task'&&i===S.idx&&!S.done?'cur':'')+'"></i>';}).join('');
+}
+function refresh(){
+  updateHeader();if(S.done)return;
+  if(S.screen==='task'){
+    var t=S.tasks[S.idx];
+    if(t.sys&&t.cur>=0){var pv=document.getElementById('pv'+t.id+'-'+t.cur);if(pv)pv.innerHTML=pvHtml(SENT[t.cur](t));var c=document.getElementById('cont'+t.id);if(c)c.disabled=!canCont(t,t.cur);}
+    var nb=document.getElementById('nextBtn'),hint=document.getElementById('navHint'),ok=taskComplete(t);
+    nb.disabled=!ok;hint.className='hint'+(ok?' okh':'');hint.textContent=ok?'Task '+(S.idx+1)+' complete':'Still needed: '+needs(t).join(', ');
+  }else if(S.screen==='more'){var as=document.getElementById('addSave');if(as)as.disabled=!validText(S.addText);}
+  else{
+    document.getElementById('preview').innerHTML=notesHtml();
+    document.getElementById('completeBtn').disabled=!allComplete();
+    var bad=S.tasks.map(function(t,i){return taskComplete(t)?null:'Task '+(i+1);}).filter(Boolean);
+    document.getElementById('needBox').innerHTML=bad.length?'<div class="need">Finish '+esc(bad.join(', '))+' before completing – tap it above.</div>':'';
+  }
+}
+
+/* ---------- actions ---------- */
+function T(id){id=+id;for(var i=0;i<S.tasks.length;i++)if(S.tasks[i].id===id)return S.tasks[i];}
+function top(){var a=document.getElementById('app');if(a)a.scrollTop=0;}
+function clearFound(t){t.cond='';t.condOther='';t.cause='';t.causeOther='';clearFix(t);}
+function clearFix(t){t.fix='';t.fixOther='';t.part='';t.qty=1;t.verify='';t.fixedAuto=false;}
+var A={
+  cont:function(t,v){var i=+v;if(!canCont(t,i))return 'skip';if(i===0)t.confirmed=true;t.showD[i]=!!t.d[i];t.cur=firstOpen(t);},
+  edit:function(t,v){t.cur=+v;},
+  showd:function(t,v){t.showD[+v]=true;},
+  info:function(t){S.sheet={kind:'info',tid:t.id};},
+  chgsys:function(t){S.sheet={kind:'system',tid:t.id};},
+  pick_sys:function(t,v){var was=t.sys;t.sys=v;S.sheet=null;
+    if(!was){var g=t.guess?devByName(t.guess):null;t.cur=0;}
+    else if(was!==v){t.device='';t.unitId=null;t.newUnit=null;t.prelinked=false;t.issue=t.issue;clearFound(t);if(t.cur>1||t.cur<0)t.cur=t.confirmed?1:0;}},
+  pick_svc:function(t,v){if(t.svc===v){S.sheet=null;return;}t.svc=v;clearFix(t);t.status='';t.reason='';if(t.cond==='NONE')t.fixedAuto=true;S.sheet=null;if(t.cur>2||t.cur<0)t.cur=firstOpen(t);},
+  more:function(t,v){S.sheet={kind:'opt',field:v,tid:t.id,q:''};S.focus='sheetQ';},
+  closesheet:function(){S.sheet=null;},
+  hist:function(t){S.sheet={kind:'hist',tid:t.id};},
+  device:function(t,v){var ch=t.device!==v;t.device=v;t.newDevice='';t.pickDev=false;t.devQ='';S.sheet=null;if(ch){t.unitId=null;t.newUnit=null;t.prelinked=false;clearFound(t);}
+    var us=unitsFor(t);if(ch&&!us.length)t.newUnit={loc:'',locOther:'',zone:''};},
+  newdev:function(t){var q=(S.sheet&&S.sheet.q)||t.devQ;t.device='__new';t.newDevice=q.trim();t.pickDev=false;t.devQ='';t.unitId=null;t.prelinked=false;t.newUnit={loc:'',locOther:'',zone:''};clearFound(t);S.sheet=null;},
+  chgdev:function(t){t.pickDev=true;t.devQ='';if(t.unitId||t.newUnit){/* go back to unit choice first if device kept */}S.focus='devq'+t.id;},
+  cancelpick:function(t){t.pickDev=false;t.devQ='';},
+  unit:function(t,v){t.unitId=v;t.newUnit=null;},
+  newunit:function(t){t.unitId=null;t.newUnit={loc:'',locOther:'',zone:''};},
+  nuloc:function(t,v){t.newUnit.loc=v;S.sheet=null;},
+  nuzone:function(t,v){t.newUnit.zone=v;S.sheet=null;},
+  cond:function(t,v){var wasNone=t.cond==='NONE';t.cond=v;S.sheet=null;
+    if(v==='NONE'){t.cause='';if(!t.fix)t.fixedAuto=true;}else if(wasNone&&t.fixedAuto)t.fixedAuto=false;},
+  cause:function(t,v){t.cause=v;S.sheet=null;},
+  norepair:function(t){t.fixedAuto=!t.fixedAuto;if(t.fixedAuto){t.fix='';t.verify='';}},
+  fix:function(t,v){t.fix=v;S.sheet=null;if(/^Replaced/.test(v))t.part=partDefault(v,t);},
+  qty:function(t,v){t.qty=Math.max(1,t.qty+(+v));},
+  verify:function(t,v){t.verify=v;S.sheet=null;},
+  status:function(t,v){t.status=v;if(GOOD[v])t.reason='';},
+  reason:function(t,v){t.reason=v;S.sheet=null;},
+  photo:function(t){t.photos++;},
+  delphoto:function(t){t.photos=Math.max(0,t.photos-1);},
+  deltask:function(t){if(!confirm('Delete task “'+t.title+'”?'))return 'skip';var i=S.tasks.indexOf(t);S.tasks.splice(i,1);S.screen=S.fromReview?'review':'more';S.fromReview=false;S.idx=Math.max(0,i-1);top();},
+  next:function(){var t=S.tasks[S.idx];if(!taskComplete(t))return 'skip';if(S.fromReview){S.screen='review';S.fromReview=false;}else if(S.idx<S.tasks.length-1)S.idx++;else{S.screen='more';S.adding=false;}top();},
+  back:function(){if(S.screen==='task'){if(S.fromReview){S.screen='review';S.fromReview=false;}else if(S.idx>0)S.idx--;else return 'skip';}else if(S.screen==='more'){S.screen='task';S.idx=S.tasks.length-1;}else S.screen='more';top();},
+  add:function(){S.adding=true;S.addText='';},
+  addCancel:function(){S.adding=false;},
+  addSave:function(){if(!validText(S.addText))return 'skip';var g=guessDevice(S.addText);S.tasks.push(newTask({title:S.addText.trim(),sys:'',svc:'Service',guess:g?g.n:null},true));S.adding=false;S.screen='task';S.idx=S.tasks.length-1;S.fromReview=false;top();},
+  review:function(){S.screen='review';S.adding=false;top();},
+  goto:function(t,v){S.idx=+v;S.screen='task';S.fromReview=true;var tk=S.tasks[S.idx];tk.cur=firstOpen(tk);top();},
+  reset:function(){reset();return 'skip';},
+  complete:function(){if(!allComplete())return 'skip';S.done=true;top();}
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  e.stopPropagation();
+  var act=b.getAttribute('data-act'),id=b.getAttribute('data-id'),v=b.getAttribute('data-v');
+  var sc=document.getElementById('app'),keepY=sc.scrollTop,r=A[act](id?T(id):null,v);
+  if(r!=='skip'){render();if(['next','back','review','goto','addSave','deltask','complete','reset'].indexOf(act)<0)sc.scrollTop=keepY;}
+});
+var VAL={validText:validText,shortOk:shortOk};
+document.addEventListener('input',function(e){
+  var k=e.target.getAttribute('data-in');if(!k)return;
+  var id=e.target.getAttribute('data-id'),val=e.target.value;
+  if(k==='sheetQ'){S.sheet.q=val;document.getElementById('sheetList').innerHTML=sheetList();return;}
+  if(id){var t=T(id);
+    if(k==='devQ'){t.devQ=val;document.getElementById('devres'+id).innerHTML=devResults(t);return;}
+    if(/^d\d$/.test(k)){t.d[+k[1]]=val;var okd=detailOk(val);e.target.classList.toggle('bad',!okd);document.getElementById('e-'+k+id).textContent=okd?'':'Add a few words, or leave it blank';}
+    else if(k.indexOf('nu.')===0)t.newUnit[k.slice(3)]=val;
+    else t[k]=val;}
+  else S[k]=val;
+  var vn=e.target.getAttribute('data-val');
+  if(vn){var ok=!val.trim()||VAL[vn](val);e.target.classList.toggle('bad',!ok);var er=document.getElementById('e-'+k+(id||''));if(er)er.textContent=ok?'':e.target.getAttribute('data-msg');}
+  refresh();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='addIn'&&validText(S.addText)){A.addSave();render();}});
+window.VT={state:function(){return S;},notes:notesText,devices:DEVICES,search:function(q,sys){return searchDevices({sys:sys||'fire'},q);}};
+document.getElementById('hdrBack').innerHTML=ic('backarrow',18,2.4);
+reset();
+
+})();
+</script>
+</body>
+</html>
