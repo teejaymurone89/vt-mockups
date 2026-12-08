@@ -225,15 +225,15 @@ A **merged** system (`merged_into_id` set) is left out of the record and its dev
 **Which pages (rev 2, G8):** `site_walk_rules` and `site_walk_systems` come on **every** pull response, including each `has_more` page, like `ticket_options` and `access` today. Within one pull they are identical unless an Admin saves mid-pull. **The phone keeps the one from the newest response** and snapshots it at walk start. A walk in progress keeps its snapshot. Lists hold ACTIVE entries only; archived ones are dropped from the list but still accepted on push (G2).
 
 **Point types (rev 2, G8):** a `point_types` member, keyed by `system_type_key`, list of `{key, label}`. The phone sends the **label** as `points.type` (varchar 255, no schema change):
-- `fire_alarm` (17): smoke_detector, heat_detector, duct_detector, beam_detector, pull_station, horn_strobe, strobe, speaker, speaker_strobe, waterflow_switch, tamper_switch, monitor_module, control_module, relay, co_detector, annunciator, nac_power_supply
-- `intrusion` (10): door_contact, window_contact, motion, glass_break, keypad, siren, panic, water, temperature, overhead_door
-- `access_control` (7): card_reader, door_controller, strike, mag_lock, rex, door_position, power_supply
-- `video` (7): dome, bullet, ptz, nvr, encoder, poe_switch, monitor
-- `nurse_call` (7): pillow_speaker, patient_station, pull_cord, dome_light, staff_station, master_station, code_blue
-- `intercom` (3): door_station, video_door_station, intercom_master_station
+- `fire_alarm` (17): smoke_detector (Smoke detector), heat_detector (Heat detector), duct_detector (Duct detector), beam_detector (Beam detector), pull_station (Pull station), horn_strobe (Horn/strobe), strobe (Strobe), speaker (Speaker), speaker_strobe (Speaker/strobe), waterflow_switch (Waterflow switch), tamper_switch (Tamper switch), monitor_module (Monitor module), control_module (Control module), relay (Relay), co_detector (CO detector), annunciator (Annunciator), nac_power_supply (NAC power supply)
+- `intrusion` (10): door_contact (Door contact), window_contact (Window contact), motion_detector (Motion detector), glass_break (Glass break), keypad (Keypad), siren (Siren), panic_button (Panic button), water_flood_sensor (Water/flood sensor), temperature_sensor (Temperature sensor), overhead_door_contact (Overhead door contact)
+- `access_control` (7): card_reader (Card reader), door_controller (Door controller), electric_strike (Electric strike), mag_lock (Mag lock), rex (REX), door_position_switch (Door position switch), access_power_supply (Access power supply)
+- `video` (7): camera_dome (Camera dome), camera_bullet (Camera bullet), camera_ptz (Camera PTZ), nvr_recorder (NVR/recorder), encoder (Encoder), poe_switch (PoE switch), monitor (Monitor)
+- `nurse_call` (7): pillow_speaker (Pillow speaker), patient_station (Patient station), pull_cord_bath_station (Pull cord/bath station), dome_light (Dome light), staff_station (Staff station), master_station (Master station), code_blue_station (Code blue station)
+- `intercom` (3): door_station (Door station), video_door_station (Video door station), intercom_master_station (Master station)
 - `other` and every company type: `[]` with `point_types_free_text: ["other", <company keys>]`. The tech types the type (1-255)
 
-Labels are the spec 4.4 words in title case ("Horn/strobe", "PoE switch", "REX", "CO detector"). B1 ships them as a code constant plus a JSON fixture, so T1 copies them byte for byte.
+Each entry is `key (label)`. Keys, labels, order and counts are B1's, from the office fixture `tests/Fixtures/site_walk_systems/point_types.json` at `teejaymurone89/veratracks-v2` `7f01896af5706aa1afbf6f852e32ea181c7f1cdd` (B1's code constant `app/TechSync/SiteWalkSystems.php` `POINT_TYPES`), which is the phone's `src/walkV2/pointTypes.config.ts` (`WALK_POINT_TYPE_CONFIG`) plus Intercom's 3. If this list and the fixture ever differ, the fixture wins. T1 copies them byte for byte.
 
 ### 3.3 Photo items and `photo_status`
 
@@ -389,6 +389,8 @@ Rev 2 status: VT Realtime accepted O1-O11. **Pip's ruling is still needed on all
 | O4 / O11 notes | Folded into s9 | s9 |
 
 **Rev 2 addendum (Dec 7, Pip's order, after the rev 2 acceptance):** added the `walk_already_finished` conflict (a second finish of an already-finished walk from a different user or site; nothing written, original finish stands, final for the phone) to s2.7 and s2.8. No other change.
+
+**Rev 2 addendum (Dec 8, Pip's 6:35 AM PT order, roll-call ts 1796740453.554299):** s3.2 point types now match B1's fixture `tests/Fixtures/site_walk_systems/point_types.json` (office `7f01896a`) in order, count, keys and labels for every system. Fire's 17 keys came first (vt-mockups #1, `e4a0e474`). This amendment renames the intrusion, access_control, video and nurse_call keys to B1's, adds the labels to every list, and points the label source at the fixture and the phone config instead of spec 4.4. No other change.
 
 **Rev 1 (10:57 AM PT Dec 7):** first version, ts 1796669861.629759.
 
