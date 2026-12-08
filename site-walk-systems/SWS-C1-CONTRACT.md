@@ -174,6 +174,7 @@ New `RoleCatalog::FLAGS` entries, edited in the existing Role permissions editor
 - ON, a user without `siteEquipment.create` gets `conflict permission_denied <entity>` (with `detail: "siteEquipment.create"`) on `systems.add`, `devices.add`, `zones.add`, `points.add`, `equipment_photos.add`, `site_walks.finish`. OFF: today's behavior (no new check).
 - `editExisting` and `delete` are **stored but read by nothing in v1** (Q3). The existing `zones.update` / `points.update` (`zone_point_edit`) and `systems.update` / `devices.update` are unchanged. There is **no tech delete op** and none is added.
 - The pull's `site_walk_rules.can_create` carries the user's value so the phone hides Add system.
+- `site_walks.finish` has one more refusal that is not a permission refusal: `conflict walk_already_finished` (2.8). It comes after this gate, so a user without `siteEquipment.create` still gets `permission_denied`.
 
 ### 2.8 `site_walks.finish` (new op, small)
 
@@ -182,6 +183,9 @@ Keys: `client_uuid`, `walk_client_uuid`, `site_id`, `ticket_id` (optional; G3 ap
 - Rules: site and ticket in scope (as 2.1). OFF: `conflict feature_off` (2.0).
 - Writes one `site_walks` row (4.4; replay by `client_uuid`), **one** summary `sites` activity line, and an in-app alert (5.7). **No ticket note in v1** (see O5).
 - Records are already live. Finish is not required for them to exist, and the server never refuses a finish for missing photos.
+- **`conflict walk_already_finished`**: a second finish of a walk that is already finished, arriving from a different user or for a different site than the finish on record (the walk is found by `walk_client_uuid`, 4.4). Nothing is written: no `site_walks` row, no activity line, no alert. The original finish stands. The same user and site sending the same walk again is a replay and acks as today (replay by `client_uuid`).
+  - **Office:** nothing to apply. There is no office action or screen for it.
+  - **Phone:** final, **not retryable**. It is a finish that stands, not a failure: the phone drops the queued finish and does not retry or show an error.
 
 ### 2.9 Merged systems in the queue (rev 2, G5)
 
@@ -383,6 +387,8 @@ Rev 2 status: VT Realtime accepted O1-O11. **Pip's ruling is still needed on all
 | Q points pull base shape | Written out from `SitePresenter::point` | s3.1 |
 | Q finish vs submit | = G10 | s10 |
 | O4 / O11 notes | Folded into s9 | s9 |
+
+**Rev 2 addendum (Dec 7, Pip's order, after the rev 2 acceptance):** added the `walk_already_finished` conflict (a second finish of an already-finished walk from a different user or site; nothing written, original finish stands, final for the phone) to s2.7 and s2.8. No other change.
 
 **Rev 1 (10:57 AM PT Dec 7):** first version, ts 1796669861.629759.
 
