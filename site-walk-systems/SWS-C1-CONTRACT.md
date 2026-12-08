@@ -225,7 +225,7 @@ A **merged** system (`merged_into_id` set) is left out of the record and its dev
 **Which pages (rev 2, G8):** `site_walk_rules` and `site_walk_systems` come on **every** pull response, including each `has_more` page, like `ticket_options` and `access` today. Within one pull they are identical unless an Admin saves mid-pull. **The phone keeps the one from the newest response** and snapshots it at walk start. A walk in progress keeps its snapshot. Lists hold ACTIVE entries only; archived ones are dropped from the list but still accepted on push (G2).
 
 **Point types (rev 2, G8):** a `point_types` member, keyed by `system_type_key`, list of `{key, label}`. The phone sends the **label** as `points.type` (varchar 255, no schema change):
-- `fire_alarm` (14): smoke, heat, pull, duct, beam, waterflow, tamper, monitor_module, control_module, relay, co, horn_strobe, speaker_strobe, annunciator
+- `fire_alarm` (17): smoke_detector, heat_detector, duct_detector, beam_detector, pull_station, horn_strobe, strobe, speaker, speaker_strobe, waterflow_switch, tamper_switch, monitor_module, control_module, relay, co_detector, annunciator, nac_power_supply
 - `intrusion` (10): door_contact, window_contact, motion, glass_break, keypad, siren, panic, water, temperature, overhead_door
 - `access_control` (7): card_reader, door_controller, strike, mag_lock, rex, door_position, power_supply
 - `video` (7): dome, bullet, ptz, nvr, encoder, poe_switch, monitor
@@ -233,7 +233,7 @@ A **merged** system (`merged_into_id` set) is left out of the record and its dev
 - `intercom` (3): door_station, video_door_station, intercom_master_station
 - `other` and every company type: `[]` with `point_types_free_text: ["other", <company keys>]`. The tech types the type (1-255)
 
-Labels are the spec 4.4 words in title case ("Horn/strobe", "PoE switch", "REX", "CO"). B1 ships them as a code constant plus a JSON fixture, so T1 copies them byte for byte.
+Labels are the spec 4.4 words in title case ("Horn/strobe", "PoE switch", "REX", "CO detector"). B1 ships them as a code constant plus a JSON fixture, so T1 copies them byte for byte.
 
 ### 3.3 Photo items and `photo_status`
 
