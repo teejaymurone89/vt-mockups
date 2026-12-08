@@ -303,7 +303,7 @@ New and changed ops (each in `TechPush.php`'s op-key table and dispatch, `:53-10
 | `equipment_units.add` | `site_id`, `system_id` or `system_client_uuid` (optional), `system_key`, `device_type_id` or `type_label`, `zone` (opt), `location`, plus the mutation's `client_uuid` | Copies `EquipmentPush`: scope `TechScope::siteIds()` (`not_assigned`), `client_uuid` replay returns the same row, `ClientUuidClash` → `client_uuid_taken`, one `sites` activity line (`Unit added: …`), runs inside the mutation transaction. A `type_label` that matches no ACTIVE or PENDING_REVIEW device type (case-insensitive) creates one (`source tech_new`, `PENDING_REVIEW`, family `generic`); a match reuses it. `location` must pass `shortOk` (not in `GuidedChips::BARE`). Returns the new id the way `devices.add` does. |
 | `tasks.add` | `ticket_id`, `title`, `system_key` (opt), plus `client_uuid` | The tech must be assigned on the ticket (`TechScope`) with an open visit, else `not_assigned` / `no_visit`. Creates a `tasks` row, `source = visit`, `tech_id` = the user, `created_by_user_id`, `visit_id` = that visit, `client_uuid`. `title` needs ≥ 3 meaningful words (`GuidedChips::tooShort`-based). Replay by `client_uuid` is a no-op. |
 | `notes.add` with `guided.card` | `ticket_id`, `type: 'Resolution'`, `text` (the phone's rendered block), `guided: { card: {…}, edited? }` | Mutually exclusive with `guided.answers`. See the wire shape below. Replaces `GuidedNotePush` for this payload only; T03 payloads keep going to `GuidedNotePush`. |
-| `notes.add` (ticket-level, no task) | `ticket_id`, `type: 'Resolution'`, `text: 'Tech notes: …'` | The Review screen's `Tech notes`, sent as today's plain note op (main's `NotePush`), no `guided`. |
+| `notes.add` (ticket-level, no task) | `ticket_id`, `type: 'Discussion'`, `text: 'Tech notes: …'` | The Review screen's `Tech notes`, sent as today's plain note op (main's `NotePush`), no `guided`. **Discussion, not Resolution** (deliberate change, Pip's #534 ruling, Dec 7 2026): only the per-task card notes are Resolution notes. Keep the `Tech notes: ` prefix. Not part of the card save (`CardSave` / `task_card_saves_v1`, 4.4). |
 | `photos.attach` | unchanged (`parent_entity: 'tasks'`, `role: 'work'`) | The parent must be the task's **integer** id; for a task added on the phone the attach waits (4.3). |
 
 **Wire shape of `guided.card`** (validated by a new `TaskCardAnswers::normalize` that, like `GuidedAnswers::normalize`, **rejects unknown keys**; `v` is the version):
@@ -362,12 +362,13 @@ Queue order the phone must enforce (it sends in created order, `dependsOnFailedB
 | Office archives a phrase while the tech is mid-card | The card finishes with `snap`; the note keeps the old wording. |
 | Same card saved twice (retry) | Idempotent by `client_uuid`; one note, `saves` unchanged on a replay. |
 | Tech edits the preview text | `edited: true`; the office keeps the text as the note body, `found_text/fixed_text/status_text` stay the generated lines for history. |
+| A card save fails (its answers did not reach the office) | The phone shows title `Not saved to equipment history yet`, body `Your card answers weren't sent to the office. Let the office know.` (Pip's copy, #534 ruling, Dec 7 2026). |
 
 ### 4.4 Phone storage (tech)
 
 * Library: `meta` key `task_card_library_v1:<scope>` (`src/guidedNotes/phraseStore.ts` style: `{ records, library_version, pulled_at }`).
 * Units and history: two **new tables** `equipment_units` and `equipment_unit_history`, created with `CREATE TABLE IF NOT EXISTS` in `src/db/schema.ts` (no `LOCAL_SCHEMA_VERSION` bump; the `completion_drafts` comment at line 179 is the precedent). With the flag off nothing reads or writes them (they exist and stay empty).
-* Drafts: `task_card_drafts_v1:<scope>` in `meta` (all in-progress cards of a ticket, written on every change). Saves: `task_card_saves_v1:<scope>` (same role as `guided_note_saves_v1`, plus `ticket_id`, `task_id | task_client_uuid`, `unit_client_uuid`).
+* Drafts: `task_card_drafts_v1:<scope>` in `meta` (all in-progress cards of a ticket, written on every change). Saves: `task_card_saves_v1:<scope>` (same role as `guided_note_saves_v1`, plus `ticket_id`, `task_id | task_client_uuid`, `unit_client_uuid`). A card save (`CardSave`) holds only that task's `guided.card` note; the ticket-level `Tech notes` is **not** part of it and goes out as its own Discussion note (4.2, step 6 of 4.3).
 * Sanitizer (`src/db/sanitizer.ts`): the new pull-record cleaners, the `notes.add` guided key extension (`card`), the new ops' payload key lists, and the `card_*` task keys, all added only while the card flag is on (`entityAllowlist` pattern at `:462`, `notes.add` at `:838`).
 
 ---
@@ -391,7 +392,7 @@ For task number `n` (its position on the ticket, 1-based), the **plain-text bloc
 * A step that is not done shows `—` in the preview only; a push is refused unless every step is done.
 * **Add-detail sentences** are appended to their own step's sentence as ` {Capitalised text with a final period}` (`detail()`), for steps 1-4 (`d[0..3]`).
 * **Tech notes:** after all tasks, one blank line then `Tech notes: {text}` (only when non-empty).
-* Per-task storage: each task's Resolution `ticket_note` holds that task's block only; the ticket-level `Tech notes` is its own note. The Review preview and the success screen show all blocks joined by a newline, in task order, then the Tech notes line (that equals v4's `notesText()`).
+* Per-task storage: each task's Resolution `ticket_note` holds that task's block only; the ticket-level `Tech notes` is its own Discussion note (4.2). The Review preview and the success screen show all blocks joined by a newline, in task order, then the Tech notes line (that equals v4's `notesText()`).
 
 ### 5.2 Sentence rules (port of `app.js:115-166`)
 
@@ -539,7 +540,7 @@ Tests (Jest; plus the existing `npm run test:staging` run **against tenant 3 onl
 
 ## 9. Open questions (each has a default the builders use unless told otherwise)
 
-1. **One note per task, or one combined note per ticket?** T03 keeps one Resolution note per task updated in place; v4's preview shows all tasks together. *Default:* one Resolution note per task (its own `n)` block) plus a separate ticket-level `Tech notes` note; the Review and success screens show them joined, matching v4.
+1. **One note per task, or one combined note per ticket?** T03 keeps one Resolution note per task updated in place; v4's preview shows all tasks together. *Default:* one Resolution note per task (its own `n)` block) plus a separate ticket-level `Tech notes` Discussion note (4.2); the Review and success screens show them joined, matching v4.
 2. **Do tech-added tasks become real `tasks` rows?** *Default:* yes, via `tasks.add` (needed for the note's `task_id`, photos and unit history). The alternative (notes only, no task row) cannot take photos or appear on the ticket's task list.
 3. **Unit identity: new `equipment_units` or reuse `points` / `devices`?** `devices` are counts and `points` are panel programming rows, neither is one physical device. *Default:* new `equipment_units`, backfilled from `points` and individual `devices`, linked back by `point_id` / `device_id`.
 4. **How does a task arrive "linked from ticket"?** Nothing links a task to a device today. *Default:* new `tasks.equipment_unit_id`, filled only by the backfill rule (the ticket lists exactly one device that maps to exactly one unit); an office UI to set it is a later task.
