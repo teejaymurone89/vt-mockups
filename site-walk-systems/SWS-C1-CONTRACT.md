@@ -12,7 +12,7 @@ Rev 1: posted 10:57 AM PT (ts 1796669861.629759). Rev 2 answers VT Realtime's ph
 
 Rev 1: nobody had posted contract questions when it went out. Rev 2: VT Realtime accepts O1-O11 with two notes (O4, O11) and lists 10 gaps. All of them are folded in below.
 
-Words used below: **ON** means `SiteWalkSystems::enabledForClient()` is true, which is the flag on, the bound tenant listed and not tenant 2, the dependencies on (incl. `equipment_walk.v2_enabled`), and the phone's capability header present (section 1). **OFF** means anything else. With OFF, every request without SWS ops or keys gets main's response byte for byte. SWS ops and keys get `conflict feature_off` (2.0).
+Words used below: **ON** means `SiteWalkSystems::enabledForClient()` is true, which is the flag on, the bound tenant listed and not tenant 2, the dependencies on (incl. `equipment_walk.v2_enabled`), and the phone's capability header present (section 1). **OFF** means anything else. With OFF, every request without SWS ops or keys gets main's response byte for byte. SWS ops and keys get `rejected feature_off`, **retryable** (2.0).
 
 ---
 
@@ -43,7 +43,7 @@ Order of checks per mutation stays main's: unknown op, then `feature_off`, then 
 ### 2.0 Flag off between queue and send (rev 2, G9)
 
 - **The phone holds SWS rows** (any new op, or an add carrying an SWS-only key) and does not send them while its newest pull lacks `site_walk_systems: true`. It sends them when the key comes back. **Confirmed**: that is the intended behavior.
-- In a race (the flag flipped after the last pull), the server answers each SWS mutation with **`conflict feature_off`**, with `flag: "tech_sync.site_walk_systems"`. That covers the two new ops and any `systems/devices/zones/points.add` carrying a key from `SiteWalkSystems::PUSH_KEYS` (`system_type_key`, `system_type_label`, `panel_mfr_text`, `panel_model_text`, `monitored`, `monitoring_note`, `role`, `address`, `firmware`, `source`, `source_ticket_id`, `walk_client_uuid`, `rules_version`). This replaces rev 1's `unsupported_mutation` / `invalid_payload`, which were final and would lose an offline walk. Nothing is written, and the phone puts the row back on hold (it does not show a final error). The check runs before the payload is read, the same place as today's `feature_off`.
+- In a race (the flag flipped after the last pull), the server answers each SWS mutation with **`rejected feature_off`**, **retryable**, with `flag: "tech_sync.site_walk_systems"`. That covers the two new ops and any `systems/devices/zones/points.add` carrying a key from `SiteWalkSystems::PUSH_KEYS` (`system_type_key`, `system_type_label`, `panel_mfr_text`, `panel_model_text`, `monitored`, `monitoring_note`, `role`, `address`, `firmware`, `source`, `source_ticket_id`, `walk_client_uuid`, `rules_version`). This replaces rev 1's `unsupported_mutation` / `invalid_payload`, which were final and would lose an offline walk. Nothing is written, and the phone puts the row back on hold (it does not show a final error). The check runs before the payload is read, the same place as today's `feature_off`.
 - An add carrying **no** SWS key is main's op and is processed as main does.
 - Server-side, this is the only OFF behavior that differs from main, and it only applies to input no shipped build sends.
 
@@ -141,7 +141,7 @@ Keys: `client_uuid`, `subject_entity` (`systems` | `devices` | `zones` | `points
 
 | Case | Result |
 |---|---|
-| OFF | `conflict feature_off` (2.0); the phone holds the row |
+| OFF | `rejected feature_off`, **retryable** (2.0); the phone holds the row |
 | `subject_entity` not one of the four | `rejected unsupported_subject` |
 | both or neither of `subject_id` / `subject_client_uuid` | `invalid_payload` / `subject_id` |
 | `subject_client_uuid` not landed yet | `rejected parent_pending`, **retryable** |
@@ -180,7 +180,7 @@ New `RoleCatalog::FLAGS` entries, edited in the existing Role permissions editor
 
 Keys: `client_uuid`, `walk_client_uuid`, `site_id`, `ticket_id` (optional; G3 applies, so a bad one is dropped), `rules_version` (optional), `counts` (`{systems, devices, zones, points, photos, photos_pending, skipped}`, non-negative ints, max 10000 each).
 
-- Rules: site and ticket in scope (as 2.1). OFF: `conflict feature_off` (2.0).
+- Rules: site and ticket in scope (as 2.1). OFF: `rejected feature_off`, **retryable** (2.0).
 - Writes one `site_walks` row (4.4; replay by `client_uuid`), **one** summary `sites` activity line, and an in-app alert (5.7). **No ticket note in v1** (see O5).
 - Records are already live. Finish is not required for them to exist, and the server never refuses a finish for missing photos.
 - **`conflict walk_already_finished`**: a second finish of a walk that is already finished, arriving from a different user or for a different site than the finish on record (the walk is found by `walk_client_uuid`, 4.4). Nothing is written: no `site_walks` row, no activity line, no alert. The original finish stands. The same user and site sending the same walk again is a replay and acks as today (replay by `client_uuid`).
@@ -230,7 +230,7 @@ A **merged** system (`merged_into_id` set) is left out of the record and its dev
 - `access_control` (7): card_reader, door_controller, strike, mag_lock, rex, door_position, power_supply
 - `video` (7): dome, bullet, ptz, nvr, encoder, poe_switch, monitor
 - `nurse_call` (7): pillow_speaker, patient_station, pull_cord, dome_light, staff_station, master_station, code_blue
-- `intercom` (3): door_station, video_door_station, master_station
+- `intercom` (3): door_station, video_door_station, intercom_master_station
 - `other` and every company type: `[]` with `point_types_free_text: ["other", <company keys>]`. The tech types the type (1-255)
 
 Labels are the spec 4.4 words in title case ("Horn/strobe", "PoE switch", "REX", "CO"). B1 ships them as a code constant plus a JSON fixture, so T1 copies them byte for byte.
@@ -381,7 +381,7 @@ Rev 2 status: VT Realtime accepted O1-O11. **Pip's ruling is still needed on all
 | G6 `devices.add` mode | Existing `mode` individual or count, `qty` 1-100000. Server default `count` / `1`. Count line = `mode: count, qty: N` | s2.3 |
 | G7 `points.add` fields | Restated from `EquipmentRules`: `point` required (40), `address` 40, `zone` 40, `type`/`device`/`location` 255, `notes` 2000. Zones: `zone` required (40), `label` required (255), `type` 80. The phone sends the address as `point` too | s2.4 |
 | G8 rules per page + point types | `site_walk_rules` on every pull response (each page); the phone keeps the newest. New `point_types` per type, including intercom (3) and other/company (free text) | s3.2 |
-| G9 flag off between queue and send | Confirmed: the phone holds SWS rows while its pull lacks `site_walk_systems`. A race gets `conflict feature_off` (flag `tech_sync.site_walk_systems`), not a final reject, and the phone re-holds | s2.0 |
+| G9 flag off between queue and send | Confirmed: the phone holds SWS rows while its pull lacks `site_walk_systems`. A race gets `rejected feature_off`, **retryable** (flag `tech_sync.site_walk_systems`), not a final reject, and the phone re-holds | s2.0 |
 | G10 finish vs v2 REST submit | ON: sync ops only and no REST walk; finish replaces submit with no approval. OFF or old builds: REST and approval unchanged. Existing REST walks stay in approval | s10 |
 | Q hide-rows pull key | `site_walk_systems: true` (now also requiring server `equipment_walk.v2_enabled`) is the key. No separate key | s1 |
 | Q points pull base shape | Written out from `SitePresenter::point` | s3.1 |
